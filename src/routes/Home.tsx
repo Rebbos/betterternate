@@ -78,7 +78,16 @@ export default function Home() {
       <div className="bt-inverse relative overflow-hidden bg-hero-bg text-hero-text">
         <CoastArt className="pointer-events-none absolute inset-x-0 bottom-0 h-64 md:h-80" />
         <Container className="relative pb-64 pt-10 text-center md:pb-80 md:pt-14">
-          <p className="font-semibold text-hero-muted">{t('home.eyebrow')}</p>
+          <Link
+            to="/chavacano"
+            className="inline-flex min-h-tap flex-wrap items-center justify-center gap-x-2 text-hero-muted hover:text-hero-text"
+          >
+            <span lang="cbk" className="font-heading text-lg font-bold text-hero-text underline">
+              {/* Recorded from Ternate speakers: apics-online.info/sentences/44-182 */}
+              Kósa pa kyéri sabé?
+            </span>
+            <span className="text-sm">{t('chavacano.heroMeaning')}</span>
+          </Link>
           <h1 className="mx-auto mt-2 max-w-4xl text-balance text-4xl font-extrabold md:text-6xl">
             {t('home.title')}
           </h1>

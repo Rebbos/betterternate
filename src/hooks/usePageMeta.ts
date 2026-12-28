@@ -49,6 +49,7 @@ function routeKey(pathname: string) {
     'barangays',
     'transparency',
     'tourism',
+    'chavacano',
     'news',
     'contact',
     'about',

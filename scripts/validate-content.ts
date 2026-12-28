@@ -13,6 +13,7 @@ import {
   newsPostSchema,
   officeSchema,
   officialSchema,
+  phraseSchema,
   serviceSchema,
   tourismSpotSchema,
 } from '../src/lib/schemas'
@@ -61,6 +62,7 @@ const officials = check('data/officials.json', z.array(officialSchema), readJson
 const barangays = check('data/barangays.json', z.array(barangaySchema), readJson('barangays')) ?? []
 const tourism = check('data/tourism.json', z.array(tourismSpotSchema), readJson('tourism')) ?? []
 check('data/hotlines.json', z.array(hotlineSchema), readJson('hotlines'))
+check('data/chavacano.json', z.array(phraseSchema), readJson('chavacano'))
 check('data/documents.json', z.array(documentSchema), readJson('documents'))
 
 uniqueSlugs('data/offices.json', offices)

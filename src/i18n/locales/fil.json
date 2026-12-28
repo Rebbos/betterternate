@@ -23,6 +23,7 @@
     "government": "Pamahalaan",
     "barangays": "Barangay",
     "tourism": "Turismo",
+    "chavacano": "Chavacano",
     "news": "Balita",
     "transparency": "Transparency",
     "about": "Tungkol",
@@ -53,7 +54,6 @@
     "foi": "Freedom of Information"
   },
   "home": {
-    "eyebrow": "Ternate, Cavite",
     "title": "Ano ang kailangan mo sa Ternate?",
     "searchLabel": "Ano ang kailangan mo?",
     "searchPlaceholder": "hal. barangay clearance, cedula, hotline",
@@ -204,6 +204,23 @@
     "zoomOut": "Paliitin ang mapa",
     "osmContributors": "contributors"
   },
+  "chavacano": {
+    "lead": "May sariling wika ang Ternate, na tinatawag ding Bahra. Mga totoong parirala ito na naitala mula sa mga lokal na nagsasalita.",
+    "groups": {
+      "asking": "Pagtatanong",
+      "daily": "Araw-araw na buhay",
+      "words": "Mga salita"
+    },
+    "source": "Pinagmulan",
+    "sourceFor": "Pinagmulan ng “{{phrase}}”",
+    "credit": "Mga parirala at kahulugan sa Ingles: Eeva Sippola, “Ternate Chabacano structure dataset”, sa",
+    "creditLink": "Atlas of Pidgin and Creole Language Structures Online",
+    "spelling": "Kami ang nagsalin sa Filipino. Ang baybay ay mula sa mananaliksik, kaya maaaring iba ang sulat ng mga taga-Ternate sa ilang salita.",
+    "helpTitle": "Marunong ka ba ng Chavacano?",
+    "helpText": "Gusto naming magkaroon ng bersyong Chavacano ang site na ito, na isinulat ng mga taga-Ternate at hindi ng makina. Sabihan kami kung kaya mong magsalin o magtama ng parirala.",
+    "helpButton": "Mag-alok ng tulong",
+    "heroMeaning": "Chavacano ng “Ano pa ang gusto mong malaman?”"
+  },
   "news": {
     "lead": "Mga abiso, anunsyo at kaganapan.",
     "categories": {
@@ -332,6 +349,7 @@
     "barangayDetail": "Barangay",
     "transparency": "Transparency",
     "tourism": "Turismo",
+    "chavacano": "Chavacano ng Ternate",
     "news": "Balita",
     "newsDetail": "Balita",
     "contact": "Makipag-ugnayan",

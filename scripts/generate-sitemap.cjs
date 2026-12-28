@@ -19,7 +19,10 @@ function frontmatterValue(markdown, key) {
   const match = markdown.match(/^---\r?\n([\s\S]*?)\r?\n---/)
   if (!match) return undefined
   const line = match[1].split(/\r?\n/).find((entry) => entry.startsWith(`${key}:`))
-  return line?.slice(key.length + 1).trim().replace(/^['"]|['"]$/g)
+  return line
+    ?.slice(key.length + 1)
+    .trim()
+    .replace(/^['"]|['"]$/g)
 }
 
 function escapeXml(value) {
@@ -39,6 +42,7 @@ const routes = [
   '/barangays',
   '/transparency',
   '/tourism',
+  '/chavacano',
   '/news',
   '/contact',
   '/about',

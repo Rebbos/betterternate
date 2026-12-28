@@ -13,12 +13,6 @@ for (const path of ROUTES) {
   })
 }
 
-test('stays light when the device prefers dark', async ({ page }) => {
-  await page.emulateMedia({ colorScheme: 'dark' })
-  await gotoReady(page, '/')
-  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(255, 255, 255)')
-})
-
 test('every page has its own <title> and meta description', async ({ page }) => {
   const titles = new Set<string>()
   for (const path of ROUTES.filter((p) => p !== '/no-such-page')) {

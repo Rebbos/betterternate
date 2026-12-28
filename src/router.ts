@@ -21,6 +21,7 @@ export const routes: RouteObject[] = [
       { path: 'barangays/:slug', lazy: page(() => import('@/routes/BarangayDetail')) },
       { path: 'transparency', lazy: page(() => import('@/routes/Transparency')) },
       { path: 'tourism', lazy: page(() => import('@/routes/Tourism')) },
+      { path: 'chavacano', lazy: page(() => import('@/routes/Chavacano')) },
       { path: 'news', lazy: page(() => import('@/routes/News')) },
       { path: 'news/:slug', lazy: page(() => import('@/routes/NewsDetail')) },
       { path: 'contact', lazy: page(() => import('@/routes/Contact')) },

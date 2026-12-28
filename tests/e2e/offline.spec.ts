@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test'
+import { PREVIEW_URL } from './helpers'
 
-test.use({ baseURL: 'http://localhost:4173' })
+test.use({ baseURL: PREVIEW_URL })
 
 test('hotlines work offline after the first visit', async ({ page, context }) => {
   test.skip(

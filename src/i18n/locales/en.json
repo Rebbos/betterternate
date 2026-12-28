@@ -23,6 +23,7 @@
     "government": "Government",
     "barangays": "Barangays",
     "tourism": "Tourism",
+    "chavacano": "Chavacano",
     "news": "News",
     "transparency": "Transparency",
     "about": "About",
@@ -53,7 +54,6 @@
     "foi": "Freedom of Information"
   },
   "home": {
-    "eyebrow": "Ternate, Cavite",
     "title": "What do you need in Ternate?",
     "searchLabel": "What do you need?",
     "searchPlaceholder": "e.g. barangay clearance, cedula, hotline",
@@ -204,6 +204,23 @@
     "zoomOut": "Zoom out",
     "osmContributors": "contributors"
   },
+  "chavacano": {
+    "lead": "Ternate has its own language, also called Bahra. These are real phrases recorded from local speakers.",
+    "groups": {
+      "asking": "Asking",
+      "daily": "Everyday life",
+      "words": "Words"
+    },
+    "source": "Source",
+    "sourceFor": "Source for “{{phrase}}”",
+    "credit": "Phrases and English meanings: Eeva Sippola, “Ternate Chabacano structure dataset”, in",
+    "creditLink": "Atlas of Pidgin and Creole Language Structures Online",
+    "spelling": "Filipino meanings are ours. The spelling is the researcher’s, so locals may write some words differently.",
+    "helpTitle": "Do you speak Chavacano?",
+    "helpText": "We want to offer this site in Chavacano, written by people from Ternate and not by a machine. Tell us if you can translate or correct a phrase.",
+    "helpButton": "Offer to help",
+    "heroMeaning": "Chavacano for “What else do you want to know?”"
+  },
   "news": {
     "lead": "Advisories, announcements and events.",
     "categories": {
@@ -332,6 +349,7 @@
     "barangayDetail": "Barangay",
     "transparency": "Transparency",
     "tourism": "Tourism",
+    "chavacano": "Chavacano of Ternate",
     "news": "News",
     "newsDetail": "News",
     "contact": "Contact",

@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { DOCUMENT_CATEGORIES, HOTLINE_TYPES, SERVICE_CATEGORIES } from './categories'
+import { DOCUMENT_CATEGORIES, PHRASE_GROUPS, HOTLINE_TYPES, SERVICE_CATEGORIES } from './categories'
 
 /** Placeholder record (John Doe / sample values) still waiting for real, verified data. */
 const sample = z.boolean().optional()
@@ -104,6 +104,16 @@ export const documentSchema = z.object({
   sample,
 })
 
+/** Ternate Chavacano as recorded by a source. Never add invented or machine-translated text. */
+export const phraseSchema = z.object({
+  group: z.enum(PHRASE_GROUPS),
+  cbk: text,
+  en: text,
+  fil: text,
+  source_url: httpUrl,
+})
+
+export type Phrase = z.infer<typeof phraseSchema>
 export type Service = z.infer<typeof serviceSchema>
 export type Hotline = z.infer<typeof hotlineSchema>
 export type Official = z.infer<typeof officialSchema>

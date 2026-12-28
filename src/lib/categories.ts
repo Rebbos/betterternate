@@ -17,3 +17,5 @@ export const SERVICE_CATEGORIES = [
 export const HOTLINE_TYPES = ['emergency', 'health', 'utility', 'barangay'] as const
 
 export const DOCUMENT_CATEGORIES = ['budget', 'procurement', 'ordinance', 'report'] as const
+
+export const PHRASE_GROUPS = ['asking', 'daily', 'words'] as const

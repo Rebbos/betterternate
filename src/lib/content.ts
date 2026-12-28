@@ -4,6 +4,7 @@ import type {
   NewsPost,
   Office,
   Official,
+  Phrase,
   PublicDocument,
   Service,
   TourismSpot,
@@ -51,6 +52,7 @@ export const getOffice = (slug: string) => getOffices().find((o) => o.slug === s
 export const getBarangays = () => data<Barangay>('barangays')
 export const getBarangay = (slug: string) => getBarangays().find((b) => b.slug === slug)
 export const getTourismSpots = () => data<TourismSpot>('tourism')
+export const getChavacanoPhrases = () => data<Phrase>('chavacano')
 export const getDocuments = () => data<PublicDocument>('documents')
 
 /** Newest advisory whose `expires` date (YYYY-MM-DD) is today or later. */

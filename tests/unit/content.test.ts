@@ -2,6 +2,7 @@ import { expect, test } from 'vitest'
 import { parseMarkdownFile } from '../../scripts/markdown'
 import {
   getActiveAdvisory,
+  getChavacanoPhrases,
   getBarangay,
   getBarangays,
   getDocuments,
@@ -78,4 +79,11 @@ test('markdown rendering escapes raw HTML and drops javascript: links', () => {
 
 test('markdown without frontmatter still renders', () => {
   expect(parseMarkdownFile('# Hi').html).toBe('<h1>Hi</h1>\n')
+})
+
+test('every Chavacano phrase cites the Ternate dataset', () => {
+  expect(getChavacanoPhrases().length).toBeGreaterThan(0)
+  for (const p of getChavacanoPhrases()) {
+    expect(p.source_url).toMatch(/^https:\/\/apics-online\.info\/sentences\/44-\d+$/)
+  }
 })
