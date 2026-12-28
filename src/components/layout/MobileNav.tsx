@@ -26,25 +26,28 @@ export default function MobileNav() {
   const closeButton = useRef<HTMLButtonElement>(null)
   const close = () => dialog.current?.close()
 
+  /** Line the menu up with the header, which sits lower while the top notice is on screen. */
+  const align = () => {
+    const top = dialog.current?.closest('header')?.getBoundingClientRect().top ?? 0
+    dialog.current?.style.setProperty('--menu-top', `${Math.max(0, top)}px`)
+  }
+
   const open = () => {
-    const el = dialog.current
-    const header = el?.closest('header')
-    if (!el || !header) return
-    el.style.setProperty('--menu-top', `${Math.max(0, header.getBoundingClientRect().top)}px`)
-    el.showModal()
+    align()
+    dialog.current?.showModal()
     closeButton.current?.focus()
   }
 
   // Turning a tablet sideways can switch to the desktop header, which hides the open menu.
   // Close it then, or the page would stay locked behind a menu nobody can see.
   useEffect(() => {
-    const el = dialog.current
-    if (!el) return
-    const watch = new ResizeObserver(() => {
-      if (el.open && el.offsetWidth === 0) el.close()
-    })
-    watch.observe(el)
-    return () => watch.disconnect()
+    const onResize = () => {
+      if (!dialog.current?.open) return
+      if (dialog.current.offsetWidth === 0) dialog.current.close()
+      else align()
+    }
+    window.addEventListener('resize', onResize)
+    return () => window.removeEventListener('resize', onResize)
   }, [])
 
   // Modal <dialog> lets Tab escape to browser UI after the last item; wrap it instead.
