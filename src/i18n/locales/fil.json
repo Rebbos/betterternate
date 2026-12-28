@@ -1,7 +1,8 @@
 {
   "site": {
     "name": "Better Ternate",
-    "tagline": "Hindi opisyal na gabay sa mga serbisyo at impormasyon sa Ternate, Cavite, na pinapatakbo ng mga boluntaryo."
+    "tagline": "Hindi opisyal na gabay sa mga serbisyo at impormasyon sa Ternate, Cavite, na pinapatakbo ng mga boluntaryo.",
+    "short": "Community portal para sa Ternate, Cavite"
   },
   "skipLink": "Lumaktaw sa pangunahing nilalaman",
   "sample": {
@@ -12,7 +13,8 @@
   "disclaimer": {
     "label": "Paalala ng site",
     "text": "Hindi opisyal na community site, walang kaugnayan sa Munisipyo ng Ternate.",
-    "link": "Hanapin ang mga opisyal na channel"
+    "link": "Hanapin ang mga opisyal na channel",
+    "hotlines": "Mga emergency hotline"
   },
   "nav": {
     "label": "Pangunahin",
@@ -24,7 +26,10 @@
     "news": "Balita",
     "transparency": "Transparency",
     "about": "Tungkol",
-    "contact": "Makipag-ugnayan"
+    "contact": "Makipag-ugnayan",
+    "localGovernment": "Lokal na pamahalaan",
+    "officials": "Mga opisyal at tanggapan",
+    "discover": "Tuklasin"
   },
   "header": {
     "search": "Maghanap",
@@ -40,16 +45,17 @@
     "label": "Mabilisang link"
   },
   "footer": {
-    "linksHeading": "Mga pahina",
-    "dataHeading": "Pinagmulan ng datos",
     "dataText": "Tinipon ng mga boluntaryo mula sa mga pampublikong mapagkukunan. Ang mga talang may “Sample data” ay pansamantala lamang.",
-    "licenseHeading": "Lisensya",
     "licenseText": "Code: MIT · Nilalaman: CC BY 4.0",
     "source": "Source code sa GitHub",
-    "report": "I-report ang lumang impormasyon"
+    "report": "I-report ang lumang impormasyon",
+    "siteHeading": "Better Ternate",
+    "localHeading": "Ternate",
+    "govHeading": "Mga link ng pamahalaan",
+    "foi": "Freedom of Information"
   },
   "home": {
-    "title": "Better Ternate",
+    "title": "Mga serbisyo at impormasyon para sa Ternate, Cavite",
     "searchLabel": "Ano ang kailangan mo?",
     "searchPlaceholder": "hal. barangay clearance, cedula, hotline",
     "quickActions": "Mabilisang link",
@@ -62,7 +68,21 @@
     },
     "latestNews": "Pinakabagong balita",
     "allNews": "Tingnan lahat ng balita",
-    "readMore": "Basahin ang buong abiso"
+    "readMore": "Basahin ang buong abiso",
+    "lead": "Ano ang dadalhin, saan pupunta at sino ang tatawagan. Pinapatakbo ng mga boluntaryo, sa Ingles at Filipino.",
+    "popular": "Mga madalas hanapin",
+    "categoriesTitle": "Mga serbisyo ayon sa kategorya",
+    "categoriesLead": "Sunod-sunod na gabay sa mga karaniwang transaksyon.",
+    "allServices": "Tingnan lahat ng serbisyo",
+    "emergencyTitle": "Kailangan ng tulong ngayon?",
+    "emergencyLead": "Pindutin ang numero para tumawag.",
+    "allHotlines": "Lahat ng hotline",
+    "officialsTitle": "Mga lokal na opisyal",
+    "allOfficials": "Lahat ng opisyal at tanggapan",
+    "barangaysTitle": "Hanapin ang iyong barangay",
+    "reportTitle": "May nakita bang mali o luma?",
+    "reportText": "Sabihin sa amin ang dapat ayusin. Binabasa ng mga boluntaryo ang bawat mensahe.",
+    "reportAction": "Magpadala ng pagtatama"
   },
   "breadcrumb": {
     "label": "Breadcrumb",
@@ -94,7 +114,9 @@
     "whereToGo": "Saan pupunta",
     "schedule": "Iskedyul",
     "lastVerified": "Huling beripikado",
-    "source": "Pinagmulan"
+    "source": "Pinagmulan",
+    "count_one": "{{count}} gabay",
+    "count_other": "{{count}} gabay"
   },
   "hotlines": {
     "lead": "Pindutin ang numero para tumawag. Nauuna ang mga numero para sa emergency.",
@@ -301,5 +323,17 @@
     "optionB": "Opsyon B",
     "skeleton": "Skeleton",
     "content": "Nilalaman (mula sa /content)"
+  },
+  "categoryDescriptions": {
+    "business": "Magbukas, mag-renew o magsara ng negosyo.",
+    "civil-registry": "Rekord ng kapanganakan, kasal at pagkamatay.",
+    "health": "Check-up, gamot at mga programang pangkalusugan.",
+    "social-welfare": "Tulong medikal, pagpapalibing at pampamilya.",
+    "taxes-payments": "Amilyar, cedula at iba pang bayarin.",
+    "permits": "Barangay clearance at mga lokal na permit.",
+    "agriculture-fisheries": "Tulong para sa mga magsasaka at mangingisda.",
+    "education": "Scholarship at tulong sa pag-aaral.",
+    "waste-management": "Koleksyon at paghihiwalay ng basura.",
+    "disaster-preparedness": "Maghanda sa bagyo at baha."
   }
 }

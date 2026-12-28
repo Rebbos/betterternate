@@ -37,50 +37,51 @@ export default function Tourism() {
   const [mapRef, showMap] = useNearViewport<HTMLDivElement>()
 
   return (
-    <Container className="pb-12">
+    <>
       <PageHeader title={t('pages.tourism')} description={t('tourism.lead')} />
+      <Container className="pb-12">
+        <Section className="pb-0 md:pb-0">
+          <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+            {spots.map((s) => (
+              <li key={s.slug}>
+                <Card className="flex h-full flex-col">
+                  <div className="flex flex-wrap gap-2">
+                    <Badge tone="info">{t(`tourism.categories.${s.category}`)}</Badge>
+                    <SampleBadge sample={s.sample} />
+                  </div>
+                  <h2 className="mt-2 text-lg font-bold">{s.name}</h2>
+                  <p className="mt-1 mb-3 text-sm text-muted">
+                    {pick(i18n.language, s.description_en, s.description_fil)}
+                  </p>
+                  <a
+                    href={osmLink(s.lat, s.lng)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-auto inline-flex min-h-tap items-center gap-2 text-sm text-primary underline"
+                  >
+                    <ExternalLink aria-hidden className="size-4" />
+                    {t('tourism.openMap')}
+                  </a>
+                </Card>
+              </li>
+            ))}
+          </ul>
+        </Section>
 
-      <Section className="pb-0 md:pb-0">
-        <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-          {spots.map((s) => (
-            <li key={s.slug}>
-              <Card className="flex h-full flex-col">
-                <div className="flex flex-wrap gap-2">
-                  <Badge tone="info">{t(`tourism.categories.${s.category}`)}</Badge>
-                  <SampleBadge sample={s.sample} />
-                </div>
-                <h2 className="mt-2 text-lg font-bold">{s.name}</h2>
-                <p className="mt-1 mb-3 text-sm text-muted">
-                  {pick(i18n.language, s.description_en, s.description_fil)}
-                </p>
-                <a
-                  href={osmLink(s.lat, s.lng)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-auto inline-flex min-h-tap items-center gap-2 text-sm text-primary underline"
-                >
-                  <ExternalLink aria-hidden className="size-4" />
-                  {t('tourism.openMap')}
-                </a>
-              </Card>
-            </li>
-          ))}
-        </ul>
-      </Section>
-
-      <Section title={t('tourism.map')} className="pb-0 md:pb-0">
-        {/* Fixed height reserves space so the lazy map doesn't shift the layout. */}
-        <div
-          ref={mapRef}
-          className="h-80 overflow-hidden rounded-lg border border-border md:h-[28rem]"
-        >
-          {showMap && (
-            <Suspense fallback={<Skeleton className="size-full" />}>
-              <TourismMap spots={spots} />
-            </Suspense>
-          )}
-        </div>
-      </Section>
-    </Container>
+        <Section title={t('tourism.map')} className="pb-0 md:pb-0">
+          {/* Fixed height reserves space so the lazy map doesn't shift the layout. */}
+          <div
+            ref={mapRef}
+            className="h-80 overflow-hidden rounded-lg border border-border md:h-[28rem]"
+          >
+            {showMap && (
+              <Suspense fallback={<Skeleton className="size-full" />}>
+                <TourismMap spots={spots} />
+              </Suspense>
+            )}
+          </div>
+        </Section>
+      </Container>
+    </>
   )
 }

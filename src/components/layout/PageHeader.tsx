@@ -2,12 +2,16 @@ import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 import { ChevronRight } from 'lucide-react'
+import { Container } from '@/components/ui/Container'
 import { usePageMeta } from '@/hooks/usePageMeta'
 import { PRODUCTION_URL } from '@/lib/site'
 
 export type Crumb = { to: string; label: string }
 
-/** Page <h1> + lead text + breadcrumbs (when `crumbs` given), and sets the page's meta tags. */
+/**
+ * Full-width page banner: breadcrumbs, <h1>, lead text. Render it outside <Container>.
+ * Also sets the page's meta tags.
+ */
 export default function PageHeader({
   title,
   description,
@@ -33,27 +37,29 @@ export default function PageHeader({
   usePageMeta(title, description, breadcrumbItems)
 
   return (
-    <div className="pt-6 md:pt-10">
-      {crumbs && (
+    <div className="bt-inverse bg-hero-bg text-hero-text">
+      <Container className="py-8 md:py-12">
         <nav aria-label={t('breadcrumb.label')} className="mb-3 text-sm">
-          <ol className="flex flex-wrap items-center gap-1 text-muted">
-            {[{ to: '/', label: t('breadcrumb.home') }, ...crumbs].map((c) => (
+          <ol className="flex flex-wrap items-center gap-1 text-hero-muted">
+            {[{ to: '/', label: t('breadcrumb.home') }, ...(crumbs ?? [])].map((c) => (
               <li key={c.to} className="flex items-center gap-1">
-                <Link to={c.to} className="underline hover:text-primary">
+                <Link to={c.to} className="underline hover:text-hero-text">
                   {c.label}
                 </Link>
                 <ChevronRight aria-hidden className="size-4" />
               </li>
             ))}
-            <li aria-current="page" className="text-text">
+            <li aria-current="page" className="text-hero-text">
               {title}
             </li>
           </ol>
         </nav>
-      )}
-      <h1 className="text-2xl font-bold md:text-3xl">{title}</h1>
-      {description && <p className="mt-2 max-w-prose text-muted">{description}</p>}
-      {children}
+        <h1 className="text-3xl font-bold md:text-4xl">{title}</h1>
+        {description && (
+          <p className="mt-2 max-w-prose text-hero-muted md:text-lg">{description}</p>
+        )}
+        {children}
+      </Container>
     </div>
   )
 }

@@ -26,52 +26,53 @@ export default function Services() {
     setParams(category ? { category } : {}, { replace: true, preventScrollReset: true })
 
   return (
-    <Container className="pb-12">
+    <>
       <PageHeader title={t('pages.services')} description={t('services.lead')} />
-
-      <div role="group" aria-label={t('services.filter')} className="mt-6 flex flex-wrap gap-2">
-        <button
-          type="button"
-          className={chip}
-          aria-pressed={!active}
-          onClick={() => setFilter(null)}
-        >
-          {t('services.all')}
-        </button>
-        {SERVICE_CATEGORIES.filter((c) => services.some((s) => s.category === c)).map((c) => (
+      <Container className="pb-12">
+        <div role="group" aria-label={t('services.filter')} className="mt-6 flex flex-wrap gap-2">
           <button
-            key={c}
             type="button"
             className={chip}
-            aria-pressed={active === c}
-            onClick={() => setFilter(c)}
+            aria-pressed={!active}
+            onClick={() => setFilter(null)}
           >
-            {t(`categories.${c}`)}
+            {t('services.all')}
           </button>
-        ))}
-      </div>
+          {SERVICE_CATEGORIES.filter((c) => services.some((s) => s.category === c)).map((c) => (
+            <button
+              key={c}
+              type="button"
+              className={chip}
+              aria-pressed={active === c}
+              onClick={() => setFilter(c)}
+            >
+              {t(`categories.${c}`)}
+            </button>
+          ))}
+        </div>
 
-      {groups.map((g) => (
-        <Section key={g.category} title={t(`categories.${g.category}`)} className="pb-0 md:pb-0">
-          <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-            {g.items.map((s) => (
-              <li key={s.slug}>
-                <Card className="h-full">
-                  <SampleBadge sample={s.sample} />
-                  <h3 className="mt-2 font-bold">
-                    <Link to={`/services/${s.slug}`} className="underline hover:text-primary">
-                      {pick(i18n.language, s.title_en, s.title_fil)}
-                    </Link>
-                  </h3>
-                  <p className="mt-1 text-sm text-muted">
-                    {t('services.processingTime')}: {s.processing_time}
-                  </p>
-                </Card>
-              </li>
-            ))}
-          </ul>
-        </Section>
-      ))}
-    </Container>
+        {groups.map((g) => (
+          <Section key={g.category} title={t(`categories.${g.category}`)} className="pb-0 md:pb-0">
+            <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+              {g.items.map((s) => (
+                <li key={s.slug}>
+                  <Card className="h-full">
+                    <SampleBadge sample={s.sample} />
+                    <h3 className="mt-2 font-bold">
+                      <Link to={`/services/${s.slug}`} className="underline hover:text-primary">
+                        {pick(i18n.language, s.title_en, s.title_fil)}
+                      </Link>
+                    </h3>
+                    <p className="mt-1 text-sm text-muted">
+                      {t('services.processingTime')}: {s.processing_time}
+                    </p>
+                  </Card>
+                </li>
+              ))}
+            </ul>
+          </Section>
+        ))}
+      </Container>
+    </>
   )
 }

@@ -27,6 +27,16 @@
   --bt-inverse-bg: #0d3a3e;
   --bt-inverse-text: #f6efe3;
   --bt-inverse-muted: #b9cfcd;
+  /* Banner (home hero, page headers) and the one main action on it */
+  --bt-hero-bg: #0b4f55;
+  --bt-hero-text: #ffffff;
+  --bt-hero-muted: #d3e6e4;
+  --bt-hero-art: #5fd0c9; /* decorative coast scene */
+  --bt-accent: #f6c343;
+  --bt-accent-contrast: #10242b;
+  /* Hotlines only */
+  --bt-emergency: #9b1c13;
+  --bt-emergency-contrast: #ffffff;
 
   /* Type: one web font for headings, system font for body (fast on cheap phones) */
   --bt-font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;
@@ -38,6 +48,8 @@
   --bt-text-xl: 1.25rem;
   --bt-text-2xl: 1.5rem;
   --bt-text-3xl: 1.875rem;
+  --bt-text-4xl: 2.25rem;
+  --bt-text-5xl: 3.25rem;
 
   /* Shape & depth: rounded, soft */
   --bt-radius-sm: 0.375rem;
@@ -69,6 +81,14 @@
   --bt-inverse-bg: #06232a;
   --bt-inverse-text: #eef6f5;
   --bt-inverse-muted: #9fb6b8;
+  --bt-hero-bg: #0a3339;
+  --bt-hero-text: #eef6f5;
+  --bt-hero-muted: #b4cccb;
+  --bt-hero-art: #5fd0c9;
+  --bt-accent: #f5c451;
+  --bt-accent-contrast: #10242b;
+  --bt-emergency: #7a1710;
+  --bt-emergency-contrast: #ffffff;
   --bt-shadow-sm: 0 1px 2px rgb(0 0 0 / 0.5);
   --bt-shadow-md: 0 8px 24px rgb(0 0 0 / 0.6);
 }
@@ -90,6 +110,14 @@
     --bt-inverse-bg: #06232a;
     --bt-inverse-text: #eef6f5;
     --bt-inverse-muted: #9fb6b8;
+    --bt-hero-bg: #0a3339;
+    --bt-hero-text: #eef6f5;
+    --bt-hero-muted: #b4cccb;
+    --bt-hero-art: #5fd0c9;
+    --bt-accent: #f5c451;
+    --bt-accent-contrast: #10242b;
+    --bt-emergency: #7a1710;
+    --bt-emergency-contrast: #ffffff;
     --bt-shadow-sm: 0 1px 2px rgb(0 0 0 / 0.5);
     --bt-shadow-md: 0 8px 24px rgb(0 0 0 / 0.6);
   }
@@ -118,6 +146,14 @@
   --color-inverse-bg: var(--bt-inverse-bg);
   --color-inverse-text: var(--bt-inverse-text);
   --color-inverse-muted: var(--bt-inverse-muted);
+  --color-hero-bg: var(--bt-hero-bg);
+  --color-hero-text: var(--bt-hero-text);
+  --color-hero-muted: var(--bt-hero-muted);
+  --color-hero-art: var(--bt-hero-art);
+  --color-accent: var(--bt-accent);
+  --color-accent-contrast: var(--bt-accent-contrast);
+  --color-emergency: var(--bt-emergency);
+  --color-emergency-contrast: var(--bt-emergency-contrast);
 
   --font-sans: var(--bt-font-sans);
   --font-heading: var(--bt-font-heading);
@@ -129,6 +165,8 @@
   --text-xl: var(--bt-text-xl);
   --text-2xl: var(--bt-text-2xl);
   --text-3xl: var(--bt-text-3xl);
+  --text-4xl: var(--bt-text-4xl);
+  --text-5xl: var(--bt-text-5xl);
 
   --radius-sm: var(--bt-radius-sm);
   --radius-md: var(--bt-radius-md);

@@ -31,22 +31,22 @@ export function CoastArt({ className }: { className?: string }) {
       aria-hidden
       className={cn('block w-full', className)}
     >
-      <circle cx="930" cy="112" r="36" className="fill-warning" opacity="0.22" />
+      <circle cx="930" cy="112" r="36" className="fill-accent" opacity="0.22" />
       <path
         d="M0 170 110 118 190 140 300 72 380 122 450 98 540 150 640 108 720 136 820 60 930 128 1010 104 1100 140 1200 118V220H0Z"
-        className="fill-primary"
+        className="fill-hero-art"
         opacity="0.16"
       />
       <path
         d="M0 182 140 140 230 160 330 112 420 152 520 132 600 166 700 150 800 168 900 140 1000 166 1200 150V220H0Z"
-        className="fill-primary"
+        className="fill-hero-art"
         opacity="0.28"
       />
-      <rect y="176" width="1200" height="44" className="fill-info" opacity="0.2" />
+      <rect y="176" width="1200" height="44" className="fill-hero-art" opacity="0.2" />
       <path
         d="M0 190q25-8 50 0t50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0M0 206q25-8 50 0t50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0"
         fill="none"
-        className="stroke-primary"
+        className="stroke-hero-art"
         strokeWidth="2"
         opacity="0.35"
       />

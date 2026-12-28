@@ -16,7 +16,7 @@ export default function BarangayDetail() {
   if (!b) return <NotFound />
 
   return (
-    <Container className="pb-12">
+    <>
       <PageHeader
         title={t('barangays.title', { name: b.name })}
         crumbs={[{ to: '/barangays', label: t('pages.barangays') }]}
@@ -25,48 +25,49 @@ export default function BarangayDetail() {
           <SampleBadge sample={b.sample} />
         </div>
       </PageHeader>
-
-      <Section className="max-w-2xl pb-0 md:pb-0">
-        {!b.verified && (
-          <Alert tone="warning" className="mb-4">
-            {t('barangays.unverified')}{' '}
-            <a href={REPORT_URL} target="_blank" rel="noopener noreferrer" className="underline">
-              {t('footer.report')}
-            </a>
-          </Alert>
-        )}
-        <Card>
-          <dl className="grid gap-x-6 gap-y-3 sm:grid-cols-[auto_1fr]">
-            {b.captain && (
-              <>
-                <dt className="font-medium text-muted">{t('barangays.captain')}</dt>
-                <dd>{b.captain}</dd>
-              </>
-            )}
-            {b.hall_address && (
-              <>
-                <dt className="font-medium text-muted">{t('barangays.hall')}</dt>
-                <dd>{b.hall_address}</dd>
-              </>
-            )}
-            {b.hotline && (
-              <>
-                <dt className="font-medium text-muted">{t('barangays.hotline')}</dt>
-                <dd>
-                  <a
-                    href={telHref(b.hotline)}
-                    className="inline-flex min-h-tap items-center underline"
-                  >
-                    {b.hotline}
-                  </a>
-                </dd>
-              </>
-            )}
-            <dt className="font-medium text-muted">{t('barangays.psgc')}</dt>
-            <dd>{b.psgc_code}</dd>
-          </dl>
-        </Card>
-      </Section>
-    </Container>
+      <Container className="pb-12">
+        <Section className="max-w-2xl pb-0 md:pb-0">
+          {!b.verified && (
+            <Alert tone="warning" className="mb-4">
+              {t('barangays.unverified')}{' '}
+              <a href={REPORT_URL} target="_blank" rel="noopener noreferrer" className="underline">
+                {t('footer.report')}
+              </a>
+            </Alert>
+          )}
+          <Card>
+            <dl className="grid gap-x-6 gap-y-3 sm:grid-cols-[auto_1fr]">
+              {b.captain && (
+                <>
+                  <dt className="font-medium text-muted">{t('barangays.captain')}</dt>
+                  <dd>{b.captain}</dd>
+                </>
+              )}
+              {b.hall_address && (
+                <>
+                  <dt className="font-medium text-muted">{t('barangays.hall')}</dt>
+                  <dd>{b.hall_address}</dd>
+                </>
+              )}
+              {b.hotline && (
+                <>
+                  <dt className="font-medium text-muted">{t('barangays.hotline')}</dt>
+                  <dd>
+                    <a
+                      href={telHref(b.hotline)}
+                      className="inline-flex min-h-tap items-center underline"
+                    >
+                      {b.hotline}
+                    </a>
+                  </dd>
+                </>
+              )}
+              <dt className="font-medium text-muted">{t('barangays.psgc')}</dt>
+              <dd>{b.psgc_code}</dd>
+            </dl>
+          </Card>
+        </Section>
+      </Container>
+    </>
   )
 }

@@ -15,21 +15,21 @@ export default function NewsDetail() {
   if (!post) return <NotFound />
 
   return (
-    <Container className="pb-12">
-      <article>
-        <PageHeader
-          title={post.title}
-          description={post.summary}
-          crumbs={[{ to: '/news', label: t('pages.news') }]}
-        >
-          <div className="mt-3 flex flex-wrap items-center gap-2 text-sm text-muted">
-            <time dateTime={post.date}>{formatDate(post.date, i18n.language)}</time>
-            <Badge tone={post.category === 'advisory' ? 'warning' : 'neutral'}>
-              {t(`news.categories.${post.category}`)}
-            </Badge>
-            <SampleBadge sample={post.sample} />
-          </div>
-        </PageHeader>
+    <article>
+      <PageHeader
+        title={post.title}
+        description={post.summary}
+        crumbs={[{ to: '/news', label: t('pages.news') }]}
+      >
+        <div className="mt-3 flex flex-wrap items-center gap-2 text-sm text-muted">
+          <time dateTime={post.date}>{formatDate(post.date, i18n.language)}</time>
+          <Badge tone={post.category === 'advisory' ? 'warning' : 'neutral'}>
+            {t(`news.categories.${post.category}`)}
+          </Badge>
+          <SampleBadge sample={post.sample} />
+        </div>
+      </PageHeader>
+      <Container className="pb-12">
         {/* Rendered at build time with raw HTML disabled (scripts/markdown.ts). */}
         <div className="prose mt-8" dangerouslySetInnerHTML={{ __html: post.html }} />
         {post.source_url && (
@@ -43,7 +43,7 @@ export default function NewsDetail() {
             {t('news.source')}
           </a>
         )}
-      </article>
-    </Container>
+      </Container>
+    </article>
   )
 }

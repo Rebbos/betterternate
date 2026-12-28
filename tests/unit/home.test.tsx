@@ -8,7 +8,9 @@ const renderAt = (path: string) =>
 
 test('home has hero search, quick actions, latest news', async () => {
   renderAt('/')
-  expect(await screen.findByRole('heading', { level: 1 })).toHaveTextContent('Better Ternate')
+  expect(await screen.findByRole('heading', { level: 1 })).toHaveTextContent(
+    'Services and information for Ternate, Cavite',
+  )
   expect(document.querySelector('meta[property="og:image"]')).toHaveAttribute(
     'content',
     'https://betterternate.netlify.app/share-image.png',
@@ -25,6 +27,13 @@ test('home has hero search, quick actions, latest news', async () => {
   const quick = within(screen.getByRole('region', { name: 'Quick links' }))
   for (const name of ['Services', 'Hotlines', 'Government', 'Tourism', 'Transparency'])
     expect(quick.getByRole('link', { name: new RegExp(`^${name}`) })).toBeInTheDocument()
+  const categories = within(screen.getByRole('region', { name: 'Services by category' }))
+  expect(categories.getByRole('link', { name: 'Permits and clearances' })).toHaveAttribute(
+    'href',
+    '/services?category=permits',
+  )
+  // Never advertise an empty category.
+  expect(categories.queryByRole('link', { name: 'Education' })).not.toBeInTheDocument()
   expect(screen.getByRole('heading', { name: 'Latest news' })).toBeInTheDocument()
 })
 

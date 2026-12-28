@@ -52,3 +52,17 @@ test('theme toggle sets data-theme and persists', async () => {
   expect(localStorage.getItem('bt-theme')).toBe('dark')
   expect(screen.getByRole('button', { name: 'Switch to light mode' })).toBeInTheDocument()
 })
+
+test('header dropdown opens, closes on Escape and returns focus', async () => {
+  renderAt('/')
+  await screen.findByRole('heading', { level: 1 })
+  const button = screen.getByRole('button', { name: 'Local government' })
+  const menu = document.getElementById(button.getAttribute('aria-controls')!)
+  expect(menu).not.toBeVisible()
+  await userEvent.click(button)
+  expect(button).toHaveAttribute('aria-expanded', 'true')
+  expect(menu).toBeVisible()
+  await userEvent.keyboard('{Tab}{Escape}')
+  expect(menu).not.toBeVisible()
+  expect(button).toHaveFocus()
+})

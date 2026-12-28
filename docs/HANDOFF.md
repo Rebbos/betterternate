@@ -13,12 +13,12 @@ apply: no Kapwa, tokens only, John Doe placeholders, EN + FIL strings, same stac
 
 Each stream edits only its own files, so they can run in parallel.
 
-| Stream   | Owns                                                                                                                                           | Status                     |
-| -------- | ---------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------- |
-| Backend  | `server/`, `api/`, `netlify/functions/`, `migrations/`, `scripts/db-migrate.ts`, `src/lib/forms.ts`, `tests/api/`                              | In progress                |
-| Security | `vercel.json`, `netlify.toml`, `netlify/edge-functions/`, `package*.json`, `.github/`, `docs/SECURITY.md`, `tests/unit/hosting-config.test.ts` | In progress                |
-| QA       | `tests/e2e/`, `playwright.config.ts`, `lighthouserc.json`, `docs/QA.md`                                                                        | In progress                |
-| UI/UX    | `src/components/`, `src/routes/`, `src/styles/`, `src/i18n/`, `tests/unit/{home,layout}.test.tsx`                                              | Waiting on reference study |
+| Stream   | Owns                                                                                                                                           | Status                                                                           |
+| -------- | ---------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| Backend  | `server/`, `api/`, `netlify/functions/`, `migrations/`, `scripts/db-migrate.ts`, `src/lib/forms.ts`, `tests/api/`                              | In progress                                                                      |
+| Security | `vercel.json`, `netlify.toml`, `netlify/edge-functions/`, `package*.json`, `.github/`, `docs/SECURITY.md`, `tests/unit/hosting-config.test.ts` | In progress                                                                      |
+| QA       | `tests/e2e/`, `playwright.config.ts`, `lighthouserc.json`, `docs/QA.md`                                                                        | In progress                                                                      |
+| UI/UX    | `src/components/`, `src/routes/`, `src/styles/`, `src/i18n/`, `tests/unit/{home,layout}.test.tsx`                                              | Foundation + Home done; inner pages in progress (design rules: `docs/DESIGN.md`) |
 
 ## Baseline (before any change, commit 0636501)
 
@@ -36,6 +36,4 @@ Each stream edits only its own files, so they can run in parallel.
 
 ## Reference study
 
-BetterGov.ph, lgu.bettergov.ph, betternaic.org, betterlb.org and betterindang.org are
-blocked by the cloud environment's network settings until the owner allows them.
-The starter at github.com/iyanski/betterlocalgov is reachable.
+Done. Findings and design rules are in `docs/DESIGN.md`.

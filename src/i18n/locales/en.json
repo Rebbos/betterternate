@@ -1,7 +1,8 @@
 {
   "site": {
     "name": "Better Ternate",
-    "tagline": "Unofficial, volunteer-run guide to services and information in Ternate, Cavite."
+    "tagline": "Unofficial, volunteer-run guide to services and information in Ternate, Cavite.",
+    "short": "Community portal for Ternate, Cavite"
   },
   "skipLink": "Skip to main content",
   "sample": {
@@ -12,7 +13,8 @@
   "disclaimer": {
     "label": "Site notice",
     "text": "Unofficial community site, not affiliated with the Municipality of Ternate.",
-    "link": "Find official channels"
+    "link": "Find official channels",
+    "hotlines": "Emergency hotlines"
   },
   "nav": {
     "label": "Main",
@@ -24,7 +26,10 @@
     "news": "News",
     "transparency": "Transparency",
     "about": "About",
-    "contact": "Contact"
+    "contact": "Contact",
+    "localGovernment": "Local government",
+    "officials": "Officials and offices",
+    "discover": "Discover"
   },
   "header": {
     "search": "Search",
@@ -40,16 +45,17 @@
     "label": "Quick links"
   },
   "footer": {
-    "linksHeading": "Pages",
-    "dataHeading": "Data sources",
     "dataText": "Compiled by volunteers from public sources. Records marked “Sample data” are placeholders.",
-    "licenseHeading": "License",
     "licenseText": "Code: MIT · Content: CC BY 4.0",
     "source": "Source code on GitHub",
-    "report": "Report outdated info"
+    "report": "Report outdated info",
+    "siteHeading": "Better Ternate",
+    "localHeading": "Ternate",
+    "govHeading": "Government links",
+    "foi": "Freedom of Information"
   },
   "home": {
-    "title": "Better Ternate",
+    "title": "Services and information for Ternate, Cavite",
     "searchLabel": "What do you need?",
     "searchPlaceholder": "e.g. barangay clearance, cedula, hotline",
     "quickActions": "Quick links",
@@ -62,7 +68,21 @@
     },
     "latestNews": "Latest news",
     "allNews": "See all news",
-    "readMore": "Read the full advisory"
+    "readMore": "Read the full advisory",
+    "lead": "What to bring, where to go and who to call. Run by volunteers, in English and Filipino.",
+    "popular": "Popular services",
+    "categoriesTitle": "Services by category",
+    "categoriesLead": "Step-by-step guides to common transactions.",
+    "allServices": "See all services",
+    "emergencyTitle": "Need help now?",
+    "emergencyLead": "Tap a number to call.",
+    "allHotlines": "All hotlines",
+    "officialsTitle": "Local officials",
+    "allOfficials": "All officials and offices",
+    "barangaysTitle": "Find your barangay",
+    "reportTitle": "Saw something wrong or outdated?",
+    "reportText": "Tell us what to fix. Volunteers read every message.",
+    "reportAction": "Send a correction"
   },
   "breadcrumb": {
     "label": "Breadcrumb",
@@ -94,7 +114,9 @@
     "whereToGo": "Where to go",
     "schedule": "Schedule",
     "lastVerified": "Last verified",
-    "source": "Source"
+    "source": "Source",
+    "count_one": "{{count}} guide",
+    "count_other": "{{count}} guides"
   },
   "hotlines": {
     "lead": "Tap a number to call. Emergency numbers are listed first.",
@@ -301,5 +323,17 @@
     "optionB": "Option B",
     "skeleton": "Skeleton",
     "content": "Content (from /content)"
+  },
+  "categoryDescriptions": {
+    "business": "Open, renew or close a business.",
+    "civil-registry": "Birth, marriage and death records.",
+    "health": "Check-ups, medicines and health programs.",
+    "social-welfare": "Medical, burial and family assistance.",
+    "taxes-payments": "Property tax, cedula and other payments.",
+    "permits": "Barangay clearance and local permits.",
+    "agriculture-fisheries": "Support for farmers and fisherfolk.",
+    "education": "Scholarships and school support.",
+    "waste-management": "Garbage collection and segregation.",
+    "disaster-preparedness": "Get ready for typhoons and floods."
   }
 }

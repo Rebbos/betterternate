@@ -8,17 +8,19 @@ import { Container, Section } from '@/components/ui/Container'
 export default function Contact() {
   const { t } = useTranslation()
   return (
-    <Container className="pb-12">
+    <>
       <PageHeader title={t('pages.contact')} description={t('contact.lead')} />
-      <Alert tone="warning" className="mt-6 max-w-xl">
-        {t('contact.notOfficial')}{' '}
-        <Link to="/hotlines" className="underline">
-          {t('nav.hotlines')}
-        </Link>
-      </Alert>
-      <Section className="pt-6 md:pt-8">
-        <ContactForm />
-      </Section>
-    </Container>
+      <Container className="pb-12">
+        <Alert tone="warning" className="mt-6 max-w-xl">
+          {t('contact.notOfficial')}{' '}
+          <Link to="/hotlines" className="underline">
+            {t('nav.hotlines')}
+          </Link>
+        </Alert>
+        <Section className="pt-6 md:pt-8">
+          <ContactForm />
+        </Section>
+      </Container>
+    </>
   )
 }
