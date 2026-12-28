@@ -32,7 +32,15 @@
   --bt-hero-bg: #173b87;
   --bt-hero-text: #ffffff;
   --bt-hero-muted: #d9e4fa;
-  --bt-hero-art: #8fb6ff; /* decorative coast scene */
+  /* Home hero scene only: natural colours, decorative */
+  --bt-art-sky: #6fb1ea;
+  --bt-art-sun: #ffd35c;
+  --bt-art-ridge: #5c93a8;
+  --bt-art-peak: #2f7a48;
+  --bt-art-peak-light: #55a05a;
+  --bt-art-rock: #9a8a76;
+  --bt-art-sea: #1b86a8;
+  --bt-art-wave: #a5e0ea;
   --bt-accent: #c4202f; /* red: always on white, never on the blue banner */
   --bt-accent-contrast: #ffffff;
   /* Hotlines only */
@@ -86,7 +94,14 @@
   --bt-hero-bg: #13295c;
   --bt-hero-text: #eef2fa;
   --bt-hero-muted: #bccbe8;
-  --bt-hero-art: #8fb6ff;
+  --bt-art-sky: #24508c;
+  --bt-art-sun: #e8b84a;
+  --bt-art-ridge: #2c5566;
+  --bt-art-peak: #1f5434;
+  --bt-art-peak-light: #357045;
+  --bt-art-rock: #6f6456;
+  --bt-art-sea: #125a75;
+  --bt-art-wave: #5fa9b8;
   --bt-accent: #c4202f;
   --bt-accent-contrast: #ffffff;
   --bt-emergency: #b3192a;
@@ -115,7 +130,14 @@
     --bt-hero-bg: #13295c;
     --bt-hero-text: #eef2fa;
     --bt-hero-muted: #bccbe8;
-    --bt-hero-art: #8fb6ff;
+    --bt-art-sky: #24508c;
+    --bt-art-sun: #e8b84a;
+    --bt-art-ridge: #2c5566;
+    --bt-art-peak: #1f5434;
+    --bt-art-peak-light: #357045;
+    --bt-art-rock: #6f6456;
+    --bt-art-sea: #125a75;
+    --bt-art-wave: #5fa9b8;
     --bt-accent: #c4202f;
     --bt-accent-contrast: #ffffff;
     --bt-emergency: #b3192a;
@@ -151,7 +173,14 @@
   --color-hero-bg: var(--bt-hero-bg);
   --color-hero-text: var(--bt-hero-text);
   --color-hero-muted: var(--bt-hero-muted);
-  --color-hero-art: var(--bt-hero-art);
+  --color-art-sky: var(--bt-art-sky);
+  --color-art-sun: var(--bt-art-sun);
+  --color-art-ridge: var(--bt-art-ridge);
+  --color-art-peak: var(--bt-art-peak);
+  --color-art-peak-light: var(--bt-art-peak-light);
+  --color-art-rock: var(--bt-art-rock);
+  --color-art-sea: var(--bt-art-sea);
+  --color-art-wave: var(--bt-art-wave);
   --color-accent: var(--bt-accent);
   --color-accent-contrast: var(--bt-accent-contrast);
   --color-emergency: var(--bt-emergency);

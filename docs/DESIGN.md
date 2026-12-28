@@ -41,7 +41,8 @@ don't clash.
 - Blue is the main colour: banners, links, buttons, icons, footer.
 - Red is small and means "act": the search button and emergency numbers.
 - **Red never touches blue.** Put it on a white panel (see the search boxes) or outline it on white.
-- The hero sun is white. A red sun with rays would read as the Rising Sun flag.
+- The hero scene uses natural colours (`art-*` tokens: green peak, blue-green sea, golden sun).
+  Use them nowhere else. Never make the sun red: with rays it would read as the Rising Sun flag.
 - We share the colours, not the municipal seal, so the "unofficial" notice stays on every page.
 
 ## Personality
