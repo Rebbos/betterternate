@@ -12,7 +12,7 @@ import { Container, Section } from '@/components/ui/Container'
 import { SampleBadge } from '@/components/ui/SampleBadge'
 import { getNewsPost, getNewsPosts } from '@/lib/content'
 import { formatDate } from '@/lib/format'
-import NotFound from './NotFound'
+import NotFound from '@/components/layout/LazyNotFound'
 
 export default function NewsDetail() {
   const { t, i18n } = useTranslation()

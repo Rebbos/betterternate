@@ -17,7 +17,7 @@ Each stream edits only its own files, so they can run in parallel.
 | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------- |
 | Backend  | `server/`, `api/`, `netlify/functions/`, `migrations/`, `scripts/db-migrate.ts`, `src/lib/forms.ts`, `tests/api/`                              | Done                                                           |
 | Security | `vercel.json`, `netlify.toml`, `netlify/edge-functions/`, `package*.json`, `.github/`, `docs/SECURITY.md`, `tests/unit/hosting-config.test.ts` | Done                                                           |
-| QA       | `tests/e2e/`, `playwright.config.ts`, `lighthouserc.json`, `docs/QA.md`                                                                        | In progress                                                    |
+| QA       | `tests/e2e/`, `playwright.config.ts`, `lighthouserc.json`, `docs/QA.md`                                                                        | Done: results in `docs/QA.md`                                  |
 | UI/UX    | `src/components/`, `src/routes/`, `src/styles/`, `src/i18n/`, `tests/unit/{home,layout}.test.tsx`                                              | All pages and both forms done (design rules: `docs/DESIGN.md`) |
 
 ## Baseline (before any change, commit 0636501)
@@ -26,7 +26,15 @@ Each stream edits only its own files, so they can run in parallel.
 - `npm audit`: 1 critical (cross-spawn), 4 moderate (glob, minimatch, workbox-build,
   vite-plugin-pwa).
 
+## Deploying
+
+- Every push to the branch builds a Vercel **preview**. The live site (betterternate.vercel.app)
+  updates only when `main` changes. After each live deploy, check the site itself (CLAUDE.md rule 9).
+- The owner asked on 28 December 2026 to deploy to Vercel after each fix.
+
 ## Open decisions for the owner
+
+- Chavacano as a third language: waiting for a Ternate speaker (`docs/CHAVACANO.md`).
 
 - Primary domain: canonical URLs, sitemap and analytics still point at the Netlify backup
   (`src/lib/site.ts`, `index.html`, `public/`, `scripts/generate-*.cjs`).

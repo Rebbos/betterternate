@@ -82,6 +82,25 @@ export default defineConfig({
       },
     }),
   ],
+  build: {
+    rolldownOptions: {
+      output: {
+        codeSplitting: {
+          // One file for icons and helpers that 4+ pages use. Left alone they become ~15 tiny
+          // files per page, whose overhead breaks the 150 KB budget (lighthouserc.json). Measure
+          // before changing: a lower count, or pulling in dependencies, made every page bigger.
+          includeDependenciesRecursively: false,
+          groups: [
+            {
+              name: 'shared',
+              test: /lucide-react|[\\/]src[\\/](components[\\/](ui|layout)|hooks|lib|data)[\\/]/,
+              minShareCount: 4,
+            },
+          ],
+        },
+      },
+    },
+  },
   resolve: {
     alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
   },

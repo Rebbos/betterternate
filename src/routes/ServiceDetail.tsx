@@ -11,7 +11,7 @@ import { SampleBadge } from '@/components/ui/SampleBadge'
 import { CATEGORY_ICONS } from '@/lib/categoryIcons'
 import { getOffice, getService } from '@/lib/content'
 import { formatDate, formatPeso, pick, telHref } from '@/lib/format'
-import NotFound from './NotFound'
+import NotFound from '@/components/layout/LazyNotFound'
 import { useStructuredData } from '@/hooks/useStructuredData'
 import { PRODUCTION_URL } from '@/lib/site'
 

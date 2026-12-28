@@ -46,13 +46,14 @@ New routes must be added to `ROUTES` in `helpers.ts`; a test fails until they ar
 
 Chromium 1243 (preinstalled; the project pins 1255), local servers.
 
-| Run                                                           | Passed | Failed | Skipped |
-| ------------------------------------------------------------- | -----: | -----: | ------: |
-| Baseline: original suite on the old design (`8ff4f3e`)        |    132 |      0 |       8 |
-| Full suite on the redesign, before dark mode went (`c9b5a0c`) |    324 |      0 |      16 |
-| Specs changed afterwards, dark mode removed (`1003da7`)       |    112 |      0 |       8 |
+| Run                                                    | Passed | Failed | Skipped |
+| ------------------------------------------------------ | -----: | -----: | ------: |
+| Baseline: original suite on the old design (`8ff4f3e`) |    132 |      0 |       8 |
+| Full suite on the final redesign (`db4be6f`)           |    321 |      0 |      15 |
 
-- The full suite has not been run on `1003da7` or later. It now has 328 tests.
+- Lighthouse (mobile, local build of `db4be6f`): 100 for performance, accessibility, best practices
+  and SEO on `/`, `/services`, `/services/barangay-clearance`, `/hotlines` and `/chavacano`. Main
+  content shows in about 1 second and each page is about 200 to 215 KB.
 - Skips are tests that only apply to some widths.
 - The baseline had no failures, so there are no causes to list. In later runs, two failures came
   from the tests: the 14-page dark scan hit the 30 second limit on a busy machine (since removed),

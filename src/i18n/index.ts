@@ -1,7 +1,6 @@
-import i18n from 'i18next'
+import i18n, { type BackendModule } from 'i18next'
 import { initReactI18next } from 'react-i18next'
 import en from './locales/en.json'
-import fil from './locales/fil.json'
 
 export const LANGUAGES = ['en', 'fil'] as const
 const STORAGE_KEY = 'bt-lang'
@@ -16,12 +15,32 @@ function savedLanguage() {
 
 const initial = savedLanguage() === 'fil' ? 'fil' : 'en'
 
-i18n.use(initReactI18next).init({
-  resources: { en: { translation: en }, fil: { translation: fil } },
-  lng: initial,
-  fallbackLng: 'en',
-  interpolation: { escapeValue: false },
-})
+/**
+ * English is bundled because it is also the fallback. Filipino is a separate file, fetched only
+ * by people who use it (and cached for offline use by the service worker).
+ */
+const loadLocale: BackendModule = {
+  type: 'backend',
+  init: () => {},
+  read: (_lng, _ns, done) => {
+    import('./locales/fil.json').then(
+      (m) => done(null, m.default),
+      (e: Error) => done(e, false),
+    )
+  },
+}
+
+/** Resolves when the saved language is loaded, so the first paint is already in it. */
+export const i18nReady = i18n
+  .use(initReactI18next)
+  .use(loadLocale)
+  .init({
+    resources: { en: { translation: en } },
+    partialBundledLanguages: true,
+    lng: initial,
+    fallbackLng: 'en',
+    interpolation: { escapeValue: false },
+  })
 
 document.documentElement.lang = initial
 

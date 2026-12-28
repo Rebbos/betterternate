@@ -1,4 +1,4 @@
-import { act, render, screen } from '@testing-library/react'
+import { act, render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { createMemoryRouter, RouterProvider } from 'react-router'
 import { afterEach, expect, test } from 'vitest'
@@ -36,7 +36,8 @@ test('language toggle switches to Filipino, updates <html lang>, and persists', 
   renderAt('/')
   await screen.findByRole('heading', { level: 1 })
   await userEvent.click(screen.getByRole('button', { name: 'FIL: Lumipat sa Filipino' }))
-  expect(document.documentElement.lang).toBe('fil')
+  // The Filipino strings load on demand.
+  await waitFor(() => expect(document.documentElement.lang).toBe('fil'))
   expect(localStorage.getItem('bt-lang')).toBe('fil')
   expect(
     screen.getByRole('link', { name: 'Lumaktaw sa pangunahing nilalaman' }),

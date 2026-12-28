@@ -13,7 +13,7 @@ import { SampleBadge } from '@/components/ui/SampleBadge'
 import { getBarangay, getBarangays, getServices } from '@/lib/content'
 import { pick } from '@/lib/format'
 import { REPORT_URL } from '@/lib/site'
-import NotFound from './NotFound'
+import NotFound from '@/components/layout/LazyNotFound'
 
 /** Office slug shared by every barangay hall in content/data/offices.json. */
 const BARANGAY_HALL = 'barangay-hall'
