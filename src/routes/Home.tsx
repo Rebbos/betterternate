@@ -78,7 +78,7 @@ export default function Home() {
       <div className="bt-inverse relative overflow-hidden bg-hero-bg text-hero-text">
         <CoastArt className="pointer-events-none absolute inset-x-0 bottom-0 h-64 md:h-80" />
         <Container className="relative pb-64 pt-10 text-center md:pb-80 md:pt-14">
-          <p className="font-semibold text-accent">{t('home.eyebrow')}</p>
+          <p className="font-semibold text-hero-muted">{t('home.eyebrow')}</p>
           <h1 className="mx-auto mt-2 max-w-4xl text-balance text-4xl font-extrabold md:text-6xl">
             {t('home.title')}
           </h1>
@@ -118,7 +118,7 @@ export default function Home() {
               <li key={s.slug}>
                 <Link
                   to={`/services/${s.slug}`}
-                  className="inline-flex min-h-tap items-center rounded-full border border-hero-text/30 bg-hero-bg px-4 py-1 text-sm hover:border-accent"
+                  className="inline-flex min-h-tap items-center rounded-full border border-hero-text/30 bg-hero-bg px-4 py-1 text-sm hover:border-hero-text"
                 >
                   {pick(lang, s.title_en, s.title_fil)}
                 </Link>
@@ -144,7 +144,7 @@ export default function Home() {
                   to={`/${key}`}
                   className="flex h-full min-h-tap items-center gap-3 rounded-md p-3 hover:bg-surface max-sm:flex-col max-sm:gap-2 max-sm:text-center"
                 >
-                  <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-accent text-accent-contrast">
+                  <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-primary text-primary-contrast">
                     <Icon aria-hidden className="size-5" />
                   </span>
                   <span>
@@ -177,13 +177,14 @@ export default function Home() {
         </Section>
       </Container>
 
-      <section
-        aria-labelledby="home-emergency"
-        className="bt-inverse bg-emergency text-emergency-contrast"
-      >
-        <Container className="grid gap-6 py-8 lg:grid-cols-[1fr_2fr] lg:items-center">
+      <Container className="pb-8">
+        {/* Red outline on white, so it stands out without touching the blue. */}
+        <section
+          aria-labelledby="home-emergency"
+          className="grid gap-6 rounded-lg border-2 border-danger bg-bg p-5 shadow-sm md:p-8 lg:grid-cols-[1fr_2fr] lg:items-center"
+        >
           <div>
-            <h2 id="home-emergency" className="text-2xl font-bold">
+            <h2 id="home-emergency" className="text-2xl font-bold text-danger">
               {t('home.emergencyTitle')}
             </h2>
             <p className="mt-1">{t('home.emergencyLead')}</p>
@@ -196,7 +197,7 @@ export default function Home() {
           </div>
           <ul className="grid gap-3 sm:grid-cols-3">
             {emergency.map((h) => (
-              <li key={h.name} className="flex flex-col gap-2 rounded-md bg-bg p-4 text-text">
+              <li key={h.name} className="flex flex-col gap-2 rounded-md bg-surface p-4">
                 <span className="text-sm font-medium">{h.name}</span>
                 <a
                   href={telHref(h.numbers[0])}
@@ -212,8 +213,8 @@ export default function Home() {
               </li>
             ))}
           </ul>
-        </Container>
-      </section>
+        </section>
+      </Container>
 
       <Container>
         <Section title={t('home.latestNews')}>

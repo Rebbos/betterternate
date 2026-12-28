@@ -19,7 +19,7 @@
     outline-offset: 2px;
   }
 
-  /* On dark bands (footer, banners) the teal ring would vanish; use the light text color. */
+  /* On dark bands (footer, banners) the blue ring would vanish; use the light text color. */
   .bt-inverse :focus-visible {
     outline-color: var(--color-inverse-text);
   }

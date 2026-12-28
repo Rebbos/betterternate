@@ -28,7 +28,7 @@ function HotlineCard({ hotline: h }: { hotline: Hotline }) {
             href={telHref(n)}
             aria-label={t('hotlines.call', { name: h.name, number: n })}
             className={cn(
-              'flex min-h-16 items-center justify-center gap-3 rounded-md px-3 text-2xl font-bold hover:opacity-90',
+              'flex min-h-16 items-center justify-center gap-3 rounded-md px-2 text-xl font-bold whitespace-nowrap sm:px-3 sm:text-2xl hover:opacity-90',
               h.type === 'emergency'
                 ? 'bg-emergency text-emergency-contrast'
                 : 'bg-primary text-primary-contrast',
@@ -61,13 +61,15 @@ export default function Hotlines() {
 
       {groups.map(({ type, items }) =>
         type === 'emergency' ? (
-          <section
-            key={type}
-            aria-labelledby="hotlines-emergency"
-            className="bt-inverse bg-emergency text-emergency-contrast"
-          >
-            <Container className="py-6 md:py-10">
-              <h2 id="hotlines-emergency" className="mb-4 text-2xl font-bold md:text-3xl">
+          <Container key={type} className="pt-4 md:pt-8">
+            <section
+              aria-labelledby="hotlines-emergency"
+              className="rounded-lg border-2 border-danger bg-bg p-3 shadow-sm md:p-6"
+            >
+              <h2
+                id="hotlines-emergency"
+                className="mb-4 text-2xl font-bold text-danger md:text-3xl"
+              >
                 {t('hotlines.types.emergency')}
               </h2>
               <ul className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
@@ -75,8 +77,8 @@ export default function Hotlines() {
                   <HotlineCard key={h.name} hotline={h} />
                 ))}
               </ul>
-            </Container>
-          </section>
+            </section>
+          </Container>
         ) : (
           <Container key={type}>
             <Section title={t(`hotlines.types.${type}`)} className="pb-0 md:pb-0">

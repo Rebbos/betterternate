@@ -20,7 +20,7 @@ export default function DisclaimerBanner() {
         {/* Phones have Hotlines in the bottom bar. */}
         <Link
           to="/hotlines"
-          className="flex shrink-0 items-center gap-2 font-semibold text-accent hover:underline max-md:hidden"
+          className="flex shrink-0 items-center gap-2 font-semibold text-inverse-text hover:underline max-md:hidden"
         >
           <Phone aria-hidden className="size-4" />
           {t('disclaimer.hotlines')}

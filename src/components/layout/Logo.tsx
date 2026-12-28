@@ -37,10 +37,11 @@ export function CoastArt({ className }: { className?: string }) {
     >
       <path
         d="M600 120L-2594 -70L-2564 -359ZM600 120L-2454 -837L-2354 -1110ZM600 120L-2131 -1547L-1969 -1788ZM600 120L-1647 -2158L-1431 -2353ZM600 120L-1029 -2634L-773 -2771ZM600 120L-314 -2947L-33 -3017ZM600 120L455 -3077L745 -3077ZM600 120L1233 -3017L1514 -2947ZM600 120L1973 -2771L2229 -2634ZM600 120L2631 -2353L2847 -2158ZM600 120L3169 -1788L3331 -1547ZM600 120L3554 -1110L3654 -837ZM600 120L3764 -359L3794 -70Z"
-        className="fill-accent"
-        opacity="0.06"
+        className="fill-hero-text"
+        opacity="0.05"
       />
-      <circle cx="600" cy="120" r="92" className="fill-accent" opacity="0.9" />
+      {/* White, not red: a red sun with rays would read as the Rising Sun flag. */}
+      <circle cx="600" cy="120" r="92" className="fill-hero-text" opacity="0.92" />
       {/* Far ridge */}
       <path
         d="M-1600 236C-1200 190-900 224-600 200S-200 236 0 214C90 176 170 186 250 168S380 132 450 150s130 24 210 12 150-46 230-34 170 48 310 62C1500 226 1800 190 2100 208S2600 200 2800 232V350H-1600Z"
@@ -75,7 +76,8 @@ export function CoastArt({ className }: { className?: string }) {
       {/* Outrigger boat (bangka) */}
       <g className="fill-hero-text stroke-hero-text">
         <path d="M462 184v54" fill="none" strokeWidth="3" />
-        <path d="M467 188c22 12 32 28 34 44h-34Z" className="fill-accent stroke-none" />
+        <path d="M467 188c22 12 32 28 34 44h-34Z" className="stroke-none" />
+        <path d="M471 214h22q3 6 4 12h-26Z" className="fill-accent stroke-none" />
         <path d="M410 236c14 8 92 8 108-2-4 14-14 20-26 20h-56c-12 0-20-6-26-18Z" />
         <path d="M436 244l-10 18M490 244l10 18M412 263h104" fill="none" strokeWidth="3" />
       </g>

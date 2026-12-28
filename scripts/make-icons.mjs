@@ -9,9 +9,9 @@ const page = await browser.newPage()
 
 async function render(file, size, maskable) {
   await page.setViewportSize({ width: size, height: size })
-  // Maskable: full-bleed teal square with the mark inside the 80% safe zone.
+  // Maskable: full-bleed blue square with the mark inside the 80% safe zone.
   const html = maskable
-    ? `<body style="margin:0;background:#0e6e73;display:grid;place-items:center;height:100vh">
+    ? `<body style="margin:0;background:#1b479f;display:grid;place-items:center;height:100vh">
          <div style="width:72%;height:72%">${svg}</div></body>`
     : `<body style="margin:0;background:transparent">${svg}</body>`
   await page.setContent(`<style>svg{width:100%;height:100%;display:block}</style>${html}`)

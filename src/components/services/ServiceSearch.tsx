@@ -22,16 +22,16 @@ export function ServiceSearch() {
       <label htmlFor="service-search" className="mb-2 block font-semibold">
         {t('services.searchLabel')}
       </label>
-      <div className="flex gap-2">
+      <div className="flex gap-2 rounded-lg bg-bg p-2 shadow-md">
         <input
           id="service-search"
           type="search"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder={t('services.searchPlaceholder')}
-          className="block min-h-14 w-full min-w-0 rounded-md border border-muted bg-bg px-4 text-base text-text placeholder:text-muted"
+          className="block min-h-12 w-full min-w-0 rounded-md bg-bg px-3 text-base text-text placeholder:text-muted"
         />
-        <Button type="submit" variant="accent" className="min-h-14">
+        <Button type="submit" variant="accent" className="min-h-12">
           <Search aria-hidden className="size-5" />
           <span className="max-sm:sr-only">{t('header.search')}</span>
         </Button>

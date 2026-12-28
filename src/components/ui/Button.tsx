@@ -11,7 +11,7 @@ const variants: Record<Variant, string> = {
   primary: 'bg-primary text-primary-contrast hover:opacity-90',
   secondary: 'border border-muted bg-bg text-text hover:bg-surface',
   ghost: 'text-text hover:bg-surface',
-  /** The main action on a dark banner. */
+  /** Red. Only on a white panel, never straight on a blue banner. */
   accent: 'bg-accent text-accent-contrast hover:opacity-90',
 }
 // Every size keeps the 44px minimum tap target.

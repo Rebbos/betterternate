@@ -26,7 +26,7 @@ export default function NotFound() {
           <h1 className="text-3xl font-bold md:text-4xl">{t('notFound.title')}</h1>
           <p className="mt-2 max-w-prose text-hero-muted md:text-lg">{t('notFound.text')}</p>
           <div className="mt-6 flex flex-wrap gap-3">
-            <Button variant="accent" onClick={() => openSearch()}>
+            <Button variant="secondary" onClick={() => openSearch()}>
               <Search aria-hidden className="size-5" />
               {t('header.search')}
             </Button>

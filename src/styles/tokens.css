@@ -4,38 +4,39 @@
  * Raw values are --bt-*; @theme below maps them to Tailwind utilities
  * (bg-surface, text-muted, rounded-md, shadow-sm, font-heading, min-h-tap ...).
  *
- * Direction: "Dagat" (coastal). Sea teal on sand, warm and rounded.
+ * Direction: Ternate's blue and red, kept apart by white. White does most of the work, blue
+ * is the main colour, and red is a small accent that sits on white, never directly on blue.
  * Contrast: every text/background pair is checked for WCAG AA in light and dark.
  */
 
 :root {
   color-scheme: light;
 
-  /* Color: sand neutrals + sea teal accent */
-  --bt-bg: #fffdf8; /* warm white */
-  --bt-surface: #f6efe3; /* sand */
-  --bt-text: #10242b; /* deep-sea ink */
-  --bt-muted: #4b5d63; /* also form-field borders (>= 3:1) */
-  --bt-border: #e3d8c6; /* decorative dividers only */
-  --bt-primary: #0e6e73; /* sea teal */
+  /* Color: white neutrals + blue, with red as the accent */
+  --bt-bg: #ffffff;
+  --bt-surface: #f3f6fc; /* faint blue-grey */
+  --bt-text: #101b33; /* navy ink */
+  --bt-muted: #4a5670; /* also form-field borders (>= 3:1) */
+  --bt-border: #d8e0ee; /* decorative dividers only */
+  --bt-primary: #1b479f; /* blue */
   --bt-primary-contrast: #ffffff;
   --bt-success: #1f7a3a;
-  --bt-warning: #9a5b00;
-  --bt-danger: #b42318;
+  --bt-warning: #8a5200;
+  --bt-danger: #b3192a;
   --bt-info: #0b6694;
-  /* Inverse band (footer): deep water */
-  --bt-inverse-bg: #0d3a3e;
-  --bt-inverse-text: #f6efe3;
-  --bt-inverse-muted: #b9cfcd;
-  /* Banner (home hero, page headers) and the one main action on it */
-  --bt-hero-bg: #0b4f55;
+  /* Inverse band (footer): navy */
+  --bt-inverse-bg: #0f2352;
+  --bt-inverse-text: #ffffff;
+  --bt-inverse-muted: #c3d0ea;
+  /* Banner (home hero, page headers) */
+  --bt-hero-bg: #173b87;
   --bt-hero-text: #ffffff;
-  --bt-hero-muted: #d3e6e4;
-  --bt-hero-art: #5fd0c9; /* decorative coast scene */
-  --bt-accent: #f6c343;
-  --bt-accent-contrast: #10242b;
+  --bt-hero-muted: #d9e4fa;
+  --bt-hero-art: #8fb6ff; /* decorative coast scene */
+  --bt-accent: #c4202f; /* red: always on white, never on the blue banner */
+  --bt-accent-contrast: #ffffff;
   /* Hotlines only */
-  --bt-emergency: #9b1c13;
+  --bt-emergency: #b3192a;
   --bt-emergency-contrast: #ffffff;
 
   /* Type: one web font for headings, system font for body (fast on cheap phones) */
@@ -57,8 +58,8 @@
   --bt-radius-md: 0.75rem;
   --bt-radius-lg: 1.25rem;
   --bt-radius-full: 9999px;
-  --bt-shadow-sm: 0 1px 2px rgb(16 36 43 / 0.06), 0 2px 8px rgb(16 36 43 / 0.04);
-  --bt-shadow-md: 0 8px 24px rgb(16 36 43 / 0.12);
+  --bt-shadow-sm: 0 1px 2px rgb(16 27 51 / 0.06), 0 2px 8px rgb(16 27 51 / 0.04);
+  --bt-shadow-md: 0 8px 24px rgb(16 27 51 / 0.12);
 
   /* Rhythm */
   --bt-space: 0.25rem; /* Tailwind spacing unit: p-4 = 4 x this */
@@ -68,27 +69,27 @@
 /* Dark values, written twice: explicit choice + system preference when no choice saved. */
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --bt-bg: #0b1a1f;
-  --bt-surface: #12272e;
-  --bt-text: #eef6f5;
-  --bt-muted: #9fb6b8;
-  --bt-border: #24414a;
-  --bt-primary: #5fd0c9;
-  --bt-primary-contrast: #062124;
+  --bt-bg: #0b1220;
+  --bt-surface: #141e33;
+  --bt-text: #eef2fa;
+  --bt-muted: #a3b1cc;
+  --bt-border: #2a3854;
+  --bt-primary: #93b7ff;
+  --bt-primary-contrast: #0b1a3a;
   --bt-success: #5fd38a;
   --bt-warning: #f5c451;
-  --bt-danger: #ff8a7a;
+  --bt-danger: #ff8f94;
   --bt-info: #67c3f3;
-  --bt-inverse-bg: #06232a;
-  --bt-inverse-text: #eef6f5;
-  --bt-inverse-muted: #9fb6b8;
-  --bt-hero-bg: #0a3339;
-  --bt-hero-text: #eef6f5;
-  --bt-hero-muted: #b4cccb;
-  --bt-hero-art: #5fd0c9;
-  --bt-accent: #f5c451;
-  --bt-accent-contrast: #10242b;
-  --bt-emergency: #7a1710;
+  --bt-inverse-bg: #081024;
+  --bt-inverse-text: #eef2fa;
+  --bt-inverse-muted: #a3b1cc;
+  --bt-hero-bg: #13295c;
+  --bt-hero-text: #eef2fa;
+  --bt-hero-muted: #bccbe8;
+  --bt-hero-art: #8fb6ff;
+  --bt-accent: #c4202f;
+  --bt-accent-contrast: #ffffff;
+  --bt-emergency: #b3192a;
   --bt-emergency-contrast: #ffffff;
   --bt-shadow-sm: 0 1px 2px rgb(0 0 0 / 0.5);
   --bt-shadow-md: 0 8px 24px rgb(0 0 0 / 0.6);
@@ -97,27 +98,27 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
     color-scheme: dark;
-    --bt-bg: #0b1a1f;
-    --bt-surface: #12272e;
-    --bt-text: #eef6f5;
-    --bt-muted: #9fb6b8;
-    --bt-border: #24414a;
-    --bt-primary: #5fd0c9;
-    --bt-primary-contrast: #062124;
+    --bt-bg: #0b1220;
+    --bt-surface: #141e33;
+    --bt-text: #eef2fa;
+    --bt-muted: #a3b1cc;
+    --bt-border: #2a3854;
+    --bt-primary: #93b7ff;
+    --bt-primary-contrast: #0b1a3a;
     --bt-success: #5fd38a;
     --bt-warning: #f5c451;
-    --bt-danger: #ff8a7a;
+    --bt-danger: #ff8f94;
     --bt-info: #67c3f3;
-    --bt-inverse-bg: #06232a;
-    --bt-inverse-text: #eef6f5;
-    --bt-inverse-muted: #9fb6b8;
-    --bt-hero-bg: #0a3339;
-    --bt-hero-text: #eef6f5;
-    --bt-hero-muted: #b4cccb;
-    --bt-hero-art: #5fd0c9;
-    --bt-accent: #f5c451;
-    --bt-accent-contrast: #10242b;
-    --bt-emergency: #7a1710;
+    --bt-inverse-bg: #081024;
+    --bt-inverse-text: #eef2fa;
+    --bt-inverse-muted: #a3b1cc;
+    --bt-hero-bg: #13295c;
+    --bt-hero-text: #eef2fa;
+    --bt-hero-muted: #bccbe8;
+    --bt-hero-art: #8fb6ff;
+    --bt-accent: #c4202f;
+    --bt-accent-contrast: #ffffff;
+    --bt-emergency: #b3192a;
     --bt-emergency-contrast: #ffffff;
     --bt-shadow-sm: 0 1px 2px rgb(0 0 0 / 0.5);
     --bt-shadow-md: 0 8px 24px rgb(0 0 0 / 0.6);

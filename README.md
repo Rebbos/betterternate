@@ -183,7 +183,7 @@ hard-code a color: `bg-red-500` simply doesn't exist. To restyle the whole site,
 values in `tokens.css`. Keep text and background pairs at WCAG AA contrast (4.5:1) in
 both modes.
 
-The current design is "Dagat" (coastal): sea teal on sand, Bricolage Grotesque headings
+The current design uses Ternate's blue and red on white, Bricolage Grotesque headings
 (self-hosted) with the phone's system font for body text.
 
 ## Contributing

@@ -2,7 +2,7 @@
 
 From a study of bettergov.ph, betternaic.org, betterlb.org, betterindang.org and
 lgu.bettergov.ph (28 December 2026). We borrow their **format** (what goes where). The look
-stays ours: "Dagat" sea teal and sand, not Kapwa blue.
+stays ours: Ternate's blue and red with white between them (see Colour), our own type and artwork.
 
 ## What the reference sites share
 
@@ -24,18 +24,30 @@ buttons and scroll-reveal sections (they cost data, or hide content until a scri
 ## Rules
 
 - Colours, fonts, radii and shadows come only from `src/styles/tokens.css`.
-- `hero-*` is the dark banner, `accent` is the single main action on a banner, `emergency`
-  is only for hotlines. Everything else uses `surface`, `border` and `primary`.
+- `hero-*` is the blue banner, `accent` (red) is the search button, `emergency` is only for
+  hotlines. Everything else uses `surface`, `border` and `primary`.
 - `PageHeader` is full width: render it **outside** `Container`.
 - Sections alternate plain and `bg-surface` bands. Cards sit on `bg-bg` with a border.
 - Card titles are links; the whole card is clickable through `after:absolute after:inset-0`.
 - Placeholder records always show `SampleBadge`.
 - No empty categories, invented statistics or stock photos.
 
+## Colour
+
+The owner asked for the blue and red the municipality uses, with white as the neutral so the two
+don't clash.
+
+- White does most of the work: page, header, cards.
+- Blue is the main colour: banners, links, buttons, icons, footer.
+- Red is small and means "act": the search button and emergency numbers.
+- **Red never touches blue.** Put it on a white panel (see the search boxes) or outline it on white.
+- The hero sun is white. A red sun with rays would read as the Rising Sun flag.
+- We share the colours, not the municipal seal, so the "unofficial" notice stays on every page.
+
 ## Personality
 
 The owner liked Carmona and Trece Martires most. What they share: one strong colour, a short
-centred headline with a gold accent, and a drawing that belongs to that town. Ours is the bay
+centred headline with one accent, and a drawing that belongs to that town. Ours is the bay
 with Pico de Loro (the beak-shaped peak and its rock pillar), a bangka and sun rays:
 `CoastArt` in `src/components/layout/Logo.tsx`. It is drawn for this site, stays one size at
 every width, and adds no image download. Keep it for the home hero; inner pages stay plain.
