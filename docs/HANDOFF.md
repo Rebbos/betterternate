@@ -32,6 +32,14 @@ Each stream edits only its own files, so they can run in parallel.
   updates only when `main` changes. After each live deploy, check the site itself (CLAUDE.md rule 9).
 - The owner asked on 28 December 2026 to deploy to Vercel after each fix.
 
+## Latest state (28 December 2026)
+
+- Pages were simplified, then the generic template look was removed. Keep to "Keep it simple" and
+  "Keep it plain" in `docs/DESIGN.md`.
+- The `ui-ux-pro-max` skill in `.claude/skills/` is a reference for design reviews. It is not part
+  of the site, and `docs/DESIGN.md` wins where they disagree.
+- Still needs a person: send one real message through the live contact form.
+
 ## Open decisions for the owner
 
 - Chavacano as a third language: waiting for a Ternate speaker (`docs/CHAVACANO.md`).

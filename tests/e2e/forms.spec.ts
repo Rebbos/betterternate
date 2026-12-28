@@ -101,6 +101,7 @@ test('contact: Send works before the security check finishes, and sends once', a
   await page.getByRole('button', { name: ui('contact.submit') }).click()
   await expect(page.getByText(ui('contact.errors.message'))).toBeVisible()
 
+  await page.getByRole('textbox', { name: ui('contact.email') }).fill('johndoe@example.com')
   await page.getByRole('textbox', { name: ui('contact.message') }).fill('Sent on a slow phone.')
   await page.getByRole('button', { name: ui('contact.submit') }).click()
   await expect(page.getByText(ui('forms.waitVerification'))).toBeVisible()

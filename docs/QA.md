@@ -34,6 +34,7 @@ A server already listening on those ports is reused, so make sure it serves this
 | `touch`              | Main controls at least 44x44px                                                           |
 | `language`           | Choice survives reload and navigation; `<html lang>`                                     |
 | `forms`              | Sending, validation, anonymous, Turnstile unavailable                                    |
+| `large-text`         | No page scrolls sideways at 200% text size (360px)                                       |
 | `form-errors`        | 403, 413, 429, 500 and offline keep the text; retry works; double submit sends once      |
 | `service-categories` | Empty, unknown and blank `?category=`                                                    |
 | `navigation`         | Menus, filters, breadcrumbs, tap-to-call                                                 |
