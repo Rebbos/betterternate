@@ -73,8 +73,8 @@ export default function ContactForm() {
   }
 
   return (
-    <form noValidate onSubmit={onSubmit} className="max-w-xl space-y-5">
-      <label className="flex min-h-tap cursor-pointer items-start gap-3">
+    <form noValidate onSubmit={onSubmit} className="space-y-5">
+      <label className="flex min-h-tap cursor-pointer items-start gap-3 rounded-md border border-border bg-surface p-3">
         <input
           type="checkbox"
           checked={anonymous}
@@ -88,7 +88,7 @@ export default function ContactForm() {
       </label>
 
       {!anonymous && (
-        <>
+        <div className="grid gap-5 md:grid-cols-2">
           <Input
             name="name"
             label={t('contact.name')}
@@ -105,7 +105,7 @@ export default function ContactForm() {
             maxLength={254}
             error={errors.email}
           />
-        </>
+        </div>
       )}
 
       <Select
@@ -147,10 +147,12 @@ export default function ContactForm() {
         </Link>
       </p>
 
-      <Button type="submit" disabled={!token || busy}>
+      <Button type="submit" size="lg" disabled={!token || busy} className="max-sm:w-full">
         {busy ? t('forms.sending') : t('contact.submit')}
       </Button>
-      {!token && !busy && <p className="text-sm text-muted">{t('forms.waitVerification')}</p>}
+      {!token && !busy && !widgetFailed && (
+        <p className="text-sm text-muted">{t('forms.waitVerification')}</p>
+      )}
 
       <div role="status" aria-live="polite">
         {status.kind === 'success' && (

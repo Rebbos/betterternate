@@ -51,26 +51,29 @@ export function TurnstileWidget({
   })
 
   useEffect(() => {
-    if (!TURNSTILE_SITE_KEY) return cb.current.onError?.()
+    const box = el.current
     let cancelled = false
-    loadTurnstile().then(
-      (ts) => {
-        if (cancelled || !el.current) return
-        const id = ts.render(el.current, {
-          sitekey: TURNSTILE_SITE_KEY,
-          theme: 'auto',
-          size: 'flexible',
-          callback: (token: string) => cb.current.onToken(token),
-          'expired-callback': () => cb.current.onToken(null),
-          'error-callback': () => {
-            cb.current.onToken(null)
-            cb.current.onError?.()
-          },
-        })
-        widget.current = { ts, id }
-      },
-      () => !cancelled && cb.current.onError?.(),
-    )
+    const unavailable = () => {
+      if (cancelled) return
+      if (box) box.hidden = true // don't leave a blank gap above the warning
+      cb.current.onError?.()
+    }
+    if (!TURNSTILE_SITE_KEY) return unavailable()
+    loadTurnstile().then((ts) => {
+      if (cancelled || !el.current) return
+      const id = ts.render(el.current, {
+        sitekey: TURNSTILE_SITE_KEY,
+        theme: 'auto',
+        size: 'flexible',
+        callback: (token: string) => cb.current.onToken(token),
+        'expired-callback': () => cb.current.onToken(null),
+        'error-callback': () => {
+          cb.current.onToken(null)
+          cb.current.onError?.()
+        },
+      })
+      widget.current = { ts, id }
+    }, unavailable)
     return () => {
       cancelled = true
       if (widget.current) widget.current.ts.remove(widget.current.id)

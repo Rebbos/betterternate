@@ -1,77 +1,89 @@
 import { useTranslation } from 'react-i18next'
-import { Link, useSearchParams } from 'react-router'
+import { useSearchParams } from 'react-router'
+import { SearchX } from 'lucide-react'
 import PageHeader from '@/components/layout/PageHeader'
-import { Card } from '@/components/ui/Card'
-import { Container, Section } from '@/components/ui/Container'
-import { SampleBadge } from '@/components/ui/SampleBadge'
+import { CategoryFilter } from '@/components/services/CategoryFilter'
+import { ServiceCard } from '@/components/services/ServiceCard'
+import { ServiceSearch } from '@/components/services/ServiceSearch'
+import { Button, ButtonLink } from '@/components/ui/Button'
+import { Container } from '@/components/ui/Container'
 import { getServices } from '@/lib/content'
-import { pick } from '@/lib/format'
 import { SERVICE_CATEGORIES } from '@/lib/categories'
 
-const chip =
-  'inline-flex min-h-tap items-center rounded-full border border-muted px-4 text-sm aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:text-primary-contrast'
-
 export default function Services() {
-  const { t, i18n } = useTranslation()
+  const { t } = useTranslation()
   const [params, setParams] = useSearchParams()
-  const active = params.get('category')
-  const services = getServices()
+  const active = params.get('category') || null
+  // undefined when ?category= isn't one of ours (old or mistyped link).
+  const known = SERVICE_CATEGORIES.find((c) => c === active)
 
   const groups = SERVICE_CATEGORIES.map((category) => ({
     category,
-    items: services.filter((s) => s.category === category),
-  })).filter((g) => g.items.length && (!active || g.category === active))
+    items: getServices().filter((s) => s.category === category),
+  })).filter((g) => g.items.length)
+  // Same order as the category list, so related services stay together.
+  const shown = groups.filter((g) => !active || g.category === active).flatMap((g) => g.items)
 
   const setFilter = (category: string | null) =>
     setParams(category ? { category } : {}, { replace: true, preventScrollReset: true })
 
+  const heading = !active
+    ? t('services.allTitle')
+    : known
+      ? t(`categories.${known}`)
+      : t('services.unknownTitle')
+
   return (
     <>
-      <PageHeader title={t('pages.services')} description={t('services.lead')} />
-      <Container className="pb-12">
-        <div role="group" aria-label={t('services.filter')} className="mt-6 flex flex-wrap gap-2">
-          <button
-            type="button"
-            className={chip}
-            aria-pressed={!active}
-            onClick={() => setFilter(null)}
-          >
-            {t('services.all')}
-          </button>
-          {SERVICE_CATEGORIES.filter((c) => services.some((s) => s.category === c)).map((c) => (
-            <button
-              key={c}
-              type="button"
-              className={chip}
-              aria-pressed={active === c}
-              onClick={() => setFilter(c)}
-            >
-              {t(`categories.${c}`)}
-            </button>
-          ))}
+      <PageHeader title={t('pages.services')} description={t('services.lead')}>
+        <ServiceSearch />
+      </PageHeader>
+      <Container className="grid gap-8 py-8 md:py-12 lg:grid-cols-[17rem_1fr] lg:gap-10">
+        <div className="lg:sticky lg:top-24 lg:self-start">
+          <CategoryFilter
+            categories={groups.map((g) => ({ category: g.category, count: g.items.length }))}
+            total={getServices().length}
+            active={active}
+            onChange={setFilter}
+          />
         </div>
 
-        {groups.map((g) => (
-          <Section key={g.category} title={t(`categories.${g.category}`)} className="pb-0 md:pb-0">
-            <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-              {g.items.map((s) => (
+        <section aria-labelledby="service-list">
+          <div className="mb-4 flex flex-wrap items-baseline justify-between gap-x-4">
+            <h2 id="service-list" className="text-xl font-bold md:text-2xl">
+              {heading}
+            </h2>
+            <p role="status" className="text-sm text-muted">
+              {t('services.count', { count: shown.length })}
+            </p>
+          </div>
+
+          {shown.length > 0 ? (
+            <ul className="space-y-3">
+              {shown.map((s) => (
                 <li key={s.slug}>
-                  <Card className="h-full">
-                    <SampleBadge sample={s.sample} />
-                    <h3 className="mt-2 font-bold">
-                      <Link to={`/services/${s.slug}`} className="underline hover:text-primary">
-                        {pick(i18n.language, s.title_en, s.title_fil)}
-                      </Link>
-                    </h3>
-                    <p className="mt-1 text-sm text-muted">
-                      {t('services.processingTime')}: {s.processing_time}
-                    </p>
-                  </Card>
+                  <ServiceCard service={s} />
                 </li>
               ))}
             </ul>
-          </Section>
-        ))}
+          ) : (
+            <div className="rounded-lg border border-border bg-surface p-5 sm:p-8">
+              <SearchX aria-hidden className="mb-3 size-8 text-primary" />
+              {known && <p className="text-lg font-bold">{t('services.emptyTitle')}</p>}
+              <p className="max-w-prose text-muted">
+                {t(known ? 'services.emptyText' : 'services.unknownText')}
+              </p>
+              <div className="mt-5 flex flex-wrap gap-3">
+                <Button onClick={() => setFilter(null)}>{t('services.showAll')}</Button>
+                {known && (
+                  <ButtonLink to="/contact?category=suggestion" variant="secondary">
+                    {t('services.suggest')}
+                  </ButtonLink>
+                )}
+              </div>
+            </div>
+          )}
+        </section>
       </Container>
     </>
   )

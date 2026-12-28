@@ -14,9 +14,9 @@ export function FeedbackWidget() {
   return (
     <section
       aria-labelledby="feedback-title"
-      className="mt-10 max-w-xl rounded-lg border border-border bg-surface p-4"
+      className="mt-12 max-w-2xl rounded-lg border border-border bg-surface p-4 sm:p-6"
     >
-      <h2 id="feedback-title" className="font-bold">
+      <h2 id="feedback-title" className="text-lg font-bold">
         {t('feedback.question')}
       </h2>
       <div className="mt-3 flex gap-2">
@@ -24,7 +24,7 @@ export function FeedbackWidget() {
           variant="secondary"
           aria-pressed={helpful === true}
           onClick={() => setHelpful(true)}
-          className="aria-pressed:border-primary aria-pressed:text-primary"
+          className="aria-pressed:border-primary aria-pressed:bg-primary/10 aria-pressed:text-primary"
         >
           <ThumbsUp aria-hidden className="size-5" />
           {t('feedback.yes')}
@@ -33,7 +33,7 @@ export function FeedbackWidget() {
           variant="secondary"
           aria-pressed={helpful === false}
           onClick={() => setHelpful(false)}
-          className="aria-pressed:border-primary aria-pressed:text-primary"
+          className="aria-pressed:border-primary aria-pressed:bg-primary/10 aria-pressed:text-primary"
         >
           <ThumbsDown aria-hidden className="size-5" />
           {t('feedback.no')}

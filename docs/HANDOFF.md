@@ -13,12 +13,12 @@ apply: no Kapwa, tokens only, John Doe placeholders, EN + FIL strings, same stac
 
 Each stream edits only its own files, so they can run in parallel.
 
-| Stream   | Owns                                                                                                                                           | Status                                                                                                                                                   |
-| -------- | ---------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Backend  | `server/`, `api/`, `netlify/functions/`, `migrations/`, `scripts/db-migrate.ts`, `src/lib/forms.ts`, `tests/api/`                              | Done                                                                                                                                                     |
-| Security | `vercel.json`, `netlify.toml`, `netlify/edge-functions/`, `package*.json`, `.github/`, `docs/SECURITY.md`, `tests/unit/hosting-config.test.ts` | Done                                                                                                                                                     |
-| QA       | `tests/e2e/`, `playwright.config.ts`, `lighthouserc.json`, `docs/QA.md`                                                                        | In progress                                                                                                                                              |
-| UI/UX    | `src/components/`, `src/routes/`, `src/styles/`, `src/i18n/`, `tests/unit/{home,layout}.test.tsx`                                              | Home, government, barangay, tourism, news, transparency, about and 404 done; services, hotlines and contact in progress (design rules: `docs/DESIGN.md`) |
+| Stream   | Owns                                                                                                                                           | Status                                                         |
+| -------- | ---------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------- |
+| Backend  | `server/`, `api/`, `netlify/functions/`, `migrations/`, `scripts/db-migrate.ts`, `src/lib/forms.ts`, `tests/api/`                              | Done                                                           |
+| Security | `vercel.json`, `netlify.toml`, `netlify/edge-functions/`, `package*.json`, `.github/`, `docs/SECURITY.md`, `tests/unit/hosting-config.test.ts` | Done                                                           |
+| QA       | `tests/e2e/`, `playwright.config.ts`, `lighthouserc.json`, `docs/QA.md`                                                                        | In progress                                                    |
+| UI/UX    | `src/components/`, `src/routes/`, `src/styles/`, `src/i18n/`, `tests/unit/{home,layout}.test.tsx`                                              | All pages and both forms done (design rules: `docs/DESIGN.md`) |
 
 ## Baseline (before any change, commit 0636501)
 
