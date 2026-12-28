@@ -14,8 +14,7 @@
   "disclaimer": {
     "label": "Site notice",
     "text": "Unofficial community site, not affiliated with the Municipality of Ternate.",
-    "link": "Find official channels",
-    "hotlines": "Emergency hotlines"
+    "link": "Find official channels"
   },
   "nav": {
     "label": "Main",
@@ -315,7 +314,7 @@
   "forms": {
     "optional": "Optional",
     "sending": "Sending…",
-    "waitVerification": "Waiting for the security check to finish…",
+    "waitVerification": "Finishing the security check. This will be sent right after. If a checkbox appears above, tick it.",
     "verificationUnavailable": "The security check couldn't load. Check your connection, or try again later.",
     "privacy": "We only use what you send to respond and improve the site.",
     "privacyLink": "Privacy notice",

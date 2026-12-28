@@ -1,7 +1,6 @@
 import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
-import { Hourglass, Wallet, type LucideIcon } from 'lucide-react'
 import type { Service } from '@/lib/schemas'
 import { formatPeso } from '@/lib/format'
 
@@ -11,11 +10,10 @@ export function KeyFacts({ service }: { service: Service }) {
   const { fees } = service
   const amount = fees.length === 1 ? formatPeso(fees[0].amount_php) : null
 
-  const facts: { key: string; label: string; Icon: LucideIcon; value: ReactNode }[] = [
+  const facts: { key: string; label: string; value: ReactNode }[] = [
     {
       key: 'fee',
       label: t('services.fee'),
-      Icon: Wallet,
       value:
         amount && service.sample ? (
           t('services.sampleValue', { value: amount })
@@ -30,20 +28,16 @@ export function KeyFacts({ service }: { service: Service }) {
     {
       key: 'time',
       label: t('services.processingTime'),
-      Icon: Hourglass,
       value: service.processing_time,
     },
   ]
 
   return (
     <section aria-label={t('services.keyFacts')}>
-      <dl className="grid gap-px overflow-hidden rounded-lg border border-border bg-border shadow-sm sm:grid-cols-2">
-        {facts.map(({ key, label, Icon, value }) => (
-          <div key={key} className="relative bg-bg py-4 pr-4 pl-13">
-            <dt className="text-sm text-muted">
-              <Icon aria-hidden className="absolute top-5 left-4 size-6 text-primary" />
-              {label}
-            </dt>
+      <dl className="grid gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-2">
+        {facts.map(({ key, label, value }) => (
+          <div key={key} className="bg-bg p-4">
+            <dt className="text-sm text-muted">{label}</dt>
             <dd className="font-semibold">{value}</dd>
           </div>
         ))}

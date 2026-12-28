@@ -13,7 +13,7 @@ import type { Hotline } from '@/lib/schemas'
 function HotlineCard({ hotline: h }: { hotline: Hotline }) {
   const { t } = useTranslation()
   return (
-    <li className="flex flex-col rounded-lg border border-border bg-bg p-4 text-text shadow-sm">
+    <li className="flex flex-col rounded-lg border border-border bg-bg p-4 text-text">
       <h3 className="text-lg font-bold">{h.name}</h3>
       <p className="text-sm text-muted">{h.agency}</p>
       <div className="mt-2 mb-4 flex flex-wrap gap-2">
@@ -27,7 +27,7 @@ function HotlineCard({ hotline: h }: { hotline: Hotline }) {
             href={telHref(n)}
             aria-label={t('hotlines.call', { name: h.name, number: n })}
             className={cn(
-              'flex min-h-16 items-center justify-center gap-3 rounded-md px-2 text-xl font-bold whitespace-nowrap sm:px-3 sm:text-2xl hover:opacity-90',
+              'flex min-h-16 items-center justify-center gap-3 rounded-md px-2 text-xl font-bold sm:px-3 sm:text-2xl hover:opacity-90',
               h.type === 'emergency'
                 ? 'bg-emergency text-emergency-contrast'
                 : 'bg-primary text-primary-contrast',
@@ -58,7 +58,7 @@ export default function Hotlines() {
             <Container key={type} className="pt-4 md:pt-8">
               <section
                 aria-labelledby="hotlines-emergency"
-                className="rounded-lg border-2 border-danger bg-bg p-3 shadow-sm md:p-6"
+                className="rounded-lg border-2 border-danger bg-bg p-3 md:p-6"
               >
                 <h2
                   id="hotlines-emergency"

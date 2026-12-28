@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { Outlet, ScrollRestoration, useLocation } from 'react-router'
 import { WifiOff } from 'lucide-react'
 import { Container } from '@/components/ui/Container'
+import { useFocusOnNavigate } from '@/hooks/useFocusOnNavigate'
 import { useOnline } from '@/hooks/useOnline'
 import type { LayoutContext } from '@/hooks/useSearch'
 import BottomBar from './BottomBar'
@@ -18,6 +19,7 @@ export default function RootLayout() {
   const { t } = useTranslation()
   const location = useLocation()
   const online = useOnline()
+  useFocusOnNavigate()
   // null = closed; a string = open with that initial query.
   const [search, setSearch] = useState<string | null>(() =>
     new URLSearchParams(location.search).get('q'),

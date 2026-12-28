@@ -9,5 +9,5 @@ export function BannerMeta({ children }: { children: ReactNode }) {
 
 /** Badges are drawn for the page background; this puts it back behind them on the dark banner. */
 export function BannerBadge({ children }: { children: ReactNode }) {
-  return <span className="inline-flex rounded-full bg-bg empty:hidden">{children}</span>
+  return <span className="inline-flex rounded-sm bg-bg empty:hidden">{children}</span>
 }

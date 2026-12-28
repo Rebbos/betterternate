@@ -39,24 +39,27 @@ export default function PageHeader({
   return (
     <div className="bt-inverse bg-hero-bg text-hero-text">
       <Container className="py-8 md:py-12">
-        <nav aria-label={t('breadcrumb.label')} className="mb-1 text-sm">
-          <ol className="flex flex-wrap items-center gap-1 text-hero-muted">
-            {[{ to: '/', label: t('breadcrumb.home') }, ...(crumbs ?? [])].map((c) => (
-              <li key={c.to} className="flex items-center gap-1">
-                <Link
-                  to={c.to}
-                  className="inline-flex min-h-tap items-center underline hover:text-hero-text"
-                >
-                  {c.label}
-                </Link>
-                <ChevronRight aria-hidden className="size-4" />
+        {/* Only on pages two levels deep; elsewhere the menu already shows where you are. */}
+        {crumbs && (
+          <nav aria-label={t('breadcrumb.label')} className="mb-1 text-sm">
+            <ol className="flex flex-wrap items-center gap-1 text-hero-muted">
+              {[{ to: '/', label: t('breadcrumb.home') }, ...crumbs].map((c) => (
+                <li key={c.to} className="flex items-center gap-1">
+                  <Link
+                    to={c.to}
+                    className="inline-flex min-h-tap items-center underline hover:text-hero-text"
+                  >
+                    {c.label}
+                  </Link>
+                  <ChevronRight aria-hidden className="size-4" />
+                </li>
+              ))}
+              <li aria-current="page" className="text-hero-text">
+                {title}
               </li>
-            ))}
-            <li aria-current="page" className="text-hero-text">
-              {title}
-            </li>
-          </ol>
-        </nav>
+            </ol>
+          </nav>
+        )}
         <h1 className="text-3xl font-bold md:text-4xl">{title}</h1>
         {description && (
           <p className="mt-2 max-w-prose text-hero-muted md:text-lg">{description}</p>

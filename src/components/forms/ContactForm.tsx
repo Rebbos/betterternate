@@ -6,6 +6,7 @@ import { Alert } from '@/components/ui/Alert'
 import { Button } from '@/components/ui/Button'
 import { Input, Select, Textarea } from '@/components/ui/FormControls'
 import { CONTACT_CATEGORIES, contactSchema, HONEYPOT, type ContactInput } from '@/lib/forms'
+import { useQueuedSubmit } from '@/hooks/useQueuedSubmit'
 import { postForm, type SubmitError } from '@/lib/submit'
 import { Honeypot } from './Honeypot'
 import { TurnstileWidget } from './TurnstileWidget'
@@ -25,9 +26,11 @@ export default function ContactForm() {
   const [status, setStatus] = useState<Status>({ kind: 'idle' })
   const [errors, setErrors] = useState<Record<string, string>>({})
   const [widgetFailed, setWidgetFailed] = useState(false)
+  const { form: formRef, waiting, setQueued } = useQueuedSubmit(token, widgetFailed)
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
+    setQueued(false)
     const form = e.currentTarget
     const fd = new FormData(form)
     const input: ContactInput = {
@@ -56,7 +59,7 @@ export default function ContactForm() {
       return
     }
     setErrors({})
-    if (!token) return
+    if (!token) return setQueued(true)
 
     setBusy(true)
     try {
@@ -73,7 +76,7 @@ export default function ContactForm() {
   }
 
   return (
-    <form noValidate onSubmit={onSubmit} className="space-y-5">
+    <form ref={formRef} noValidate onSubmit={onSubmit} className="space-y-5">
       <label className="flex min-h-tap cursor-pointer items-start gap-3 rounded-md border border-border bg-surface p-3">
         <input
           type="checkbox"
@@ -147,14 +150,17 @@ export default function ContactForm() {
         </Link>
       </p>
 
-      <Button type="submit" size="lg" disabled={!token || busy} className="max-sm:w-full">
-        {busy ? t('forms.sending') : t('contact.submit')}
+      <Button
+        type="submit"
+        size="lg"
+        disabled={busy || waiting || widgetFailed}
+        className="max-sm:w-full"
+      >
+        {busy || waiting ? t('forms.sending') : t('contact.submit')}
       </Button>
-      {!token && !busy && !widgetFailed && (
-        <p className="text-sm text-muted">{t('forms.waitVerification')}</p>
-      )}
 
       <div role="status" aria-live="polite">
+        {waiting && <p className="text-sm text-muted">{t('forms.waitVerification')}</p>}
         {status.kind === 'success' && (
           <Alert tone="success" title={t('contact.successTitle')}>
             {t('contact.success')}

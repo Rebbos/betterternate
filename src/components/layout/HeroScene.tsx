@@ -122,7 +122,7 @@ export default function HeroScene() {
         type="button"
         aria-label={t(paused ? 'home.playMotion' : 'home.pauseMotion')}
         onClick={() => setPaused(!paused)}
-        className="absolute right-2 bottom-12 z-10 flex size-11 items-center justify-center rounded-full bg-hero-bg text-hero-text hover:bg-inverse-bg motion-reduce:hidden md:right-4"
+        className="absolute right-2 bottom-2 z-10 flex size-11 items-center justify-center rounded-full bg-hero-bg text-hero-text hover:bg-inverse-bg motion-reduce:hidden md:right-4"
       >
         <Icon aria-hidden className="size-5" />
       </button>

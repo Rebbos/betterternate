@@ -5,6 +5,7 @@ import { Alert } from '@/components/ui/Alert'
 import { Button } from '@/components/ui/Button'
 import { Textarea } from '@/components/ui/FormControls'
 import { feedbackSchema, HONEYPOT, type FeedbackInput } from '@/lib/forms'
+import { useQueuedSubmit } from '@/hooks/useQueuedSubmit'
 import { postForm, type SubmitError } from '@/lib/submit'
 import { Honeypot } from './Honeypot'
 import { TurnstileWidget } from './TurnstileWidget'
@@ -19,9 +20,11 @@ export default function FeedbackForm({ helpful }: { helpful: boolean }) {
   const [busy, setBusy] = useState(false)
   const [status, setStatus] = useState<Status>('idle')
   const [widgetFailed, setWidgetFailed] = useState(false)
+  const { form: formRef, waiting, setQueued } = useQueuedSubmit(token, widgetFailed)
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
+    setQueued(false)
     const fd = new FormData(e.currentTarget)
     const input: FeedbackInput = {
       helpful,
@@ -29,7 +32,7 @@ export default function FeedbackForm({ helpful }: { helpful: boolean }) {
       page_url: pathname,
     }
     if (!feedbackSchema.safeParse(input).success) return setStatus('invalid')
-    if (!token) return
+    if (!token) return setQueued(true)
     setBusy(true)
     try {
       await postForm('/api/feedback', { ...input, [HONEYPOT]: fd.get(HONEYPOT) }, token)
@@ -45,7 +48,7 @@ export default function FeedbackForm({ helpful }: { helpful: boolean }) {
   return (
     <div className="mt-4 space-y-4">
       {status !== 'success' && (
-        <form noValidate onSubmit={onSubmit} className="space-y-4">
+        <form ref={formRef} noValidate onSubmit={onSubmit} className="space-y-4">
           <Textarea
             name="comment"
             label={t(helpful ? 'feedback.commentYes' : 'feedback.commentNo')}
@@ -60,13 +63,14 @@ export default function FeedbackForm({ helpful }: { helpful: boolean }) {
             resetKey={resetKey}
           />
           {widgetFailed && <Alert tone="warning">{t('forms.verificationUnavailable')}</Alert>}
-          <Button type="submit" disabled={!token || busy}>
-            {busy ? t('forms.sending') : t('feedback.submit')}
+          <Button type="submit" disabled={busy || waiting || widgetFailed}>
+            {busy || waiting ? t('forms.sending') : t('feedback.submit')}
           </Button>
         </form>
       )}
       {/* Stays mounted so the success message is announced when the form disappears. */}
       <div role="status" aria-live="polite">
+        {waiting && <p className="text-sm text-muted">{t('forms.waitVerification')}</p>}
         {status === 'success' && <Alert tone="success">{t('feedback.thanks')}</Alert>}
         {status !== 'success' && status !== 'idle' && (
           <Alert tone="danger" title={t('forms.errorTitle')}>

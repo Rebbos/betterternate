@@ -11,11 +11,11 @@ stays ours: Ternate's blue and red with white between them (see Colour), our own
 | Utility strip: unofficial notice + hotlines               | `DisclaimerBanner`                  |
 | Grouped navigation, search, one contact button            | `Header`, `NavMenu`, `MobileNav`    |
 | Full-width hero: task-led title, search, popular services | `Home` hero                         |
-| Quick access card on the hero edge                        | `Home`, "Quick links"               |
-| Services by category with icon, summary and count         | `CategoryCard` on Home and Services |
+| Quick access row under the hero                           | `Home`, "Quick links"               |
+| Services by category with a one-line summary              | `CategoryCard` on Home and Services |
 | Emergency band                                            | `Home`                              |
 | Officials, news, report prompt, four-column footer        | `Home`, `Footer`                    |
-| Coloured banner with breadcrumbs on inner pages           | `PageHeader`                        |
+| Coloured banner on inner pages                            | `PageHeader`                        |
 | Service page: requirements, steps, fees, where to go      | `ServiceDetail`                     |
 
 Left out on purpose: weather and currency widgets, carousels, tickers, cookie banners, AI
@@ -99,3 +99,19 @@ The site should answer one question per page, so cut before adding.
 - **Two moving things at most:** the boat, and the pair of gulls.
 - **Unofficial notice:** the top banner covers every page, so don't repeat it in the footer.
 - **Corrections** go to the contact form from the footer; residents don't need a GitHub account.
+
+## Keep it plain
+
+Avoid the look of a generic template. Before adding decoration, ask what it tells a resident.
+
+- **Icons only where they help:** calling, email, external links, the menu and quick links. Not
+  beside every heading, in tinted tiles, or as blank portraits for people without a photo.
+- **Lists are ruled rows,** not a grid of cards. A box is for something that must stand apart:
+  the emergency numbers, a form, an office's contact details.
+- **Small corners, no shadows** on the page itself. Shadows are for things that float above it
+  (menus, dialogs, the search box on the blue banner).
+- **Breadcrumbs only on pages two levels deep.**
+- **Character comes from Ternate:** the Pico de Loro scene, Chavacano, and the town's blue and red.
+
+Also required: pages must not scroll sideways at 200% text size, following a link moves focus to
+the new page's heading, and Send works before the security check has finished.

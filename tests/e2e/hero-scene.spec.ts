@@ -16,7 +16,8 @@ test('home scene moves, and its button pauses and resumes it', async ({ page }) 
   await expect(play).toBeVisible()
   const paused = await boatX(page)
   await page.waitForTimeout(500)
-  expect(await boatX(page)).toBe(paused)
+  // Slower machines report a rounding difference far below one pixel.
+  expect(await boatX(page)).toBeCloseTo(paused, 1)
 
   await play.click()
   await expect.poll(() => boatX(page)).not.toBe(paused)

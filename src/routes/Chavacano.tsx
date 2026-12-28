@@ -24,7 +24,7 @@ export default function Chavacano() {
                 .map((p) => (
                   <li
                     key={p.cbk}
-                    className="flex flex-col rounded-lg border border-border bg-bg p-4 shadow-sm"
+                    className="flex flex-col rounded-lg border border-border bg-bg p-4"
                   >
                     <p lang="cbk" className="font-heading text-xl font-bold text-primary">
                       {p.cbk}

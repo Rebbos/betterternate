@@ -14,8 +14,7 @@
   "disclaimer": {
     "label": "Paalala ng site",
     "text": "Hindi opisyal na community site, walang kaugnayan sa Munisipyo ng Ternate.",
-    "link": "Hanapin ang mga opisyal na channel",
-    "hotlines": "Mga emergency hotline"
+    "link": "Hanapin ang mga opisyal na channel"
   },
   "nav": {
     "label": "Pangunahin",
@@ -315,7 +314,7 @@
   "forms": {
     "optional": "Opsyonal",
     "sending": "Ipinapadala…",
-    "waitVerification": "Hinihintay matapos ang security check…",
+    "waitVerification": "Tinatapos ang security check. Ipapadala ito agad pagkatapos. Kung may lumabas na checkbox sa itaas, i-tick ito.",
     "verificationUnavailable": "Hindi ma-load ang security check. Tingnan ang iyong koneksyon, o subukan mamaya.",
     "privacy": "Gagamitin lamang namin ang iyong ipinadala para sumagot at pagbutihin ang site.",
     "privacyLink": "Abiso sa privacy",

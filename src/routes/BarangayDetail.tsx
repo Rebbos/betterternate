@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useParams } from 'react-router'
-import { ArrowRight, MapPin, Phone, UserRound, type LucideIcon } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import PageHeader from '@/components/layout/PageHeader'
 import { BannerBadge, BannerMeta } from '@/components/town/BannerMeta'
 import { ContactLinks } from '@/components/town/ContactLinks'
@@ -17,16 +17,10 @@ import NotFound from '@/components/layout/LazyNotFound'
 /** Office slug shared by every barangay hall in content/data/offices.json. */
 const BARANGAY_HALL = 'barangay-hall'
 
-function Fact({ Icon, label, children }: { Icon: LucideIcon; label: string; children: ReactNode }) {
+function Fact({ label, children }: { label: string; children: ReactNode }) {
   return (
-    // A <dl> group may hold only <dt> and <dd>, so the icon sits inside the <dt>.
-    <div className="relative min-h-tap pl-15">
-      <dt className="text-sm text-muted">
-        <span className="absolute top-0 left-0 flex size-11 items-center justify-center rounded-md bg-primary/10 text-primary">
-          <Icon aria-hidden className="size-5" />
-        </span>
-        {label}
-      </dt>
+    <div>
+      <dt className="text-sm text-muted">{label}</dt>
       <dd className="font-semibold">{children}</dd>
     </div>
   )
@@ -75,19 +69,11 @@ export default function BarangayDetail() {
               </>
             )}
           </Alert>
-          <dl className="space-y-6 rounded-lg border border-border bg-bg p-5 shadow-sm">
-            {b.captain && (
-              <Fact Icon={UserRound} label={t('barangays.captain')}>
-                {b.captain}
-              </Fact>
-            )}
-            {b.hall_address && (
-              <Fact Icon={MapPin} label={t('barangays.hall')}>
-                {b.hall_address}
-              </Fact>
-            )}
+          <dl className="space-y-4 rounded-lg border border-border bg-bg p-5">
+            {b.captain && <Fact label={t('barangays.captain')}>{b.captain}</Fact>}
+            {b.hall_address && <Fact label={t('barangays.hall')}>{b.hall_address}</Fact>}
             {b.hotline && (
-              <Fact Icon={Phone} label={t('barangays.hotline')}>
+              <Fact label={t('barangays.hotline')}>
                 <div className="mt-1">
                   <ContactLinks name={title} phone={b.hotline} />
                 </div>
@@ -102,7 +88,7 @@ export default function BarangayDetail() {
               {services.map((s) => (
                 <li
                   key={s.slug}
-                  className="group relative flex min-h-14 items-center gap-3 rounded-lg border border-border bg-bg p-4 shadow-sm hover:border-primary hover:shadow-md motion-safe:transition"
+                  className="group relative flex min-h-14 items-center gap-3 rounded-lg border border-border bg-bg p-4 hover:border-primary motion-safe:transition"
                 >
                   <Link
                     to={`/services/${s.slug}`}

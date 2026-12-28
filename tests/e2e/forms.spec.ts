@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { stubTurnstile } from './helpers'
+import { stubTurnstile, ui } from './helpers'
 
 test('contact: Turnstile fails to load → warning shown, submit stays disabled', async ({
   page,
@@ -85,4 +85,29 @@ test('service page feedback: Yes → optional comment → thanks', async ({ page
     comment: 'Clear steps.',
     page_url: '/services/cedula',
   })
+})
+
+test('contact: Send works before the security check finishes, and sends once', async ({ page }) => {
+  await stubTurnstile(page, 'slow')
+  let sent = 0
+  await page.route('**/api/contact', async (route) => {
+    sent++
+    await route.fulfill({ json: { ok: true } })
+  })
+  await page.goto('/contact')
+  await page.waitForFunction(() => '__pass' in window)
+
+  // Mistakes are pointed out straight away, without waiting for the check.
+  await page.getByRole('button', { name: ui('contact.submit') }).click()
+  await expect(page.getByText(ui('contact.errors.message'))).toBeVisible()
+
+  await page.getByRole('textbox', { name: ui('contact.message') }).fill('Sent on a slow phone.')
+  await page.getByRole('button', { name: ui('contact.submit') }).click()
+  await expect(page.getByText(ui('forms.waitVerification'))).toBeVisible()
+  await expect(page.getByRole('button', { name: ui('forms.sending') })).toBeDisabled()
+  expect(sent).toBe(0)
+
+  await page.evaluate(() => (window as unknown as { __pass: () => void }).__pass())
+  await expect(page.getByText(ui('contact.success'))).toBeVisible()
+  expect(sent).toBe(1)
 })

@@ -1,27 +1,21 @@
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
-import { CATEGORY_ICONS, type ServiceCategory } from '@/lib/categoryIcons'
+import type { ServiceCategory } from '@/lib/categoryIcons'
 
-/** Service category with icon and summary. The whole card is the link. */
+/** Service category as a ruled row: name and what it covers. The whole row is the link. */
 export function CategoryCard({ category }: { category: ServiceCategory }) {
   const { t } = useTranslation()
-  const Icon = CATEGORY_ICONS[category]
   return (
-    <div className="group relative flex h-full gap-4 rounded-lg border border-border bg-bg p-5 shadow-sm hover:border-primary hover:shadow-md motion-safe:transition">
-      <span className="flex size-11 shrink-0 items-center justify-center rounded-md bg-primary/10 text-primary">
-        <Icon aria-hidden className="size-6" />
-      </span>
-      <div>
-        <h3 className="text-lg font-bold">
-          <Link
-            to={`/services?category=${category}`}
-            className="group-hover:text-primary after:absolute after:inset-0 after:rounded-lg"
-          >
-            {t(`categories.${category}`)}
-          </Link>
-        </h3>
-        <p className="mt-1 text-sm text-muted">{t(`categoryDescriptions.${category}`)}</p>
-      </div>
+    <div className="group relative h-full border-t border-border py-4">
+      <h3 className="text-lg font-bold">
+        <Link
+          to={`/services?category=${category}`}
+          className="text-primary group-hover:underline after:absolute after:inset-0"
+        >
+          {t(`categories.${category}`)}
+        </Link>
+      </h3>
+      <p className="mt-1 text-sm text-muted">{t(`categoryDescriptions.${category}`)}</p>
     </div>
   )
 }

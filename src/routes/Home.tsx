@@ -113,7 +113,7 @@ export default function Home() {
               <li key={s.slug}>
                 <Link
                   to={`/services/${s.slug}`}
-                  className="inline-flex min-h-tap items-center rounded-full border border-hero-text/30 bg-hero-bg px-4 py-1 text-sm hover:border-hero-text"
+                  className="inline-flex min-h-tap items-center rounded-md border border-hero-text/30 bg-hero-bg px-4 py-1 text-sm hover:border-hero-text"
                 >
                   {pick(lang, s.title_en, s.title_fil)}
                 </Link>
@@ -124,27 +124,20 @@ export default function Home() {
         <HeroScene />
       </div>
 
-      {/* Overlaps the bottom edge of the hero. */}
-      <Container className="relative -mt-10">
-        <section
-          aria-labelledby="quick-links"
-          className="rounded-lg border border-border bg-bg p-2 shadow-md"
-        >
+      <section aria-labelledby="quick-links" className="border-b border-border">
+        <Container>
           <h2 id="quick-links" className="sr-only">
             {t('home.quickActions')}
           </h2>
-          <ul className="grid grid-cols-2 gap-1 lg:grid-cols-4">
+          <ul className="grid grid-cols-2 gap-x-4 py-2 lg:grid-cols-4">
             {QUICK_LINKS.map(({ key, Icon }) => (
               <li key={key}>
-                <Link
-                  to={`/${key}`}
-                  className="flex h-full min-h-tap items-center gap-3 rounded-md p-3 hover:bg-surface max-sm:flex-col max-sm:gap-2 max-sm:text-center"
-                >
-                  <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-primary text-primary-contrast">
-                    <Icon aria-hidden className="size-5" />
-                  </span>
-                  <span>
-                    <span className="block font-semibold">{t(`nav.${key}`)}</span>
+                <Link to={`/${key}`} className="group flex min-h-14 items-center gap-3 py-2">
+                  <Icon aria-hidden className="size-5 shrink-0 text-primary" />
+                  <span className="min-w-0">
+                    <span className="block font-semibold group-hover:underline">
+                      {t(`nav.${key}`)}
+                    </span>
                     <span className="block text-sm text-muted max-sm:hidden">
                       {t(`home.actions.${key}`)}
                     </span>
@@ -153,12 +146,12 @@ export default function Home() {
               </li>
             ))}
           </ul>
-        </section>
-      </Container>
+        </Container>
+      </section>
 
       <Container>
         <Section title={t('home.categoriesTitle')}>
-          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="grid gap-x-8 border-b border-border sm:grid-cols-2 lg:grid-cols-3">
             {categories.map((c) => (
               <li key={c}>
                 <CategoryCard category={c} />
@@ -176,7 +169,7 @@ export default function Home() {
         {/* Red outline on white, so it stands out without touching the blue. */}
         <section
           aria-labelledby="home-emergency"
-          className="grid gap-6 rounded-lg border-2 border-danger bg-bg p-5 shadow-sm md:p-8 lg:grid-cols-[1fr_2fr] lg:items-center"
+          className="grid gap-6 rounded-lg border-2 border-danger bg-bg p-5 md:p-8 lg:grid-cols-[1fr_2fr] lg:items-center"
         >
           <div>
             <h2 id="home-emergency" className="text-2xl font-bold text-danger">
@@ -218,7 +211,7 @@ export default function Home() {
       <Container>
         <Section title={t('home.latestNews')}>
           <SampleScope items={news} compact>
-            <ul className="divide-y divide-border overflow-hidden rounded-lg border border-border bg-bg shadow-sm">
+            <ul className="divide-y divide-border overflow-hidden rounded-lg border border-border bg-bg">
               {news.map((n) => (
                 <li
                   key={n.slug}

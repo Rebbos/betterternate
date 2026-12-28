@@ -24,7 +24,7 @@ export default function Contact() {
         </Alert>
         <section
           aria-labelledby="contact-form"
-          className="rounded-lg border border-border bg-bg p-4 shadow-sm sm:p-6 lg:col-start-1 lg:row-start-1"
+          className="rounded-lg border border-border bg-bg p-4 sm:p-6 lg:col-start-1 lg:row-start-1"
         >
           <h2 id="contact-form" className="mb-4 text-xl font-bold md:text-2xl">
             {t('contact.formTitle')}

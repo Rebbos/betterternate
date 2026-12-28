@@ -59,8 +59,11 @@ export async function seriousA11yViolations(page: Page) {
     .map((v) => `${v.id} (${v.impact}): ${v.help} → ${v.nodes.map((n) => n.target).join(', ')}`)
 }
 
-/** Stub Turnstile so form tests never hit Cloudflare: render() issues a token at once. */
-export async function stubTurnstile(page: Page, mode: 'pass' | 'unavailable' = 'pass') {
+/**
+ * Stub Turnstile so form tests never hit Cloudflare: render() issues a token at once.
+ * With `slow`, the first token waits for `window.__pass()`.
+ */
+export async function stubTurnstile(page: Page, mode: 'pass' | 'slow' | 'unavailable' = 'pass') {
   await page.route('https://challenges.cloudflare.com/**', (route) =>
     mode === 'unavailable'
       ? route.abort()
@@ -69,7 +72,12 @@ export async function stubTurnstile(page: Page, mode: 'pass' | 'unavailable' = '
           body: `
             window.__resets = 0; let n = 0, cb;
             window.turnstile = {
-              render(el, o) { cb = o.callback; setTimeout(() => cb('token-' + ++n)); return 'w1' },
+              render(el, o) {
+                cb = o.callback;
+                window.__pass = () => cb('token-' + ++n);
+                if (${mode !== 'slow'}) setTimeout(window.__pass);
+                return 'w1'
+              },
               reset() { window.__resets++; setTimeout(() => cb('token-' + ++n)) },
               remove() {},
             };`,

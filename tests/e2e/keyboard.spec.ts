@@ -154,3 +154,12 @@ test('search: no results is announced, and Enter then does nothing', async ({ pa
   await expect(page).toHaveURL(/\/services$/)
   await expect(searchInput(page)).toBeFocused()
 })
+
+test('following a link moves focus to the new page heading', async ({ page }) => {
+  await gotoReady(page, '/services')
+  await page.getByRole('main').getByRole('link', { name: 'Get a barangay clearance' }).click()
+  await expect(page.getByRole('heading', { level: 1 })).toBeFocused()
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Get a barangay clearance')
+  await page.goBack()
+  await expect(page.getByRole('heading', { level: 1, name: 'Services' })).toBeFocused()
+})

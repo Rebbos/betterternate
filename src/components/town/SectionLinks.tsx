@@ -27,7 +27,7 @@ export function SectionLinks({ links, banner }: { links: SectionLink[]; banner?:
               className={cn(
                 'inline-flex min-h-tap items-center text-sm',
                 banner
-                  ? 'rounded-full border border-hero-text/30 px-4 hover:border-hero-text'
+                  ? 'rounded-md border border-hero-text/30 px-4 hover:border-hero-text'
                   : 'text-primary underline',
               )}
             >

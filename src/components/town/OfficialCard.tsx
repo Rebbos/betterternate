@@ -1,5 +1,4 @@
 import { useTranslation } from 'react-i18next'
-import { UserRound } from 'lucide-react'
 import { SampleBadge } from '@/components/ui/SampleBadge'
 import { cn } from '@/lib/cn'
 import { formatDate } from '@/lib/format'
@@ -11,19 +10,8 @@ export function OfficialCard({ official: o, lead }: { official: Official; lead?:
   const { t, i18n } = useTranslation()
   return (
     <div
-      className={cn(
-        'flex h-full gap-4 rounded-lg border border-border bg-bg',
-        lead ? 'p-5 shadow-sm max-sm:flex-col sm:p-6' : 'p-4',
-      )}
+      className={cn('h-full rounded-lg border border-border bg-bg', lead ? 'p-5 sm:p-6' : 'p-4')}
     >
-      <span
-        className={cn(
-          'flex shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary',
-          lead ? 'size-16 md:size-20' : 'size-11',
-        )}
-      >
-        <UserRound aria-hidden className={lead ? 'size-9' : 'size-6'} />
-      </span>
       <div className="min-w-0">
         <p className={cn('text-sm', lead ? 'font-semibold text-primary' : 'text-muted')}>
           {o.position}

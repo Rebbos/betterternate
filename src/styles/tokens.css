@@ -2,7 +2,7 @@
  * Design tokens: the ONLY place visual values live.
  * Change a value here and the whole site follows.
  * Raw values are --bt-*; @theme below maps them to Tailwind utilities
- * (bg-surface, text-muted, rounded-md, shadow-sm, font-heading, min-h-tap ...).
+ * (bg-surface, text-muted, rounded-md, shadow-md, font-heading, min-h-tap ...).
  *
  * Direction: Ternate's blue and red, kept apart by white. White does most of the work, blue
  * is the main colour, and red is a small accent that sits on white, never directly on blue.
@@ -61,12 +61,11 @@
   --bt-text-5xl: 3.25rem;
   --bt-text-6xl: 4rem;
 
-  /* Shape & depth: rounded, soft */
-  --bt-radius-sm: 0.375rem;
-  --bt-radius-md: 0.75rem;
-  --bt-radius-lg: 1.25rem;
+  /* Shape & depth: small corners, no shadows on the page itself */
+  --bt-radius-sm: 0.25rem;
+  --bt-radius-md: 0.375rem;
+  --bt-radius-lg: 0.5rem;
   --bt-radius-full: 9999px;
-  --bt-shadow-sm: 0 1px 2px rgb(16 27 51 / 0.06), 0 2px 8px rgb(16 27 51 / 0.04);
   --bt-shadow-md: 0 8px 24px rgb(16 27 51 / 0.12);
 
   /* Rhythm */
@@ -131,7 +130,6 @@
   --radius-md: var(--bt-radius-md);
   --radius-lg: var(--bt-radius-lg);
   --radius-full: var(--bt-radius-full);
-  --shadow-sm: var(--bt-shadow-sm);
   --shadow-md: var(--bt-shadow-md);
 
   --spacing: var(--bt-space);

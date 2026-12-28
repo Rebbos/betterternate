@@ -3,7 +3,7 @@ import { LayoutGrid, type LucideIcon } from 'lucide-react'
 import { CATEGORY_ICONS, type ServiceCategory } from '@/lib/categoryIcons'
 
 const button =
-  'group inline-flex min-h-tap items-center gap-2 rounded-full border border-muted px-4 text-left text-sm hover:border-primary aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:text-primary-contrast lg:w-full lg:gap-3 lg:rounded-md lg:border-transparent lg:px-3 lg:py-2 lg:text-base'
+  'group inline-flex min-h-tap items-center gap-2 rounded-md border border-muted px-4 text-left text-sm hover:border-primary aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:text-primary-contrast lg:w-full lg:gap-3 lg:rounded-md lg:border-transparent lg:px-3 lg:py-2 lg:text-base'
 
 /** Category toggles with counts: wrapping chips on phones, a sidebar list from lg. */
 export function CategoryFilter({

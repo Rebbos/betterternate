@@ -13,7 +13,7 @@ export function NewsCard({ post: n, active }: { post: NewsPostWithBody; active?:
   return (
     <div
       className={cn(
-        'group relative h-full rounded-lg border bg-bg p-5 shadow-sm hover:shadow-md motion-safe:transition',
+        'group relative h-full rounded-lg border bg-bg p-5 motion-safe:transition',
         active ? 'border-l-4 border-warning' : 'border-border hover:border-primary',
       )}
     >

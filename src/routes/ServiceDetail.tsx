@@ -58,7 +58,7 @@ export default function ServiceDetail() {
             {t(`categories.${service.category}`)}
           </Link>
           {/* The badge's tint and text colour expect the page background. */}
-          <span className="inline-flex rounded-full bg-bg">
+          <span className="inline-flex rounded-sm bg-bg">
             <SampleBadge sample={service.sample} />
           </span>
         </div>

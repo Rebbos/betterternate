@@ -1,15 +1,6 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import {
-  ExternalLink,
-  Flag,
-  Landmark,
-  Map as MapIcon,
-  Trees,
-  Umbrella,
-  Utensils,
-  type LucideIcon,
-} from 'lucide-react'
+import { ExternalLink } from 'lucide-react'
 import PageHeader from '@/components/layout/PageHeader'
 import { Group } from '@/components/town/Group'
 import { Container } from '@/components/ui/Container'
@@ -22,13 +13,7 @@ import type { TourismSpot } from '@/lib/schemas'
 const TourismMap = lazy(() => import('@/components/TourismMap'))
 
 /** Also the display order. */
-const CATEGORIES: [TourismSpot['category'], LucideIcon][] = [
-  ['beach', Umbrella],
-  ['nature', Trees],
-  ['heritage', Landmark],
-  ['landmark', Flag],
-  ['food', Utensils],
-]
+const CATEGORIES: TourismSpot['category'][] = ['beach', 'nature', 'heritage', 'landmark', 'food']
 
 const osmLink = (lat: number, lng: number) =>
   `https://www.openstreetmap.org/?mlat=${lat}&mlon=${lng}#map=16/${lat}/${lng}`
@@ -52,9 +37,8 @@ function useNearViewport<T extends Element>() {
 export default function Tourism() {
   const { t, i18n } = useTranslation()
   const spots = getTourismSpots()
-  const groups = CATEGORIES.map(([category, Icon]) => ({
+  const groups = CATEGORIES.map((category) => ({
     category,
-    Icon,
     items: spots.filter((s) => s.category === category),
   })).filter((g) => g.items.length)
   const [mapRef, showMap] = useNearViewport<HTMLDivElement>()
@@ -65,13 +49,13 @@ export default function Tourism() {
       <SampleScope items={spots}>
         <Container className="grid gap-x-8 gap-y-10 py-8 md:py-12 lg:grid-cols-[3fr_2fr]">
           <div className="grid content-start gap-x-4 gap-y-8 sm:grid-cols-2">
-            {groups.map(({ category, Icon, items }) => (
-              <Group key={category} Icon={Icon} title={t(`tourism.categories.${category}`)}>
+            {groups.map(({ category, items }) => (
+              <Group key={category} title={t(`tourism.categories.${category}`)}>
                 <ul className="space-y-4">
                   {items.map((s) => (
                     <li
                       key={s.slug}
-                      className="flex flex-col items-start rounded-lg border border-border bg-bg p-5 shadow-sm"
+                      className="flex flex-col items-start rounded-lg border border-border bg-bg p-5"
                     >
                       <h3 className="text-lg font-bold">{s.name}</h3>
                       <p className="mt-1 mb-3 text-sm text-muted">
@@ -96,7 +80,7 @@ export default function Tourism() {
           </div>
 
           <div className="lg:sticky lg:top-24 lg:self-start">
-            <Group Icon={MapIcon} title={t('tourism.map')}>
+            <Group title={t('tourism.map')}>
               <p className="mb-3 text-sm text-muted">{t('tourism.mapLead')}</p>
               {/* Fixed height reserves space so the lazy map doesn't shift the layout;
                 `isolate` keeps Leaflet's z-indexes below the sticky header. */}

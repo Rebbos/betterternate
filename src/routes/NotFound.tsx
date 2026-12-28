@@ -44,11 +44,9 @@ export default function NotFound() {
               <li key={key}>
                 <Link
                   to={`/${key}`}
-                  className="flex min-h-14 items-center gap-4 rounded-lg border border-border bg-bg p-4 font-semibold shadow-sm hover:border-primary hover:text-primary hover:shadow-md motion-safe:transition"
+                  className="flex min-h-14 items-center gap-3 rounded-lg border border-border bg-bg p-4 font-semibold hover:border-primary hover:text-primary motion-safe:transition"
                 >
-                  <span className="flex size-11 shrink-0 items-center justify-center rounded-md bg-primary/10 text-primary">
-                    <Icon aria-hidden className="size-6" />
-                  </span>
+                  <Icon aria-hidden className="size-5 shrink-0 text-primary" />
                   {t(`nav.${key}`)}
                 </Link>
               </li>

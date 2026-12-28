@@ -14,8 +14,8 @@ export default function Header({ onSearch }: { onSearch: () => void }) {
 
   return (
     <header className="sticky top-0 z-30 border-b border-border bg-bg">
-      <Container className="flex min-h-16 items-center gap-1">
-        <Link to="/" className="mr-auto flex min-h-tap items-center gap-3">
+      <Container className="flex min-h-16 flex-wrap items-center gap-1">
+        <Link to="/" className="mr-auto flex min-h-tap min-w-0 items-center gap-3">
           <LogoMark className="size-10" />
           <span>
             <span className="block font-heading text-lg font-bold leading-tight tracking-tight">
