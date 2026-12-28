@@ -5,6 +5,9 @@ dist
 .env
 .env.*
 !.env.example
+*.pem
+*.key
+.claude/settings.local.json
 test-results
 playwright-report
 .lighthouseci

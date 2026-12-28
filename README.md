@@ -22,7 +22,7 @@ identity.
 | Content  | Markdown + JSON in `/content`, validated with zod at build time            |
 | Search   | fuse.js over a prebuilt index; works offline                               |
 | Offline  | Service worker (vite-plugin-pwa) precaches the app, content and search     |
-| Hosting  | Netlify (static site + `netlify/functions`); Vercel setup kept but paused  |
+| Hosting  | Vercel (static site + `/api` functions + cron); Netlify kept as a backup   |
 | Forms    | Cloudflare Turnstile (verified server-side) → Postgres (Neon)              |
 | Tests    | Vitest + Testing Library, Playwright + axe, Lighthouse CI                  |
 
@@ -48,6 +48,7 @@ work on the site.
 | `TURNSTILE_SECRET_KEY`    | server only | Turnstile secret, used by `/api` to verify tokens  |
 | `DATABASE_URL`            | server only | Postgres connection string; optional locally       |
 | `NETLIFY_DATABASE_URL`    | server only | Set by Netlify DB; used if `DATABASE_URL` is empty |
+| `CRON_SECRET`             | server only | Protects `/api/purge-old` on Vercel                |
 
 `.env.example` ships Cloudflare's published **always-pass test keys**
 (`1x00000000000000000000AA` / `1x0000000000000000000000000000000AA`): the widget passes
@@ -70,9 +71,25 @@ bot protection off.
 | `npm run lhci`             | Lighthouse CI with mobile budgets (needs Chrome or `CHROME_PATH`) |
 | `npm run db:migrate`       | Apply `migrations/*.sql` to `DATABASE_URL`                        |
 
-## Deploying to Netlify (one-time setup)
+## Deploying to Vercel (primary)
 
-Deploys use **Netlify's Git integration**: every push to `main` deploys to production, and
+Every push to `main` deploys to production through Vercel's Git integration, and every pull
+request gets a preview. Production deploys run the database migrations before the build.
+
+1. **Import the repo** in Vercel (_Add New → Project_). Build settings come from `vercel.json`.
+2. **Add a database:** connect Neon from the project's _Storage_ tab, which sets `DATABASE_URL`.
+   Set the function region to Singapore (`sin1`). Give previews their own Neon branch.
+3. **Add the environment variables**, marking all but the first as Sensitive:
+   - `VITE_TURNSTILE_SITE_KEY`: the site key (needed at build time)
+   - `TURNSTILE_SECRET_KEY`: the real secret. Production refuses Cloudflare's test secrets.
+   - `CRON_SECRET`: any long random string; protects the daily `/api/purge-old`
+4. **Redeploy**, then run the checks under the Netlify steps with your Vercel address.
+
+Security headers and allowed domains are explained in [docs/SECURITY.md](docs/SECURITY.md).
+
+## Backup host: Netlify (one-time setup)
+
+The backup deploys use **Netlify's Git integration**: every push to `main` deploys to production, and
 every pull request gets its own deploy preview. GitHub Actions (`.github/workflows/ci.yml`)
 runs all the tests on each PR. `netlify.toml` holds the build settings, security headers and
 SPA fallback, and `netlify/functions/api.ts` serves `/api/*` using the handlers in `/api`.
@@ -119,36 +136,20 @@ SPA fallback, and `netlify/functions/api.ts` serves `/api/*` using the handlers 
 maintainers: submissions contain names and emails.
 `SELECT * FROM submissions WHERE status = 'new' ORDER BY created_at DESC;`
 
-**Data retention:** `netlify/functions/purge-old.ts` runs daily on the production deploy and
-deletes submissions older than 180 days (`RETENTION_DAYS` in `server/retention.ts`, stated in
+**Data retention:** a daily job (`api/purge-old.ts` on Vercel, `netlify/functions/purge-old.ts` on
+Netlify) deletes submissions older than 180 days (`RETENTION_DAYS` in `server/retention.ts`, stated in
 the privacy notice). Its runs show under _Logs → Functions → purge-old_ in Netlify.
 
 Security headers (CSP, nosniff, frame and permissions policies) and the SPA fallback are in
-`netlify.toml`. `vercel.json` keeps a copy for the paused Vercel setup;
+`netlify.toml`. `vercel.json` holds the same set;
 `tests/unit/hosting-config.test.ts` fails if the two drift apart.
-
-<!--
-## Deploying to Vercel (PAUSED: Netlify is the deployed site for now)
-
-To turn Vercel back on: delete the "git" block in vercel.json, then follow these steps.
-The /api handlers are already Vercel Functions, so no code changes are needed.
-
-1. Import the repo: in Vercel, choose Add New → Project and import this GitHub repo.
-   Build settings come from vercel.json.
-2. Add a database: under the project's Storage tab, add Neon from the Marketplace and
-   connect it. This sets DATABASE_URL. Set Settings → Functions → Region to Singapore (sin1).
-3. Create the table: npm run db:migrate (see the Netlify steps above).
-4. Turnstile: add your Vercel domain(s) to the widget. In Settings → Environment Variables,
-   add VITE_TURNSTILE_SITE_KEY and TURNSTILE_SECRET_KEY (mark it Sensitive).
-5. Redeploy, then run the same checks as above.
--->
 
 ## Project structure
 
 ```
-api/                 Form API handlers: contact.ts, feedback.ts, health.ts
+api/                 Form API handlers: contact, feedback, health, purge-old (cron)
 netlify/functions/    api.ts: serves /api/* on Netlify using the handlers above
-server/              Shared server code: submit handler (Turnstile + zod), db.ts
+server/              Shared server code: submit handler, rate limit, retention, db.ts
 content/             Volunteer-editable data
   data/*.json          hotlines, offices, officials, barangays, tourism, documents
   services/*.md        one file per service (frontmatter + notes)

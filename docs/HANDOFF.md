@@ -15,8 +15,8 @@ Each stream edits only its own files, so they can run in parallel.
 
 | Stream   | Owns                                                                                                                                           | Status                                                                           |
 | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
-| Backend  | `server/`, `api/`, `netlify/functions/`, `migrations/`, `scripts/db-migrate.ts`, `src/lib/forms.ts`, `tests/api/`                              | In progress                                                                      |
-| Security | `vercel.json`, `netlify.toml`, `netlify/edge-functions/`, `package*.json`, `.github/`, `docs/SECURITY.md`, `tests/unit/hosting-config.test.ts` | In progress                                                                      |
+| Backend  | `server/`, `api/`, `netlify/functions/`, `migrations/`, `scripts/db-migrate.ts`, `src/lib/forms.ts`, `tests/api/`                              | Done                                                                             |
+| Security | `vercel.json`, `netlify.toml`, `netlify/edge-functions/`, `package*.json`, `.github/`, `docs/SECURITY.md`, `tests/unit/hosting-config.test.ts` | Done                                                                             |
 | QA       | `tests/e2e/`, `playwright.config.ts`, `lighthouserc.json`, `docs/QA.md`                                                                        | In progress                                                                      |
 | UI/UX    | `src/components/`, `src/routes/`, `src/styles/`, `src/i18n/`, `tests/unit/{home,layout}.test.tsx`                                              | Foundation + Home done; inner pages in progress (design rules: `docs/DESIGN.md`) |
 
@@ -26,13 +26,14 @@ Each stream edits only its own files, so they can run in parallel.
 - `npm audit`: 1 critical (cross-spawn), 4 moderate (glob, minimatch, workbox-build,
   vite-plugin-pwa).
 
-## Known gaps to close
+## Open decisions for the owner
 
-- Body-size limit trusts `Content-Length`; a chunked request skips it.
-- No rate limiting on the public forms.
-- Turnstile `hostname` / `action` are not checked.
-- No `Strict-Transport-Security` or `Cross-Origin-Opener-Policy` header.
-- README still calls Netlify the primary host; it is Vercel.
+- Primary domain: canonical URLs, sitemap and analytics still point at the Netlify backup
+  (`src/lib/site.ts`, `index.html`, `public/`, `scripts/generate-*.cjs`).
+- A real contact for vulnerability reports (`docs/SECURITY.md`).
+- Whether to show the national 911 number; rule 5 keeps every number a placeholder for now.
+
+Migration `0003_rate_limits.sql` runs by itself on the next production deploy from `main`.
 
 ## Reference study
 

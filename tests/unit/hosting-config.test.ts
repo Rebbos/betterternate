@@ -50,3 +50,51 @@ test('both hosts fall back to index.html for app routes, but not for /api', () =
   // On Netlify, functions with a config.path take priority over the /* fallback.
   expect(readFileSync('netlify/functions/api.ts', 'utf8')).toMatch(/path: \[\s*'\/api\//)
 })
+
+const headers = vercelRules['/*']
+const csp = Object.fromEntries(
+  headers['Content-Security-Policy'].split(';').map((directive) => {
+    const [name, ...sources] = directive.trim().split(/\s+/)
+    return [name, sources]
+  }),
+)
+
+test('HSTS is long-lived but not preloaded (preload is hard to undo)', () => {
+  const hsts = headers['Strict-Transport-Security']
+  expect(Number(/max-age=(\d+)/.exec(hsts)?.[1])).toBeGreaterThanOrEqual(31536000)
+  expect(hsts).not.toMatch(/preload/i)
+})
+
+test('the page is isolated from cross-origin windows and frames', () => {
+  expect(headers['Cross-Origin-Opener-Policy']).toBe('same-origin')
+  expect(headers['X-Frame-Options']).toBe('DENY')
+  expect(csp['frame-ancestors']).toEqual(["'none'"])
+})
+
+test('CSP allows only the scripts and third parties listed in docs/SECURITY.md', () => {
+  const turnstile = 'https://challenges.cloudflare.com'
+  expect(csp['default-src']).toEqual(["'self'"])
+  expect(csp['script-src']).toEqual([
+    "'self'",
+    turnstile,
+    'https://static.cloudflareinsights.com', // analytics script
+  ])
+  expect(csp['connect-src']).toEqual([
+    "'self'",
+    turnstile,
+    'https://cloudflareinsights.com', // analytics reports
+  ])
+  expect(csp['frame-src']).toEqual([turnstile])
+  expect(csp['img-src']).toEqual(["'self'", 'data:', 'https://tile.openstreetmap.org'])
+  expect(csp['worker-src']).toEqual(["'self'"]) // service worker
+  expect(csp['object-src']).toEqual(["'none'"])
+  expect(csp['base-uri']).toEqual(["'self'"])
+  expect(csp['form-action']).toEqual(["'self'"])
+})
+
+test('Vercel never caches /api responses', () => {
+  expect(vercel.headers.find((h) => h.source === '/api/(.*)')?.headers).toContainEqual({
+    key: 'Cache-Control',
+    value: 'no-store',
+  })
+})

@@ -1,11 +1,16 @@
 # Runs on every PR (and on main): the same checks as locally, plus browser tests and Lighthouse.
-# Deploys are handled by Netlify's Git integration, not here.
+# Deploys are not done here: Vercel's Git integration deploys the site (Netlify is the backup
+# host, through its own Git integration). This workflow needs no secrets and gets none.
 name: CI
 
 on:
   pull_request:
   push:
     branches: [main]
+
+# Least privilege: the token can read the code and nothing else.
+permissions:
+  contents: read
 
 concurrency:
   group: ci-${{ github.ref }}
@@ -20,11 +25,20 @@ jobs:
       VITE_TURNSTILE_SITE_KEY: 1x00000000000000000000AA
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false # nothing here pushes, so don't leave the token on disk
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
       - run: npm ci
+
+      - name: Security audit (production dependencies; fails on high/critical)
+        run: npm audit --omit=dev --audit-level=high
+      # Build and test tools never reach visitors, so this one reports without blocking a PR.
+      - name: Security audit (all dependencies; report only)
+        run: npm audit --audit-level=high
+        continue-on-error: true
 
       - name: Content (catches bad volunteer edits early)
         run: npm run validate:content
