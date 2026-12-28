@@ -31,3 +31,32 @@ buttons and scroll-reveal sections (they cost data, or hide content until a scri
 - Card titles are links; the whole card is clickable through `after:absolute after:inset-0`.
 - Placeholder records always show `SampleBadge`.
 - No empty categories, invented statistics or stock photos.
+
+## Comparison with other Better LGU sites
+
+Home pages opened in Chromium at 360px on 28 December 2026, 4 to 8 seconds after load. Ours was
+a local production build. Weather, map and analytics hosts were blocked, so some of the other
+sites weigh more in real use. "Errors" are places failing automated WCAG 2.1 A/AA checks (axe).
+"Small targets" are links and buttons under 44px tall, not counting links inside text.
+
+| Site           | Download | Errors | Small targets | Worth learning from                                    |
+| -------------- | -------- | ------ | ------------- | ------------------------------------------------------ |
+| Better Ternate | 205 KB   | 0      | 1 of 60       |                                                        |
+| Bacoor         | 197 KB   | 2      | 7 of 63       | "What brings you here?" lists tasks, not site sections |
+| Carmona        | 267 KB   | 0      | 1 of 61       | Hotlines show their source and the date checked        |
+| Naic           | 303 KB   | 0      | 8 of 52       | Plain wording, large text option                       |
+| Quezon City    | 367 KB   | 7      | 5 of 74       | Town facts with the source named                       |
+| Solano         | 467 KB   | 3      | 31 of 90      | Third language (Ilocano)                               |
+| Makati         | 657 KB   | 0      | 0 of 68       | Very quiet first screen: a question and a search box   |
+| Tanza          | 987 KB   | 0      | 26 of 67      | Popular services inside the search card                |
+| Indang         | 1.1 MB   | 11     | 37 of 87      | Deep service categories                                |
+| Trece Martires | 1.6 MB   | 5      | 35 of 64      | Strong, simple headline                                |
+| Los Baños      | 2.0 MB   | 38     | 27 of 54      | History timeline                                       |
+| BetterGov.ph   | 2.8 MB   | 11     | 14 of 73      | Most-requested services with time and fee              |
+
+Common problems to avoid: scrolling hotline tickers that can't be read or tapped easily, three
+stacked bars above the page on phones, headlines that only say "Welcome", and AI buttons
+covering content.
+
+Not compared: Calatagan (hosting paused); Cavite City, Tagaytay, Dasmariñas and Baler (they
+redirect to addresses the session couldn't reach).
