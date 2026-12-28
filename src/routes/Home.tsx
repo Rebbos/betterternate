@@ -108,12 +108,12 @@ export default function Home() {
           </form>
 
           <h2 className="sr-only">{t('home.popular')}</h2>
-          <ul className="mt-4 flex flex-wrap justify-center gap-2">
+          <ul className="mt-4 grid grid-cols-[repeat(auto-fit,minmax(min(100%,9rem),1fr))] gap-2 sm:flex sm:flex-wrap sm:justify-center">
             {popular.map((s) => (
               <li key={s.slug}>
                 <Link
                   to={`/services/${s.slug}`}
-                  className="inline-flex min-h-tap items-center rounded-md border border-hero-text/30 bg-hero-bg px-4 py-1 text-sm hover:border-hero-text"
+                  className="flex h-full min-h-tap items-center justify-center rounded-md border border-hero-text/30 bg-hero-bg px-3 py-2 text-sm leading-snug text-balance hover:border-hero-text sm:px-4 sm:py-1"
                 >
                   {pick(lang, s.title_en, s.title_fil)}
                 </Link>

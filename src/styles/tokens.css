@@ -135,7 +135,7 @@
   --spacing: var(--bt-space);
   --spacing-tap: var(--bt-tap);
 
-  --animate-slide-in: bt-slide-in 200ms ease-out;
+  --animate-unroll: bt-unroll 180ms ease-out;
   /* Home hero scene */
   --animate-drift: bt-drift 28s ease-in-out infinite alternate;
   --animate-bob: bt-bob 2.6s ease-in-out infinite alternate;
@@ -143,9 +143,13 @@
   --animate-flap: bt-flap 0.7s ease-in-out infinite alternate;
 }
 
-@keyframes bt-slide-in {
+/* The phone menu opens downwards; its first 4rem (the header row) is there from the start. */
+@keyframes bt-unroll {
   from {
-    transform: translateX(100%);
+    clip-path: inset(0 0 calc(100% - 4rem) 0);
+  }
+  to {
+    clip-path: inset(0);
   }
 }
 

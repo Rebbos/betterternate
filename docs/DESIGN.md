@@ -113,5 +113,13 @@ Avoid the look of a generic template. Before adding decoration, ask what it tell
 - **Breadcrumbs only on pages two levels deep.**
 - **Character comes from Ternate:** the Pico de Loro scene, Chavacano, and the town's blue and red.
 
+## Phone menu
+
+- Below `lg` the menu opens exactly over the header: the logo and language button stay put, the
+  burger becomes the close button in the same spot, and the links unroll underneath.
+- It uses the same groups as the desktop menu (`HEADER_NAV`), in two columns, and fits a 360×640
+  phone without scrolling. At large text sizes it becomes one column and scrolls inside itself.
+- It closes on X, Escape, a tap outside, choosing a page, or turning a tablet to the desktop layout.
+
 Also required: pages must not scroll sideways at 200% text size, following a link moves focus to
 the new page's heading, and Send works before the security check has finished.

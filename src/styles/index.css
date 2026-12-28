@@ -14,6 +14,10 @@
   body {
     overflow-wrap: break-word;
   }
+  /* The page behind the open menu must not scroll under a finger. */
+  html:has(#site-menu[open]) {
+    overflow: hidden;
+  }
   .grid > * {
     min-width: 0;
   }
