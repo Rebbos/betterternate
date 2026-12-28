@@ -4,7 +4,6 @@ import type {
   NewsPost,
   Office,
   Official,
-  Phrase,
   PublicDocument,
   Service,
   TourismSpot,
@@ -18,7 +17,10 @@ import type {
 
 type MdFile = { data: unknown; html: string }
 
-const json = import.meta.glob<unknown>('/content/data/*.json', { eager: true, import: 'default' })
+const json = import.meta.glob<unknown>(['/content/data/*.json', '!**/chavacano.json'], {
+  eager: true,
+  import: 'default',
+})
 const serviceFiles = import.meta.glob<MdFile>('/content/services/*.md', {
   eager: true,
   import: 'default',
@@ -52,7 +54,6 @@ export const getOffice = (slug: string) => getOffices().find((o) => o.slug === s
 export const getBarangays = () => data<Barangay>('barangays')
 export const getBarangay = (slug: string) => getBarangays().find((b) => b.slug === slug)
 export const getTourismSpots = () => data<TourismSpot>('tourism')
-export const getChavacanoPhrases = () => data<Phrase>('chavacano')
 export const getDocuments = () => data<PublicDocument>('documents')
 
 /** Newest advisory whose `expires` date (YYYY-MM-DD) is today or later. */

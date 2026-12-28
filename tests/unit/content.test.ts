@@ -1,8 +1,8 @@
 import { expect, test } from 'vitest'
 import { parseMarkdownFile } from '../../scripts/markdown'
+import { getChavacanoPhrases } from '@/lib/chavacano'
 import {
   getActiveAdvisory,
-  getChavacanoPhrases,
   getBarangay,
   getBarangays,
   getDocuments,

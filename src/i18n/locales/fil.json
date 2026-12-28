@@ -54,6 +54,8 @@
     "foi": "Freedom of Information"
   },
   "home": {
+    "pauseMotion": "Ihinto ang gumagalaw na larawan",
+    "playMotion": "Pagalawin ang larawan",
     "title": "Ano ang kailangan mo sa Ternate?",
     "searchLabel": "Ano ang kailangan mo?",
     "searchPlaceholder": "hal. barangay clearance, cedula, hotline",

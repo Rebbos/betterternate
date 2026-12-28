@@ -72,3 +72,8 @@
     @apply bg-surface font-semibold;
   }
 }
+
+/* Home hero scene, stopped by its pause button. Outside the layers so it beats animate-*. */
+.bt-scene[data-paused] * {
+  animation-play-state: paused;
+}

@@ -54,6 +54,8 @@
     "foi": "Freedom of Information"
   },
   "home": {
+    "pauseMotion": "Pause the moving scene",
+    "playMotion": "Play the moving scene",
     "title": "What do you need in Ternate?",
     "searchLabel": "What do you need?",
     "searchPlaceholder": "e.g. barangay clearance, cedula, hotline",

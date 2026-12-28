@@ -11,7 +11,7 @@ import {
   Search,
   UserRound,
 } from 'lucide-react'
-import { CoastArt } from '@/components/layout/Logo'
+import HeroScene from '@/components/layout/HeroScene'
 import { Alert } from '@/components/ui/Alert'
 import { Button, ButtonLink } from '@/components/ui/Button'
 import { CategoryCard } from '@/components/ui/CategoryCard'
@@ -76,8 +76,7 @@ export default function Home() {
       )}
 
       <div className="bt-inverse relative overflow-hidden bg-hero-bg text-hero-text">
-        <CoastArt className="pointer-events-none absolute inset-x-0 bottom-0 h-64 md:h-80" />
-        <Container className="relative pb-64 pt-10 text-center md:pb-80 md:pt-14">
+        <Container className="relative z-10 pb-64 pt-10 text-center md:pb-80 md:pt-14">
           <Link
             to="/chavacano"
             className="inline-flex min-h-tap flex-wrap items-center justify-center gap-x-2 text-hero-muted hover:text-hero-text"
@@ -135,6 +134,7 @@ export default function Home() {
             ))}
           </ul>
         </Container>
+        <HeroScene />
       </div>
 
       {/* Overlaps the bottom edge of the hero. */}

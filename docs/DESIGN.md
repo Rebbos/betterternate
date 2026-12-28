@@ -50,7 +50,9 @@ don't clash.
 The owner liked Carmona and Trece Martires most. What they share: one strong colour, a short
 centred headline with one accent, and a drawing that belongs to that town. Ours is the bay
 with Pico de Loro (the beak-shaped peak and its rock pillar), a bangka and sun rays:
-`CoastArt` in `src/components/layout/Logo.tsx`. It is drawn for this site, stays one size at
+`HeroScene`.
+The boat rocks and gulls fly by; motion uses `transform` only, stops for reduced-motion devices,
+and has a pause button (required by WCAG 2.2.2, so keep it). It is drawn for this site, stays one size at
 every width, and adds no image download. Keep it for the home hero; inner pages stay plain.
 
 The home page shows an advisory above the hero only while a news post has `category: advisory`

@@ -138,10 +138,43 @@
   --spacing-tap: var(--bt-tap);
 
   --animate-slide-in: bt-slide-in 200ms ease-out;
+  /* Home hero scene */
+  --animate-drift: bt-drift 28s ease-in-out infinite alternate;
+  --animate-bob: bt-bob 2.6s ease-in-out infinite alternate;
+  --animate-fly: bt-fly 40s linear infinite;
+  --animate-flap: bt-flap 0.7s ease-in-out infinite alternate;
 }
 
 @keyframes bt-slide-in {
   from {
     transform: translateX(100%);
+  }
+}
+
+@keyframes bt-drift {
+  to {
+    transform: translateX(110%);
+  }
+}
+@keyframes bt-bob {
+  from {
+    transform: translateY(2%) rotate(-2.5deg);
+  }
+  to {
+    transform: translateY(-2%) rotate(2.5deg);
+  }
+}
+/* From just off the left edge to just off the right; --x is where the gull rests when still. */
+@keyframes bt-fly {
+  from {
+    transform: translateX(calc(-3rem - var(--x)));
+  }
+  to {
+    transform: translateX(calc(100vw + 3rem - var(--x)));
+  }
+}
+@keyframes bt-flap {
+  to {
+    transform: scaleY(0.35);
   }
 }
