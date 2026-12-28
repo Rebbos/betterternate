@@ -9,7 +9,7 @@ const renderAt = (path: string) =>
 test('home has hero search, quick actions, latest news', async () => {
   renderAt('/')
   expect(await screen.findByRole('heading', { level: 1 })).toHaveTextContent(
-    'Services and information for Ternate, Cavite',
+    'What do you need in Ternate?',
   )
   expect(document.querySelector('meta[property="og:image"]')).toHaveAttribute(
     'content',

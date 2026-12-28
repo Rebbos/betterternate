@@ -39,11 +39,14 @@ export default function PageHeader({
   return (
     <div className="bt-inverse bg-hero-bg text-hero-text">
       <Container className="py-8 md:py-12">
-        <nav aria-label={t('breadcrumb.label')} className="mb-3 text-sm">
+        <nav aria-label={t('breadcrumb.label')} className="mb-1 text-sm">
           <ol className="flex flex-wrap items-center gap-1 text-hero-muted">
             {[{ to: '/', label: t('breadcrumb.home') }, ...(crumbs ?? [])].map((c) => (
               <li key={c.to} className="flex items-center gap-1">
-                <Link to={c.to} className="underline hover:text-hero-text">
+                <Link
+                  to={c.to}
+                  className="inline-flex min-h-tap items-center underline hover:text-hero-text"
+                >
                   {c.label}
                 </Link>
                 <ChevronRight aria-hidden className="size-4" />

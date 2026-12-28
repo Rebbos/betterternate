@@ -55,7 +55,8 @@
     "foi": "Freedom of Information"
   },
   "home": {
-    "title": "Services and information for Ternate, Cavite",
+    "eyebrow": "Ternate, Cavite",
+    "title": "What do you need in Ternate?",
     "searchLabel": "What do you need?",
     "searchPlaceholder": "e.g. barangay clearance, cedula, hotline",
     "quickActions": "Quick links",
@@ -102,6 +103,27 @@
   },
   "services": {
     "lead": "Step-by-step guides to common government transactions in Ternate.",
+    "searchLabel": "Find a service",
+    "searchPlaceholder": "e.g. cedula, birth certificate",
+    "categories": "Categories",
+    "allTitle": "All services",
+    "showAll": "Show all services",
+    "emptyTitle": "No guides here yet",
+    "emptyText": "Volunteers haven't written a guide for this category. See all services, or tell us what you need.",
+    "unknownTitle": "Category not found",
+    "unknownText": "The link may be old or mistyped. See all services instead.",
+    "suggest": "Suggest a guide",
+    "office": "Office",
+    "keyFacts": "At a glance",
+    "fee": "Fee",
+    "where": "Where",
+    "feeCount_one": "{{count}} fee, see list",
+    "feeCount_other": "{{count}} fees, see list",
+    "noFee": "No fee listed",
+    "sampleValue": "Sample: {{value}}",
+    "confirmTitle": "Confirm before you go",
+    "confirmText": "Requirements, fees and schedules can change. Check with the office first.",
+    "requirementsHint": "Tick each item as you prepare it. Ticks aren't saved.",
     "filter": "Filter by category",
     "all": "All",
     "processingTime": "Processing time",
@@ -120,6 +142,8 @@
   },
   "hotlines": {
     "lead": "Tap a number to call. Emergency numbers are listed first.",
+    "sampleNote": "These are sample numbers, not real hotlines. Don't rely on them in an emergency.",
+    "offline": "After your first visit, this page also opens without internet.",
     "types": {
       "emergency": "Emergency",
       "health": "Health",
@@ -131,7 +155,10 @@
   },
   "government": {
     "lead": "Elected officials and municipal offices of Ternate.",
-    "officials": "Elected officials",
+    "executive": "Mayor and Vice Mayor",
+    "council": "Sangguniang Bayan",
+    "councilLead": "The municipal council. It passes local ordinances and is led by the Vice Mayor.",
+    "officesLead": "Check the hours, then tap a number to call.",
     "offices": "Offices directory",
     "term": "Term: {{start}} – {{end}}"
   },
@@ -139,6 +166,13 @@
     "lead": "Ternate has {{total}} barangays. Select one for contact details.",
     "title": "Barangay {{name}}",
     "unverified": "These details have not been verified yet.",
+    "verified": "A volunteer has checked these details against an official source.",
+    "verifiedBadge": "Verified",
+    "unverifiedBadge": "Not verified",
+    "directory": "Barangay directory",
+    "details": "Barangay details",
+    "services": "Services at the barangay hall",
+    "others": "Other barangays",
     "captain": "Punong Barangay",
     "hall": "Barangay hall",
     "hotline": "Hotline",
@@ -146,6 +180,7 @@
   },
   "transparency": {
     "lead": "Public documents on how the municipality plans and spends.",
+    "budgetTitle": "Local government budgets",
     "budgetNote": "Budget data for local governments, where available, is published on BetterGov's public budget portal.",
     "budgetLink": "Open budget.bettergov.ph",
     "categories": {
@@ -166,6 +201,9 @@
     },
     "openMap": "Open in OpenStreetMap",
     "map": "Map",
+    "mapLead": "Tap a marker to see the name of the place.",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
     "osmContributors": "contributors"
   },
   "news": {
@@ -175,10 +213,16 @@
       "announcement": "Announcement",
       "event": "Event"
     },
-    "source": "Original source"
+    "source": "Original source",
+    "active": "Active advisories",
+    "latest": "Latest posts",
+    "until": "In effect until {{date}}",
+    "ended": "This advisory ended on {{date}}.",
+    "more": "More news"
   },
   "about": {
     "lead": "What this site is, where the information comes from, and how to help.",
+    "onThisPage": "On this page",
     "purposeTitle": "Purpose",
     "purpose": "Better Ternate is a volunteer-run guide that organizes local government information by what people need to do, like getting a barangay clearance or finding an emergency number, in English and Filipino.",
     "officialTitle": "Official channels",
@@ -198,7 +242,7 @@
     "privacyIntro": "We follow the Data Privacy Act of 2012 (Republic Act No. 10173) and collect as little as possible.",
     "privacyStorage": "Your language and theme choices are saved only in your own browser. We use no tracking cookies or ads.",
     "privacyForms": "If you send us a message or feedback, we keep only what you submit, use it only to respond or fix the site, and delete it automatically after 180 days.",
-    "privacyThirdParty": "The map loads tiles from OpenStreetMap, which can see your IP address.",
+    "privacyThirdParty": "Some parts of the site come from other services, which can see your IP address: map tiles from OpenStreetMap, and the form security check and visit counts from Cloudflare. To stop spam, we also keep a scrambled code made from your IP address for up to about a day after you send a form. We never store the address itself.",
     "privacyRights": "You may ask to access, correct or delete information you sent us through the contact page."
   },
   "search": {
@@ -222,6 +266,8 @@
   },
   "contact": {
     "lead": "Ask a question, report a problem with this site, or suggest a correction.",
+    "formTitle": "Send us a message",
+    "beforeTitle": "Before you write",
     "notOfficial": "This form reaches Better Ternate volunteers, not the municipal government. It is not for emergencies or official requests. For emergencies, see",
     "anonymous": "Submit anonymously",
     "anonymousHint": "We won't ask for or keep your name or email. We can't reply to you.",
@@ -272,7 +318,8 @@
       "verification": "The security check failed or expired. Please try again.",
       "invalid": "Some fields aren't valid. Check the form and try again.",
       "network": "You seem to be offline. Your message wasn't sent; please try again when connected.",
-      "server": "Something went wrong on our side. Please try again later."
+      "server": "Something went wrong on our side. Please try again later.",
+      "rate-limited": "Too many messages came from your connection. What you typed is still here; please try again in about 10 minutes."
     }
   },
   "offline": {
@@ -296,7 +343,8 @@
   "notFound": {
     "title": "Page not found",
     "text": "We couldn’t find that page. It may have moved.",
-    "home": "Go to the home page"
+    "home": "Go to the home page",
+    "links": "Try one of these pages"
   },
   "devui": {
     "title": "UI primitives",

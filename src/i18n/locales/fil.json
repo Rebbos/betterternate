@@ -55,7 +55,8 @@
     "foi": "Freedom of Information"
   },
   "home": {
-    "title": "Mga serbisyo at impormasyon para sa Ternate, Cavite",
+    "eyebrow": "Ternate, Cavite",
+    "title": "Ano ang kailangan mo sa Ternate?",
     "searchLabel": "Ano ang kailangan mo?",
     "searchPlaceholder": "hal. barangay clearance, cedula, hotline",
     "quickActions": "Mabilisang link",
@@ -102,6 +103,27 @@
   },
   "services": {
     "lead": "Hakbang-hakbang na gabay sa mga karaniwang transaksyon sa pamahalaan ng Ternate.",
+    "searchLabel": "Maghanap ng serbisyo",
+    "searchPlaceholder": "hal. cedula, birth certificate",
+    "categories": "Mga kategorya",
+    "allTitle": "Lahat ng serbisyo",
+    "showAll": "Ipakita lahat ng serbisyo",
+    "emptyTitle": "Wala pang gabay dito",
+    "emptyText": "Wala pang naisulat na gabay ang mga boluntaryo para sa kategoryang ito. Tingnan ang lahat ng serbisyo, o sabihin sa amin ang kailangan mo.",
+    "unknownTitle": "Hindi mahanap ang kategorya",
+    "unknownText": "Baka luma o mali ang link. Tingnan na lang ang lahat ng serbisyo.",
+    "suggest": "Magmungkahi ng gabay",
+    "office": "Tanggapan",
+    "keyFacts": "Mahahalagang detalye",
+    "fee": "Bayad",
+    "where": "Saan",
+    "feeCount_one": "{{count}} bayarin, tingnan ang listahan",
+    "feeCount_other": "{{count}} bayarin, tingnan ang listahan",
+    "noFee": "Walang nakalistang bayad",
+    "sampleValue": "Halimbawa: {{value}}",
+    "confirmTitle": "Kumpirmahin muna bago pumunta",
+    "confirmText": "Maaaring magbago ang mga kailangan, bayarin at iskedyul. Magtanong muna sa tanggapan.",
+    "requirementsHint": "Lagyan ng tsek ang bawat naihanda mo na. Hindi nase-save ang mga tsek.",
     "filter": "I-filter ayon sa kategorya",
     "all": "Lahat",
     "processingTime": "Tagal ng proseso",
@@ -120,6 +142,8 @@
   },
   "hotlines": {
     "lead": "Pindutin ang numero para tumawag. Nauuna ang mga numero para sa emergency.",
+    "sampleNote": "Halimbawa lang ang mga numerong ito, hindi totoong hotline. Huwag umasa sa mga ito sa oras ng emergency.",
+    "offline": "Pagkatapos ng una mong pagbisita, mabubuksan ang pahinang ito kahit walang internet.",
     "types": {
       "emergency": "Emergency",
       "health": "Kalusugan",
@@ -131,7 +155,10 @@
   },
   "government": {
     "lead": "Mga halal na opisyal at tanggapan ng munisipyo ng Ternate.",
-    "officials": "Mga halal na opisyal",
+    "executive": "Mayor at Vice Mayor",
+    "council": "Sangguniang Bayan",
+    "councilLead": "Ang konseho ng bayan. Ito ang gumagawa ng mga lokal na ordinansa, sa pamumuno ng Vice Mayor.",
+    "officesLead": "Tingnan muna ang oras ng tanggapan, saka i-tap ang numero para tumawag.",
     "offices": "Direktoryo ng mga tanggapan",
     "term": "Termino: {{start}} – {{end}}"
   },
@@ -139,6 +166,13 @@
     "lead": "May {{total}} barangay ang Ternate. Pumili ng isa para sa detalye.",
     "title": "Barangay {{name}}",
     "unverified": "Hindi pa beripikado ang mga detalyeng ito.",
+    "verified": "Nasuri na ng boluntaryo ang mga detalyeng ito batay sa opisyal na mapagkukunan.",
+    "verifiedBadge": "Beripikado",
+    "unverifiedBadge": "Hindi pa beripikado",
+    "directory": "Direktoryo ng mga barangay",
+    "details": "Mga detalye ng barangay",
+    "services": "Mga serbisyo sa barangay hall",
+    "others": "Iba pang barangay",
     "captain": "Punong Barangay",
     "hall": "Barangay hall",
     "hotline": "Hotline",
@@ -146,6 +180,7 @@
   },
   "transparency": {
     "lead": "Mga pampublikong dokumento tungkol sa plano at gastos ng munisipyo.",
+    "budgetTitle": "Budget ng mga lokal na pamahalaan",
     "budgetNote": "Ang budget data ng mga lokal na pamahalaan, kung mayroon, ay nasa pampublikong budget portal ng BetterGov.",
     "budgetLink": "Buksan ang budget.bettergov.ph",
     "categories": {
@@ -166,6 +201,9 @@
     },
     "openMap": "Buksan sa OpenStreetMap",
     "map": "Mapa",
+    "mapLead": "I-tap ang marker para makita ang pangalan ng lugar.",
+    "zoomIn": "Palakihin ang mapa",
+    "zoomOut": "Paliitin ang mapa",
     "osmContributors": "contributors"
   },
   "news": {
@@ -175,10 +213,16 @@
       "announcement": "Anunsyo",
       "event": "Kaganapan"
     },
-    "source": "Orihinal na pinagmulan"
+    "source": "Orihinal na pinagmulan",
+    "active": "Mga abisong may bisa",
+    "latest": "Mga pinakabagong balita",
+    "until": "May bisa hanggang {{date}}",
+    "ended": "Natapos na ang abisong ito noong {{date}}.",
+    "more": "Iba pang balita"
   },
   "about": {
     "lead": "Ano ang site na ito, saan galing ang impormasyon, at paano tumulong.",
+    "onThisPage": "Sa pahinang ito",
     "purposeTitle": "Layunin",
     "purpose": "Ang Better Ternate ay gabay na pinapatakbo ng mga boluntaryo. Inaayos nito ang impormasyon ng lokal na pamahalaan ayon sa kailangan mong gawin, tulad ng pagkuha ng barangay clearance o paghahanap ng numero para sa emergency, sa English at Filipino.",
     "officialTitle": "Mga opisyal na channel",
@@ -198,7 +242,7 @@
     "privacyIntro": "Sinusunod namin ang Data Privacy Act of 2012 (Republic Act No. 10173) at kumukuha lamang ng pinakakaunting impormasyon.",
     "privacyStorage": "Ang napili mong wika at tema ay naka-save lamang sa sarili mong browser. Wala kaming tracking cookie o ads.",
     "privacyForms": "Kung magpapadala ka ng mensahe o feedback, itatago lamang namin ang iyong ipinadala, gagamitin lamang ito para sumagot o ayusin ang site, at awtomatiko itong buburahin pagkalipas ng 180 araw.",
-    "privacyThirdParty": "Kumukuha ang mapa ng tiles mula sa OpenStreetMap, na nakikita ang iyong IP address.",
+    "privacyThirdParty": "May ilang bahagi ng site na mula sa ibang serbisyo, na nakikita ang iyong IP address: ang tiles ng mapa mula sa OpenStreetMap, at ang security check ng form at bilang ng bisita mula sa Cloudflare. Para maiwasan ang spam, nagtatago rin kami ng code na hango sa iyong IP address nang hanggang mga isang araw matapos kang magpadala ng form. Hindi namin kailanman itinatago ang mismong IP address.",
     "privacyRights": "Maaari kang humiling na makita, itama o burahin ang impormasyong ipinadala mo sa amin sa pamamagitan ng contact page."
   },
   "search": {
@@ -222,6 +266,8 @@
   },
   "contact": {
     "lead": "Magtanong, mag-report ng problema sa site na ito, o magmungkahi ng pagwawasto.",
+    "formTitle": "Magpadala ng mensahe sa amin",
+    "beforeTitle": "Bago ka sumulat",
     "notOfficial": "Ang form na ito ay para sa mga boluntaryo ng Better Ternate, hindi sa pamahalaang bayan. Hindi ito para sa emergency o opisyal na kahilingan. Para sa emergency, tingnan ang",
     "anonymous": "Magpadala nang hindi nagpapakilala",
     "anonymousHint": "Hindi namin hihingin o itatago ang iyong pangalan o email. Hindi ka namin masasagot.",
@@ -272,7 +318,8 @@
       "verification": "Nabigo o nag-expire ang security check. Pakisubukang muli.",
       "invalid": "May mga field na hindi wasto. Suriin ang form at subukang muli.",
       "network": "Mukhang offline ka. Hindi naipadala ang iyong mensahe; subukang muli kapag may koneksyon.",
-      "server": "May nagkaproblema sa aming panig. Pakisubukan mamaya."
+      "server": "May nagkaproblema sa aming panig. Pakisubukan mamaya.",
+      "rate-limited": "Masyadong maraming mensahe ang galing sa iyong koneksyon. Narito pa ang isinulat mo; subukang muli pagkalipas ng mga 10 minuto."
     }
   },
   "offline": {
@@ -296,7 +343,8 @@
   "notFound": {
     "title": "Hindi nahanap ang pahina",
     "text": "Hindi namin mahanap ang pahinang iyon. Maaaring nailipat na ito.",
-    "home": "Pumunta sa home page"
+    "home": "Pumunta sa home page",
+    "links": "Subukan ang mga pahinang ito"
   },
   "devui": {
     "title": "Mga UI primitive",

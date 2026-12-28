@@ -50,6 +50,7 @@
   --bt-text-3xl: 1.875rem;
   --bt-text-4xl: 2.25rem;
   --bt-text-5xl: 3.25rem;
+  --bt-text-6xl: 4rem;
 
   /* Shape & depth: rounded, soft */
   --bt-radius-sm: 0.375rem;
@@ -167,6 +168,7 @@
   --text-3xl: var(--bt-text-3xl);
   --text-4xl: var(--bt-text-4xl);
   --text-5xl: var(--bt-text-5xl);
+  --text-6xl: var(--bt-text-6xl);
 
   --radius-sm: var(--bt-radius-sm);
   --radius-md: var(--bt-radius-md);

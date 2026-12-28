@@ -53,8 +53,12 @@ test('news is newest first and slugged by filename', () => {
 })
 
 test('advisory banner shows only unexpired advisories', () => {
-  expect(getActiveAdvisory('2026-11-22')?.slug).toBe('2026-11-20-sample-office-hours-advisory')
-  expect(getActiveAdvisory('2027-01-01')).toBeUndefined()
+  const [post] = getNewsPosts()
+  const advisory = { ...post, category: 'advisory' as const, expires: '2026-12-31' }
+  expect(getActiveAdvisory('2026-12-31', [advisory])).toBe(advisory)
+  expect(getActiveAdvisory('2027-01-01', [advisory])).toBeUndefined()
+  expect(getActiveAdvisory('2026-11-22', [{ ...advisory, expires: undefined }])).toBeUndefined()
+  expect(getActiveAdvisory('2026-11-22', [{ ...advisory, category: 'event' }])).toBeUndefined()
 })
 
 test('barangay lookup by slug', () => {

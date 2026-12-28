@@ -11,7 +11,7 @@ stays ours: "Dagat" sea teal and sand, not Kapwa blue.
 | Utility strip: unofficial notice + hotlines               | `DisclaimerBanner`                  |
 | Grouped navigation, search, one contact button            | `Header`, `NavMenu`, `MobileNav`    |
 | Full-width hero: task-led title, search, popular services | `Home` hero                         |
-| Quick access panel beside the hero                        | `Home`, "Quick links"               |
+| Quick access card on the hero edge                        | `Home`, "Quick links"               |
 | Services by category with icon, summary and count         | `CategoryCard` on Home and Services |
 | Emergency band                                            | `Home`                              |
 | Officials, news, report prompt, four-column footer        | `Home`, `Footer`                    |
@@ -31,6 +31,17 @@ buttons and scroll-reveal sections (they cost data, or hide content until a scri
 - Card titles are links; the whole card is clickable through `after:absolute after:inset-0`.
 - Placeholder records always show `SampleBadge`.
 - No empty categories, invented statistics or stock photos.
+
+## Personality
+
+The owner liked Carmona and Trece Martires most. What they share: one strong colour, a short
+centred headline with a gold accent, and a drawing that belongs to that town. Ours is the bay
+with Pico de Loro (the beak-shaped peak and its rock pillar), a bangka and sun rays:
+`CoastArt` in `src/components/layout/Logo.tsx`. It is drawn for this site, stays one size at
+every width, and adds no image download. Keep it for the home hero; inner pages stay plain.
+
+The home page shows an advisory above the hero only while a news post has `category: advisory`
+and a future `expires` date. Save that for real, urgent notices.
 
 ## Comparison with other Better LGU sites
 

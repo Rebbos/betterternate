@@ -32,6 +32,7 @@ import {
 import { formatDate, pick, telHref } from '@/lib/format'
 
 const QUICK_LINKS = [
+  { key: 'services', Icon: LayoutGrid },
   { key: 'hotlines', Icon: Phone },
   { key: 'government', Icon: Building2 },
   { key: 'tourism', Icon: MapPin },
@@ -40,8 +41,6 @@ const QUICK_LINKS = [
 
 const POPULAR = ['barangay-clearance', 'birth-certificate', 'business-permit', 'cedula']
 
-const tile =
-  'flex h-full min-h-tap rounded-md border border-hero-text/20 bg-hero-text/10 p-3 text-hero-text hover:border-accent motion-safe:transition-colors sm:p-4'
 const moreLink =
   'mt-4 inline-flex min-h-tap items-center gap-2 font-medium text-primary hover:underline'
 
@@ -77,87 +76,89 @@ export default function Home() {
       )}
 
       <div className="bt-inverse relative overflow-hidden bg-hero-bg text-hero-text">
-        <CoastArt className="pointer-events-none absolute inset-x-0 bottom-0 h-24 opacity-60 md:h-44" />
-        <Container className="relative grid gap-8 py-10 md:py-16 lg:grid-cols-2 lg:items-center lg:gap-12">
-          <div>
-            <h1 className="text-4xl font-bold md:text-5xl">{t('home.title')}</h1>
-            <p className="mt-3 max-w-prose text-hero-muted md:text-lg">{t('home.lead')}</p>
+        <CoastArt className="pointer-events-none absolute inset-x-0 bottom-0 h-64 md:h-80" />
+        <Container className="relative pb-64 pt-10 text-center md:pb-80 md:pt-14">
+          <p className="font-semibold text-accent">{t('home.eyebrow')}</p>
+          <h1 className="mx-auto mt-2 max-w-4xl text-balance text-4xl font-extrabold md:text-6xl">
+            {t('home.title')}
+          </h1>
+          <p className="mx-auto mt-3 max-w-2xl text-balance text-hero-muted md:text-lg">
+            {t('home.lead')}
+          </p>
 
-            <form
-              role="search"
-              className="mt-6"
-              onSubmit={(e) => {
-                e.preventDefault()
-                openSearch(query)
-              }}
-            >
-              <label htmlFor="home-search" className="mb-2 block font-semibold">
-                {t('home.searchLabel')}
-              </label>
-              <div className="flex gap-2">
-                <input
-                  id="home-search"
-                  type="search"
-                  value={query}
-                  onChange={(e) => setQuery(e.target.value)}
-                  placeholder={t('home.searchPlaceholder')}
-                  className="block min-h-14 w-full min-w-0 rounded-md border border-muted bg-bg px-4 text-base text-text placeholder:text-muted"
-                />
-                <Button type="submit" variant="accent" className="min-h-14">
-                  <Search aria-hidden className="size-5" />
-                  <span className="max-sm:sr-only">{t('header.search')}</span>
-                </Button>
-              </div>
-            </form>
-
-            <h2 className="mt-6 text-sm font-semibold">{t('home.popular')}</h2>
-            <ul className="mt-2 flex flex-wrap gap-2">
-              {popular.map((s) => (
-                <li key={s.slug}>
-                  <Link
-                    to={`/services/${s.slug}`}
-                    className="inline-flex min-h-tap items-center rounded-full border border-hero-text/30 bg-hero-bg px-4 text-sm hover:border-accent"
-                  >
-                    {pick(lang, s.title_en, s.title_fil)}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <section
-            aria-labelledby="quick-links"
-            className="rounded-lg border border-hero-text/20 bg-hero-bg p-4 shadow-md sm:p-6"
+          <form
+            role="search"
+            className="mx-auto mt-6 flex max-w-2xl gap-2 rounded-lg bg-bg p-2 shadow-md"
+            onSubmit={(e) => {
+              e.preventDefault()
+              openSearch(query)
+            }}
           >
-            <h2 id="quick-links" className="mb-4 text-xl font-bold">
-              {t('home.quickActions')}
-            </h2>
-            <ul className="grid grid-cols-2 gap-3">
-              {QUICK_LINKS.map(({ key, Icon }) => (
-                <li key={key}>
-                  <Link to={`/${key}`} className={`${tile} flex-col gap-2`}>
-                    <Icon aria-hidden className="size-6 text-accent" />
-                    <span className="font-semibold">{t(`nav.${key}`)}</span>
-                    <span className="text-sm text-hero-muted max-sm:hidden">
-                      {t(`home.actions.${key}`)}
-                    </span>
-                  </Link>
-                </li>
-              ))}
-              <li className="col-span-2">
-                <Link to="/services" className={`${tile} items-center gap-3`}>
-                  <LayoutGrid aria-hidden className="size-6 shrink-0 text-accent" />
-                  <span className="font-semibold">{t('nav.services')}</span>
-                  <span className="text-sm text-hero-muted max-sm:hidden">
-                    {t('home.actions.services')}
-                  </span>
-                  <ArrowRight aria-hidden className="ml-auto size-5 shrink-0" />
+            {/* The h1 asks the same question in larger type. */}
+            <label htmlFor="home-search" className="sr-only">
+              {t('home.searchLabel')}
+            </label>
+            <input
+              id="home-search"
+              type="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder={t('home.searchPlaceholder')}
+              className="block min-h-12 w-full min-w-0 rounded-md bg-bg px-3 text-base text-text placeholder:text-muted"
+            />
+            <Button type="submit" variant="accent" className="min-h-12">
+              <Search aria-hidden className="size-5" />
+              <span className="max-sm:sr-only">{t('header.search')}</span>
+            </Button>
+          </form>
+
+          <h2 className="sr-only">{t('home.popular')}</h2>
+          <ul className="mt-4 flex flex-wrap justify-center gap-2">
+            {popular.map((s) => (
+              <li key={s.slug}>
+                <Link
+                  to={`/services/${s.slug}`}
+                  className="inline-flex min-h-tap items-center rounded-full border border-hero-text/30 bg-hero-bg px-4 py-1 text-sm hover:border-accent"
+                >
+                  {pick(lang, s.title_en, s.title_fil)}
                 </Link>
               </li>
-            </ul>
-          </section>
+            ))}
+          </ul>
         </Container>
       </div>
+
+      {/* Overlaps the bottom edge of the hero. */}
+      <Container className="relative -mt-10">
+        <section
+          aria-labelledby="quick-links"
+          className="rounded-lg border border-border bg-bg p-2 shadow-md"
+        >
+          <h2 id="quick-links" className="sr-only">
+            {t('home.quickActions')}
+          </h2>
+          <ul className="grid grid-cols-2 gap-1 lg:grid-cols-5">
+            {QUICK_LINKS.map(({ key, Icon }) => (
+              <li key={key} className="max-lg:first:col-span-2">
+                <Link
+                  to={`/${key}`}
+                  className="flex h-full min-h-tap items-center gap-3 rounded-md p-3 hover:bg-surface max-sm:flex-col max-sm:gap-2 max-sm:text-center"
+                >
+                  <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-accent text-accent-contrast">
+                    <Icon aria-hidden className="size-5" />
+                  </span>
+                  <span>
+                    <span className="block font-semibold">{t(`nav.${key}`)}</span>
+                    <span className="block text-sm text-muted max-sm:hidden">
+                      {t(`home.actions.${key}`)}
+                    </span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </Container>
 
       <Container>
         <Section title={t('home.categoriesTitle')}>

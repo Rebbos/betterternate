@@ -1,20 +1,23 @@
 import { useTranslation } from 'react-i18next'
-import { Clock, Mail, MapPin, Phone, UserRound } from 'lucide-react'
 import PageHeader from '@/components/layout/PageHeader'
-import { Card } from '@/components/ui/Card'
+import { Band } from '@/components/town/Band'
+import { OfficeCard } from '@/components/town/OfficeCard'
+import { OfficialCard } from '@/components/town/OfficialCard'
+import { SectionLinks } from '@/components/town/SectionLinks'
+import { sectionTarget, TARGET_CLASS } from '@/components/town/sectionTarget'
 import { Container, Section } from '@/components/ui/Container'
-import { SampleBadge } from '@/components/ui/SampleBadge'
-import { getOffice, getOffices, getOfficials } from '@/lib/content'
-import { formatDate, telHref } from '@/lib/format'
+import { getOffices, getOfficials } from '@/lib/content'
 import { useStructuredData } from '@/hooks/useStructuredData'
 import { PRODUCTION_URL } from '@/lib/site'
 
-const row = 'flex items-start gap-2'
-const icon = 'mt-0.5 size-4 shrink-0 text-muted'
+// "Municipal Mayor" and "Municipal Vice Mayor"; everyone else sits in the Sangguniang Bayan.
+const isExecutive = (position: string) => /\bMayor$/.test(position)
 
 export default function Government() {
-  const { t, i18n } = useTranslation()
-  const lang = i18n.language
+  const { t } = useTranslation()
+  const officials = getOfficials()
+  const executives = officials.filter((o) => isExecutive(o.position))
+  const council = officials.filter((o) => !isExecutive(o.position))
 
   useStructuredData('government', {
     '@context': 'https://schema.org',
@@ -34,75 +37,62 @@ export default function Government() {
 
   return (
     <>
-      <PageHeader title={t('pages.government')} description={t('government.lead')} />
-      <Container className="pb-12">
-        <Section title={t('government.officials')} className="pb-0 md:pb-0">
-          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {getOfficials().map((o) => (
-              <li key={`${o.name}-${o.position}`}>
-                <Card className="h-full text-sm">
-                  <div
-                    aria-hidden
-                    className="mb-3 flex size-14 items-center justify-center rounded-full bg-bg"
-                  >
-                    <UserRound className="size-8 text-muted" />
-                  </div>
-                  <SampleBadge sample={o.sample} />
-                  <h3 className="mt-2 text-base font-bold">{o.name}</h3>
-                  <p>{o.position}</p>
-                  <p className="mt-1 text-muted">
-                    {t('government.term', {
-                      start: formatDate(o.term_start, lang),
-                      end: formatDate(o.term_end, lang),
-                    })}
-                  </p>
-                  <p className="mt-1 text-muted">{getOffice(o.office)?.name}</p>
-                </Card>
+      <PageHeader title={t('pages.government')} description={t('government.lead')}>
+        <SectionLinks
+          banner
+          links={[
+            { id: 'executive', label: t('government.executive') },
+            { id: 'council', label: t('government.council') },
+            { id: 'offices', label: t('government.offices') },
+          ]}
+        />
+      </PageHeader>
+
+      <Container>
+        <Section
+          {...sectionTarget('executive')}
+          className={TARGET_CLASS}
+          title={t('government.executive')}
+        >
+          <ul className="grid gap-4 md:grid-cols-2">
+            {executives.map((o) => (
+              <li key={o.position}>
+                <OfficialCard official={o} lead />
               </li>
             ))}
           </ul>
         </Section>
+      </Container>
 
-        <Section title={t('government.offices')} className="pb-0 md:pb-0">
-          <ul className="grid gap-4 md:grid-cols-2">
+      <Band>
+        <Section
+          {...sectionTarget('council')}
+          className={TARGET_CLASS}
+          title={t('government.council')}
+        >
+          <p className="-mt-2 mb-6 max-w-prose text-muted">{t('government.councilLead')}</p>
+          <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {council.map((o) => (
+              <li key={`${o.name}-${o.position}`}>
+                <OfficialCard official={o} />
+              </li>
+            ))}
+          </ul>
+        </Section>
+      </Band>
+
+      <Container>
+        <Section
+          {...sectionTarget('offices')}
+          className={TARGET_CLASS}
+          title={t('government.offices')}
+        >
+          <p className="-mt-2 mb-6 max-w-prose text-muted">{t('government.officesLead')}</p>
+          <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {getOffices().map((o) => (
-              <li key={o.slug} id={o.slug}>
-                <Card className="h-full space-y-2 text-sm">
-                  <SampleBadge sample={o.sample} />
-                  <h3 className="text-base font-bold">{o.name}</h3>
-                  {o.head && (
-                    <p className={row}>
-                      <UserRound aria-hidden className={icon} />
-                      {o.head}
-                    </p>
-                  )}
-                  <p className={row}>
-                    <MapPin aria-hidden className={icon} />
-                    {o.location}
-                  </p>
-                  <p className={row}>
-                    <Clock aria-hidden className={icon} />
-                    {o.hours}
-                  </p>
-                  {o.phone && (
-                    <a
-                      href={telHref(o.phone)}
-                      className={`${row} min-h-tap items-center underline`}
-                    >
-                      <Phone aria-hidden className={icon} />
-                      {o.phone}
-                    </a>
-                  )}
-                  {o.email && (
-                    <a
-                      href={`mailto:${o.email}`}
-                      className={`${row} min-h-tap items-center underline`}
-                    >
-                      <Mail aria-hidden className={icon} />
-                      {o.email}
-                    </a>
-                  )}
-                </Card>
+              // Search results link to /government#<slug>.
+              <li key={o.slug} {...sectionTarget(o.slug)} className={TARGET_CLASS}>
+                <OfficeCard office={o} />
               </li>
             ))}
           </ul>

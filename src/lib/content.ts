@@ -54,5 +54,7 @@ export const getTourismSpots = () => data<TourismSpot>('tourism')
 export const getDocuments = () => data<PublicDocument>('documents')
 
 /** Newest advisory whose `expires` date (YYYY-MM-DD) is today or later. */
-export const getActiveAdvisory = (today = new Date().toISOString().slice(0, 10)) =>
-  news.find((n) => n.category === 'advisory' && n.expires && n.expires >= today)
+export const getActiveAdvisory = (
+  today = new Date().toISOString().slice(0, 10),
+  posts: NewsPostWithBody[] = news,
+) => posts.find((n) => n.category === 'advisory' && n.expires && n.expires >= today)
