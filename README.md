@@ -155,7 +155,7 @@ content/             Volunteer-editable data
   services/*.md        one file per service (frontmatter + notes)
   news/*.md            YYYY-MM-DD-slug.md
 migrations/          Postgres schema (applied with npm run db:migrate)
-public/              Static files: icons, manifest, theme-init.js, robots.txt
+public/              Static files: icons, manifest, robots.txt
 scripts/             validate-content, build-search-index, db-migrate, make-icons
 src/
   components/ui/       Primitives (Button, Card, Badge, Alert, form controls…)
@@ -175,13 +175,12 @@ tests/
 ## How theming works
 
 All visual values live in **`src/styles/tokens.css`** as CSS variables (`--bt-*`): colors,
-fonts, radii, shadows and the 44px tap size, with light and dark values. `@theme inline`
+fonts, radii, shadows and the 44px tap size. The site is light only. `@theme inline`
 maps them to Tailwind utilities (`bg-surface`, `text-primary`, `rounded-lg`…).
 
 Tailwind's own palette, radii, shadows and fonts are **switched off**, so components can't
 hard-code a color: `bg-red-500` simply doesn't exist. To restyle the whole site, edit the
-values in `tokens.css`. Keep text and background pairs at WCAG AA contrast (4.5:1) in
-both modes.
+values in `tokens.css`. Keep text and background pairs at WCAG AA contrast (4.5:1).
 
 The current design uses Ternate's blue and red on white, Bricolage Grotesque headings
 (self-hosted) with the phone's system font for body text.

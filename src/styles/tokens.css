@@ -6,11 +6,11 @@
  *
  * Direction: Ternate's blue and red, kept apart by white. White does most of the work, blue
  * is the main colour, and red is a small accent that sits on white, never directly on blue.
- * Contrast: every text/background pair is checked for WCAG AA in light and dark.
+ * Contrast: every text/background pair is checked for WCAG AA. Light only: there is no dark mode.
  */
 
 :root {
-  color-scheme: light;
+  color-scheme: only light; /* "only" also stops browsers from auto-darkening the site */
 
   /* Color: white neutrals + blue, with red as the accent */
   --bt-bg: #ffffff;
@@ -72,79 +72,6 @@
   /* Rhythm */
   --bt-space: 0.25rem; /* Tailwind spacing unit: p-4 = 4 x this */
   --bt-tap: 2.75rem; /* 44px minimum tap target */
-}
-
-/* Dark values, written twice: explicit choice + system preference when no choice saved. */
-:root[data-theme='dark'] {
-  color-scheme: dark;
-  --bt-bg: #0b1220;
-  --bt-surface: #141e33;
-  --bt-text: #eef2fa;
-  --bt-muted: #a3b1cc;
-  --bt-border: #2a3854;
-  --bt-primary: #93b7ff;
-  --bt-primary-contrast: #0b1a3a;
-  --bt-success: #5fd38a;
-  --bt-warning: #f5c451;
-  --bt-danger: #ff8f94;
-  --bt-info: #67c3f3;
-  --bt-inverse-bg: #081024;
-  --bt-inverse-text: #eef2fa;
-  --bt-inverse-muted: #a3b1cc;
-  --bt-hero-bg: #13295c;
-  --bt-hero-text: #eef2fa;
-  --bt-hero-muted: #bccbe8;
-  --bt-art-sky: #24508c;
-  --bt-art-sun: #e8b84a;
-  --bt-art-ridge: #2c5566;
-  --bt-art-peak: #1f5434;
-  --bt-art-peak-light: #357045;
-  --bt-art-rock: #6f6456;
-  --bt-art-sea: #125a75;
-  --bt-art-wave: #5fa9b8;
-  --bt-accent: #c4202f;
-  --bt-accent-contrast: #ffffff;
-  --bt-emergency: #b3192a;
-  --bt-emergency-contrast: #ffffff;
-  --bt-shadow-sm: 0 1px 2px rgb(0 0 0 / 0.5);
-  --bt-shadow-md: 0 8px 24px rgb(0 0 0 / 0.6);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) {
-    color-scheme: dark;
-    --bt-bg: #0b1220;
-    --bt-surface: #141e33;
-    --bt-text: #eef2fa;
-    --bt-muted: #a3b1cc;
-    --bt-border: #2a3854;
-    --bt-primary: #93b7ff;
-    --bt-primary-contrast: #0b1a3a;
-    --bt-success: #5fd38a;
-    --bt-warning: #f5c451;
-    --bt-danger: #ff8f94;
-    --bt-info: #67c3f3;
-    --bt-inverse-bg: #081024;
-    --bt-inverse-text: #eef2fa;
-    --bt-inverse-muted: #a3b1cc;
-    --bt-hero-bg: #13295c;
-    --bt-hero-text: #eef2fa;
-    --bt-hero-muted: #bccbe8;
-    --bt-art-sky: #24508c;
-    --bt-art-sun: #e8b84a;
-    --bt-art-ridge: #2c5566;
-    --bt-art-peak: #1f5434;
-    --bt-art-peak-light: #357045;
-    --bt-art-rock: #6f6456;
-    --bt-art-sea: #125a75;
-    --bt-art-wave: #5fa9b8;
-    --bt-accent: #c4202f;
-    --bt-accent-contrast: #ffffff;
-    --bt-emergency: #b3192a;
-    --bt-emergency-contrast: #ffffff;
-    --bt-shadow-sm: 0 1px 2px rgb(0 0 0 / 0.5);
-    --bt-shadow-md: 0 8px 24px rgb(0 0 0 / 0.6);
-  }
 }
 
 /* Drop Tailwind's built-in palette/radii/shadows/fonts so only tokens can be used. */

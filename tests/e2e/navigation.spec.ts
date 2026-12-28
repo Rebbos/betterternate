@@ -98,16 +98,3 @@ test('language toggle switches to Filipino and persists across reload', async ({
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Mga Serbisyo')
   await expect(page.getByRole('link', { name: 'Kumuha ng barangay clearance' })).toBeVisible()
 })
-
-test('dark mode toggle applies tokens and persists without a flash', async ({ page }) => {
-  await page.emulateMedia({ colorScheme: 'light' })
-  await gotoReady(page, '/')
-  const bg = () => page.evaluate(() => getComputedStyle(document.body).backgroundColor)
-  const light = await bg()
-  await page.getByRole('button', { name: 'Switch to dark mode' }).click()
-  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark')
-  expect(await bg()).not.toBe(light)
-  // theme-init.js applies the saved theme before React loads.
-  await page.reload({ waitUntil: 'commit' })
-  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark')
-})

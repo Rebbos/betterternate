@@ -63,7 +63,7 @@ export function TurnstileWidget({
       if (cancelled || !el.current) return
       const id = ts.render(el.current, {
         sitekey: TURNSTILE_SITE_KEY,
-        theme: 'auto',
+        theme: 'light',
         size: 'flexible',
         callback: (token: string) => cb.current.onToken(token),
         'expired-callback': () => cb.current.onToken(null),

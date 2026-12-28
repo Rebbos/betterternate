@@ -1,9 +1,8 @@
 import { useTranslation } from 'react-i18next'
 import { Link, NavLink } from 'react-router'
-import { Moon, Search, Sun } from 'lucide-react'
+import { Search } from 'lucide-react'
 import { Button, ButtonLink } from '@/components/ui/Button'
 import { Container } from '@/components/ui/Container'
-import { useTheme } from '@/hooks/useTheme'
 import { HEADER_NAV } from '@/lib/site'
 import { LogoMark } from './Logo'
 import MobileNav, { navLinkClass } from './MobileNav'
@@ -11,7 +10,6 @@ import NavMenu from './NavMenu'
 
 export default function Header({ onSearch }: { onSearch: () => void }) {
   const { t, i18n } = useTranslation()
-  const { theme, toggle } = useTheme()
   const nextLang = i18n.language === 'fil' ? 'en' : 'fil'
 
   return (
@@ -51,18 +49,6 @@ export default function Header({ onSearch }: { onSearch: () => void }) {
           onClick={() => i18n.changeLanguage(nextLang)}
         >
           {t('header.languageShort')}
-        </Button>
-        <Button
-          variant="ghost"
-          size="sm"
-          aria-label={t(theme === 'dark' ? 'header.themeToLight' : 'header.themeToDark')}
-          onClick={toggle}
-        >
-          {theme === 'dark' ? (
-            <Sun aria-hidden className="size-5" />
-          ) : (
-            <Moon aria-hidden className="size-5" />
-          )}
         </Button>
         <Button
           variant="ghost"

@@ -35,8 +35,6 @@
     "search": "Maghanap",
     "switchLanguage": "EN: Switch to English",
     "languageShort": "EN",
-    "themeToDark": "Lumipat sa dark mode",
-    "themeToLight": "Lumipat sa light mode",
     "openMenu": "Buksan ang menu",
     "closeMenu": "Isara ang menu",
     "menu": "Menu"
@@ -240,7 +238,7 @@
     "contribute": "Kahit sino ay puwedeng magmungkahi ng pagwawasto o magdagdag ng impormasyon. Nasa simpleng file sa GitHub ang nilalaman at sinusuri ang bawat pagbabago bago ilabas.",
     "privacyTitle": "Abiso sa privacy",
     "privacyIntro": "Sinusunod namin ang Data Privacy Act of 2012 (Republic Act No. 10173) at kumukuha lamang ng pinakakaunting impormasyon.",
-    "privacyStorage": "Ang napili mong wika at tema ay naka-save lamang sa sarili mong browser. Wala kaming tracking cookie o ads.",
+    "privacyStorage": "Ang napili mong wika ay naka-save lamang sa sarili mong browser. Wala kaming tracking cookie o ads.",
     "privacyForms": "Kung magpapadala ka ng mensahe o feedback, itatago lamang namin ang iyong ipinadala, gagamitin lamang ito para sumagot o ayusin ang site, at awtomatiko itong buburahin pagkalipas ng 180 araw.",
     "privacyThirdParty": "May ilang bahagi ng site na mula sa ibang serbisyo, na nakikita ang iyong IP address: ang tiles ng mapa mula sa OpenStreetMap, at ang security check ng form at bilang ng bisita mula sa Cloudflare. Para maiwasan ang spam, nagtatago rin kami ng code na hango sa iyong IP address nang hanggang mga isang araw matapos kang magpadala ng form. Hindi namin kailanman itinatago ang mismong IP address.",
     "privacyRights": "Maaari kang humiling na makita, itama o burahin ang impormasyong ipinadala mo sa amin sa pamamagitan ng contact page."

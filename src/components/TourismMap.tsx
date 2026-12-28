@@ -25,8 +25,8 @@ export default function TourismMap({ spots }: { spots: TourismSpot[] }) {
       // Text node, not an HTML string: Leaflet popups would otherwise render content as HTML.
       const label = document.createElement('strong')
       label.textContent = s.name
-      // Token classes override Leaflet's colour attributes. The tiles are light in both themes,
-      // so the marker uses the dark banner colour with a white ring, not `primary`.
+      // Token classes override Leaflet's colour attributes. The marker uses the
+      // dark banner colour with a white ring.
       L.circleMarker([s.lat, s.lng], {
         radius: 11,
         weight: 3,

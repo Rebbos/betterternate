@@ -3,7 +3,7 @@ import { gotoReady, ROUTES, seriousA11yViolations } from './helpers'
 
 // Per route, per viewport: renders, no sideways scroll, no serious/critical axe violations.
 for (const path of ROUTES) {
-  test(`${path}: layout + accessibility (light)`, async ({ page }) => {
+  test(`${path}: layout + accessibility`, async ({ page }) => {
     await gotoReady(page, path)
     const overflow = await page.evaluate(
       () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
@@ -13,12 +13,10 @@ for (const path of ROUTES) {
   })
 }
 
-test('all routes: accessibility in dark mode', async ({ page }) => {
+test('stays light when the device prefers dark', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'dark' })
-  for (const path of ROUTES) {
-    await gotoReady(page, path)
-    expect(await seriousA11yViolations(page), path).toEqual([])
-  }
+  await gotoReady(page, '/')
+  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(255, 255, 255)')
 })
 
 test('every page has its own <title> and meta description', async ({ page }) => {

@@ -11,7 +11,6 @@ function renderAt(path: string) {
 
 afterEach(async () => {
   await act(() => i18n.changeLanguage('en'))
-  delete document.documentElement.dataset.theme
   localStorage.clear()
 })
 
@@ -42,15 +41,6 @@ test('language toggle switches to Filipino, updates <html lang>, and persists', 
   expect(
     screen.getByRole('link', { name: 'Lumaktaw sa pangunahing nilalaman' }),
   ).toBeInTheDocument()
-})
-
-test('theme toggle sets data-theme and persists', async () => {
-  renderAt('/')
-  await screen.findByRole('heading', { level: 1 })
-  await userEvent.click(screen.getByRole('button', { name: 'Switch to dark mode' }))
-  expect(document.documentElement.dataset.theme).toBe('dark')
-  expect(localStorage.getItem('bt-theme')).toBe('dark')
-  expect(screen.getByRole('button', { name: 'Switch to light mode' })).toBeInTheDocument()
 })
 
 test('header dropdown opens, closes on Escape and returns focus', async () => {
