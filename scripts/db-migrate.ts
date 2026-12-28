@@ -1,6 +1,7 @@
 /**
  * Applies migrations/*.sql to the Postgres database in DATABASE_URL, in filename order,
- * once each (tracked in schema_migrations).
+ * once each (tracked in schema_migrations). Each file and its tracking row are applied in one
+ * transaction, so a failed migration leaves nothing behind and can simply be run again.
  * Usage: npm run db:migrate   (reads DATABASE_URL from the environment or .env.local)
  */
 import { readdirSync, readFileSync } from 'node:fs'
@@ -36,12 +37,17 @@ for (const file of readdirSync('migrations')
     console.log(`· ${file} (already applied)`)
     continue
   }
-  // The HTTP driver runs one statement per query; our migrations have no ';' inside strings.
+  // The HTTP driver runs one statement per query; our migrations have no ';' or '--' inside
+  // strings, and nothing that can't run in a transaction (e.g. CREATE INDEX CONCURRENTLY).
   const statements = readFileSync(`migrations/${file}`, 'utf8')
+    .replace(/--.*$/gm, '')
     .split(';')
-    .map((s) => s.replace(/--.*$/gm, '').trim())
+    .map((s) => s.trim())
     .filter(Boolean)
-  for (const s of statements) await sql.query(s)
-  await sql.query('INSERT INTO schema_migrations (name) VALUES ($1)', [file])
+  // Tracking row first: if two deploys race, the second waits here, then fails on the duplicate.
+  await sql.transaction([
+    sql.query('INSERT INTO schema_migrations (name) VALUES ($1)', [file]),
+    ...statements.map((s) => sql.query(s)),
+  ])
   console.log(`✓ ${file}`)
 }

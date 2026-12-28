@@ -4,7 +4,8 @@ import type { Row } from '../../server/db'
 
 // Fake database: capture rows instead of talking to Postgres.
 const rows: Row[] = []
-vi.mock('../../server/db', () => ({
+vi.mock('../../server/db', async (original) => ({
+  ...(await original<typeof import('../../server/db')>()),
   insertSubmission: vi.fn(async (r: Row) => void rows.push(r)),
 }))
 
@@ -17,9 +18,11 @@ let siteverify: ReturnType<typeof vi.fn>
 beforeEach(() => {
   rows.length = 0
   vi.stubEnv('TURNSTILE_SECRET_KEY', 'test-secret')
+  vi.stubEnv('DATABASE_URL', '') // no rate limiting here; see rate-limit.test.ts
+  vi.stubEnv('NETLIFY_DATABASE_URL', '')
   siteverify = vi.fn(async (_url: string, init: RequestInit) => {
     const token = (init.body as FormData).get('response')
-    return Response.json({ success: token === 'good' })
+    return Response.json({ success: token === 'good', hostname: 'example.com' })
   })
   vi.stubGlobal('fetch', siteverify)
 })
@@ -159,7 +162,11 @@ test('feedback: missing token → 403', async () => {
 
 test('non-JSON body → 400', async () => {
   const res = await contact(
-    new Request('https://example.com/api/contact', { method: 'POST', body: 'x=1' }),
+    new Request('https://example.com/api/contact', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: 'x=1',
+    }),
   )
   expect(res.status).toBe(400)
 })
@@ -171,4 +178,22 @@ test('database error → JSON 500, never a crash', async () => {
   const res = await call(contact, { ...validContact, 'cf-turnstile-response': 'good' })
   expect(res.status).toBe(500)
   expect(await res.json()).toEqual({ ok: false, error: 'server_error' })
+})
+
+test('a database error never logs the row (Postgres quotes it in "detail")', async () => {
+  const { insertSubmission } = await import('../../server/db')
+  const error = Object.assign(new Error('violates check constraint'), {
+    detail: 'Failing row contains (1, John Doe, johndoe@example.com)',
+  })
+  vi.mocked(insertSubmission).mockRejectedValueOnce(error)
+  const log = vi.spyOn(console, 'error').mockImplementation(() => {})
+  await call(contact, { ...validContact, 'cf-turnstile-response': 'good' })
+  expect(log.mock.lastCall).toEqual(['[submit]', 'violates check constraint'])
+})
+
+test('NUL character in the message → 400, not a database error', async () => {
+  const message = 'A long enough message\0'
+  const res = await call(contact, { ...validContact, message, 'cf-turnstile-response': 'good' })
+  expect(res.status).toBe(400)
+  expect(await res.json()).toMatchObject({ fields: ['message'] })
 })

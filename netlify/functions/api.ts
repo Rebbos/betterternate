@@ -11,15 +11,28 @@ const routes: Record<string, Partial<Record<string, Handler>>> = {
   '/api/health': { GET: health },
 }
 
+/**
+ * The handlers read the visitor's IP from x-real-ip, which Vercel's edge always overwrites.
+ * Netlify passes a client's x-real-ip through, so replace it with Netlify's own header.
+ */
+function withTrustedIp(req: Request) {
+  const headers = new Headers(req.headers)
+  const ip = headers.get('x-nf-client-connection-ip')
+  if (ip) headers.set('x-real-ip', ip)
+  else headers.delete('x-real-ip')
+  return new Request(req, { headers })
+}
+
 export default async (req: Request) => {
   const handler = routes[new URL(req.url).pathname]?.[req.method]
   const res = handler
-    ? await handler(req)
+    ? await handler(withTrustedIp(req))
     : Response.json({ ok: false, error: 'method_not_allowed' }, { status: 405 })
-  // API answers must never be cached. netlify.toml [[headers]] rules don't apply to
-  // function responses, so set it here. Copy first: a Response's headers can be immutable.
+  // API answers must never be cached or type-sniffed. netlify.toml [[headers]] rules don't apply to
+  // function responses, so set them here. Copy first: a Response's headers can be immutable.
   const out = new Response(res.body, res)
   out.headers.set('Cache-Control', 'no-store')
+  out.headers.set('X-Content-Type-Options', 'nosniff')
   return out
 }
 

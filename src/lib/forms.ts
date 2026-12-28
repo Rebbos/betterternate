@@ -12,16 +12,24 @@ export const CONTACT_CATEGORIES = [
   'other',
 ] as const
 
+/** Trimmed text. Postgres can't store NUL characters, so they are invalid, not a server error. */
+const text = z
+  .string()
+  .trim()
+  .refine((v) => !v.includes('\0'))
+
 /** Blank → undefined, so optional fields can be sent as "" by plain HTML forms. */
 const optionalText = (max: number) =>
-  z
-    .string()
-    .trim()
+  text
     .max(max)
     .optional()
     .transform((v) => v || undefined)
 
-const pagePath = z.string().startsWith('/').max(300)
+/** A path on this site. Rejects "//host" and "/\host", which browsers open as another site. */
+const pagePath = z
+  .string()
+  .max(300)
+  .regex(/^\/(?![/\\])[^\s\\\p{Cc}]*$/u)
 
 export const contactSchema = z
   .object({
@@ -32,8 +40,9 @@ export const contactSchema = z
       .optional()
       .transform((v) => v || undefined),
     category: z.enum(CONTACT_CATEGORIES),
-    message: z.string().trim().min(10).max(2000),
-    page_url: pagePath.optional(),
+    message: text.min(10).max(2000),
+    // Only context for us, taken from the link's ?page=: drop a bad one, don't block the message.
+    page_url: pagePath.optional().catch(undefined),
   })
   .refine((d) => d.anonymous || d.email, { path: ['email'], message: 'email required' })
   // Anonymous means anonymous: never store a name or email, even if one was sent.

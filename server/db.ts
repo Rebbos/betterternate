@@ -9,19 +9,25 @@ export type Row = {
   page_url?: string
 }
 
+/** The Vercel Marketplace integration sets DATABASE_URL; Netlify DB sets its own variable. */
+export const databaseUrl = () => process.env.DATABASE_URL || process.env.NETLIFY_DATABASE_URL
+
 /**
- * Stores one form submission in Postgres (Neon). The Vercel Marketplace integration sets
- * DATABASE_URL; Netlify DB (also Neon) sets NETLIFY_DATABASE_URL. Either works.
+ * Stores one form submission in Postgres (Neon).
  * Only local dev (`npm run dev` sets BT_LOCAL_API; `netlify dev` sets NETLIFY_DEV) may run
  * without a database: it logs the row instead. Deployed, it fails loudly rather than tell
  * the visitor "sent" and drop the message.
  */
 export async function insertSubmission(r: Row) {
-  const url = process.env.DATABASE_URL || process.env.NETLIFY_DATABASE_URL
+  const url = databaseUrl()
   if (!url) {
     if (!process.env.BT_LOCAL_API && !process.env.NETLIFY_DEV)
       throw new Error('DATABASE_URL is not set')
-    console.info('[dev] DATABASE_URL not set, submission NOT stored:', r)
+    console.info('[dev] DATABASE_URL not set, submission NOT stored:', {
+      ...r,
+      name: r.name && '[redacted]',
+      email: r.email && '[redacted]',
+    })
     return
   }
   const sql = neon(url)
