@@ -86,3 +86,9 @@ Automation can't cover these. Do them before a release, on the deployed site.
 - [ ] Menu, dropdowns and search say whether they are open; search reads the result count.
 - [ ] Form errors and the "sent" message are read without moving focus.
 - [ ] In Filipino, the text is read with a Filipino voice if one is installed.
+
+## Passes here, fails on GitHub?
+
+Body text uses each device's own font, so widths differ between machines. GitHub's font is wider
+than most. The `large-text` test adds letter spacing to cover this; when a layout test fails only on
+GitHub, rerun it with a wide system font such as DejaVu Sans before assuming the test is wrong.

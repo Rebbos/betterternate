@@ -73,6 +73,7 @@ export async function stubTurnstile(page: Page, mode: 'pass' | 'slow' | 'unavail
             window.__resets = 0; let n = 0, cb;
             window.turnstile = {
               render(el, o) {
+                el.style.minWidth = o.size === 'compact' ? '150px' : '300px'; // as the real box
                 cb = o.callback;
                 window.__pass = () => cb('token-' + ++n);
                 if (${mode !== 'slow'}) setTimeout(window.__pass);

@@ -84,7 +84,7 @@ export default function ContactForm() {
           onChange={(e) => setAnonymous(e.target.checked)}
           className="mt-0.5 size-5 shrink-0 accent-primary"
         />
-        <span>
+        <span className="min-w-0">
           <span className="block font-medium">{t('contact.anonymous')}</span>
           <span className="text-sm text-muted">{t('contact.anonymousHint')}</span>
         </span>

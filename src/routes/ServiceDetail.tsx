@@ -141,7 +141,7 @@ export default function ServiceDetail() {
                       {/* Native checkbox: lets people tick items off while gathering documents. */}
                       <label className="flex min-h-tap cursor-pointer items-start gap-3 px-4 py-3 has-checked:text-muted">
                         <input type="checkbox" className="mt-0.5 size-5 shrink-0 accent-primary" />
-                        <span>{r}</span>
+                        <span className="min-w-0">{r}</span>
                       </label>
                     </li>
                   ))}

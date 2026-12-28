@@ -30,7 +30,7 @@ export function Alert({
       {...props}
     >
       <Icon aria-hidden className={cn('mt-0.5 size-5 shrink-0', icon)} />
-      <div className="space-y-1">
+      <div className="min-w-0 space-y-1">
         {title && <p className="font-semibold">{title}</p>}
         <div className="text-sm">{children}</div>
       </div>

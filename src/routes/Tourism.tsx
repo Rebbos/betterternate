@@ -67,7 +67,7 @@ export default function Tourism() {
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label={`${t('tourism.openMap')}: ${s.name}`}
-                        className="mt-1 inline-flex min-h-tap items-center gap-2 text-sm font-medium text-primary underline"
+                        className="mt-1 inline-flex min-h-tap items-center gap-2 wrap-anywhere text-sm font-medium text-primary underline"
                       >
                         <ExternalLink aria-hidden className="size-4 shrink-0" />
                         {t('tourism.openMap')}

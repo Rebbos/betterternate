@@ -61,10 +61,12 @@ export function TurnstileWidget({
     if (!TURNSTILE_SITE_KEY) return unavailable()
     loadTurnstile().then((ts) => {
       if (cancelled || !el.current) return
+      // The normal box is at least 300px wide; use the small one where that would leave the screen.
+      const fits = el.current.getBoundingClientRect().left + 300 <= window.innerWidth
       const id = ts.render(el.current, {
         sitekey: TURNSTILE_SITE_KEY,
         theme: 'light',
-        size: 'flexible',
+        size: fits ? 'flexible' : 'compact',
         callback: (token: string) => cb.current.onToken(token),
         'expired-callback': () => cb.current.onToken(null),
         'error-callback': () => {

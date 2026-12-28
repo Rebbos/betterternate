@@ -4,7 +4,8 @@ import { Container } from '@/components/ui/Container'
 import { GOV_LINKS, REPO_URL } from '@/lib/site'
 import { LogoMark, WaveEdge } from './Logo'
 
-const link = 'inline-flex min-h-tap min-w-tap items-center text-inverse-text hover:underline'
+const link =
+  'inline-flex min-h-tap min-w-tap items-center wrap-anywhere text-inverse-text hover:underline'
 
 const LOCAL = [
   'services',
