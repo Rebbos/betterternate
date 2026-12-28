@@ -8,10 +8,15 @@ export function Container({ className, ...props }: HTMLAttributes<HTMLDivElement
 /** Page section with optional h2; labelled by its heading for screen readers. */
 export function Section({
   title,
+  hideTitle,
   className,
   children,
   ...props
-}: { title?: ReactNode } & HTMLAttributes<HTMLElement>) {
+}: {
+  title?: ReactNode
+  /** Keep the heading for screen readers only, when it would repeat the page title. */
+  hideTitle?: boolean
+} & HTMLAttributes<HTMLElement>) {
   const id = useId()
   return (
     <section
@@ -20,7 +25,7 @@ export function Section({
       {...props}
     >
       {title && (
-        <h2 id={id} className="mb-4 text-xl font-bold md:text-2xl">
+        <h2 id={id} className={hideTitle ? 'sr-only' : 'mb-4 text-xl font-bold md:text-2xl'}>
           {title}
         </h2>
       )}

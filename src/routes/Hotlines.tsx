@@ -1,10 +1,9 @@
 import { useTranslation } from 'react-i18next'
 import { Phone, WifiOff } from 'lucide-react'
 import PageHeader from '@/components/layout/PageHeader'
-import { Alert } from '@/components/ui/Alert'
 import { Badge } from '@/components/ui/Badge'
 import { Container, Section } from '@/components/ui/Container'
-import { SampleBadge } from '@/components/ui/SampleBadge'
+import { SampleBadge, SampleScope } from '@/components/ui/SampleBadge'
 import { cn } from '@/lib/cn'
 import { getHotlines } from '@/lib/content'
 import { HOTLINE_TYPES } from '@/lib/categories'
@@ -53,51 +52,47 @@ export default function Hotlines() {
   return (
     <>
       <PageHeader title={t('pages.hotlines')} description={t('hotlines.lead')} />
-      {getHotlines().some((h) => h.sample) && (
-        <Container className="py-3">
-          <Alert tone="warning">{t('hotlines.sampleNote')}</Alert>
-        </Container>
-      )}
-
-      {groups.map(({ type, items }) =>
-        type === 'emergency' ? (
-          <Container key={type} className="pt-4 md:pt-8">
-            <section
-              aria-labelledby="hotlines-emergency"
-              className="rounded-lg border-2 border-danger bg-bg p-3 shadow-sm md:p-6"
-            >
-              <h2
-                id="hotlines-emergency"
-                className="mb-4 text-2xl font-bold text-danger md:text-3xl"
+      <SampleScope items={getHotlines()} note={t('hotlines.sampleNote')}>
+        {groups.map(({ type, items }) =>
+          type === 'emergency' ? (
+            <Container key={type} className="pt-4 md:pt-8">
+              <section
+                aria-labelledby="hotlines-emergency"
+                className="rounded-lg border-2 border-danger bg-bg p-3 shadow-sm md:p-6"
               >
-                {t('hotlines.types.emergency')}
-              </h2>
-              <ul className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
-                {items.map((h) => (
-                  <HotlineCard key={h.name} hotline={h} />
-                ))}
-              </ul>
-            </section>
-          </Container>
-        ) : (
-          <Container key={type}>
-            <Section title={t(`hotlines.types.${type}`)} className="pb-0 md:pb-0">
-              <ul className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
-                {items.map((h) => (
-                  <HotlineCard key={h.name} hotline={h} />
-                ))}
-              </ul>
-            </Section>
-          </Container>
-        ),
-      )}
+                <h2
+                  id="hotlines-emergency"
+                  className="mb-4 text-2xl font-bold text-danger md:text-3xl"
+                >
+                  {t('hotlines.types.emergency')}
+                </h2>
+                <ul className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
+                  {items.map((h) => (
+                    <HotlineCard key={h.name} hotline={h} />
+                  ))}
+                </ul>
+              </section>
+            </Container>
+          ) : (
+            <Container key={type}>
+              <Section title={t(`hotlines.types.${type}`)} className="pb-0 md:pb-0">
+                <ul className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
+                  {items.map((h) => (
+                    <HotlineCard key={h.name} hotline={h} />
+                  ))}
+                </ul>
+              </Section>
+            </Container>
+          ),
+        )}
 
-      <Container className="py-10">
-        <p className="flex gap-2 text-sm text-muted">
-          <WifiOff aria-hidden className="size-5 shrink-0" />
-          {t('hotlines.offline')}
-        </p>
-      </Container>
+        <Container className="py-10">
+          <p className="flex gap-2 text-sm text-muted">
+            <WifiOff aria-hidden className="size-5 shrink-0" />
+            {t('hotlines.offline')}
+          </p>
+        </Container>
+      </SampleScope>
     </>
   )
 }

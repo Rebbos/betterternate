@@ -25,7 +25,7 @@ test('home has hero search, quick actions, latest news', async () => {
   )
   expect(screen.getByRole('searchbox', { name: 'What do you need?' })).toBeInTheDocument()
   const quick = within(screen.getByRole('region', { name: 'Quick links' }))
-  for (const name of ['Services', 'Hotlines', 'Government', 'Tourism', 'Transparency'])
+  for (const name of ['Government', 'Barangays', 'Tourism', 'Transparency'])
     expect(quick.getByRole('link', { name: new RegExp(`^${name}`) })).toBeInTheDocument()
   const categories = within(screen.getByRole('region', { name: 'Services by category' }))
   expect(categories.getByRole('link', { name: 'Permits and clearances' })).toHaveAttribute(

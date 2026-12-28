@@ -44,7 +44,7 @@ export function ServiceCard({ service }: { service: ServiceWithBody }) {
           </p>
         </div>
         {service.sample && (
-          <p className="mt-3">
+          <p className="mt-3 empty:hidden">
             <SampleBadge sample />
           </p>
         )}

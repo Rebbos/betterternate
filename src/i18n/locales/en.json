@@ -8,7 +8,8 @@
   "sample": {
     "badge": "Sample data",
     "hint": "Placeholder information, not yet verified",
-    "suffix": "(sample)"
+    "suffix": "(sample)",
+    "all": "Everything listed here is sample data. Don't rely on it yet."
   },
   "disclaimer": {
     "label": "Site notice",
@@ -61,11 +62,10 @@
     "searchPlaceholder": "e.g. barangay clearance, cedula, hotline",
     "quickActions": "Quick links",
     "actions": {
-      "services": "Permits, certificates, payments",
-      "hotlines": "Emergency and help numbers",
       "government": "Officials and offices",
       "tourism": "Places to visit",
-      "transparency": "Budget and public documents"
+      "transparency": "Budget and public documents",
+      "barangays": "Find your barangay"
     },
     "latestNews": "Latest news",
     "allNews": "See all news",
@@ -73,16 +73,10 @@
     "lead": "What to bring, where to go and who to call. Run by volunteers, in English and Filipino.",
     "popular": "Popular services",
     "categoriesTitle": "Services by category",
-    "categoriesLead": "Step-by-step guides to common transactions.",
     "allServices": "See all services",
     "emergencyTitle": "Need help now?",
     "emergencyLead": "Tap a number to call.",
     "allHotlines": "All hotlines",
-    "officialsTitle": "Local officials",
-    "allOfficials": "All officials and offices",
-    "barangaysTitle": "Find your barangay",
-    "reportTitle": "Saw something wrong or outdated?",
-    "reportText": "Tell us what to fix. Volunteers read every message.",
     "reportAction": "Send a correction"
   },
   "breadcrumb": {
@@ -116,7 +110,6 @@
     "office": "Office",
     "keyFacts": "At a glance",
     "fee": "Fee",
-    "where": "Where",
     "feeCount_one": "{{count}} fee, see list",
     "feeCount_other": "{{count}} fees, see list",
     "noFee": "No fee listed",
@@ -168,15 +161,12 @@
     "unverified": "These details have not been verified yet.",
     "verified": "A volunteer has checked these details against an official source.",
     "verifiedBadge": "Verified",
-    "unverifiedBadge": "Not verified",
     "directory": "Barangay directory",
     "details": "Barangay details",
     "services": "Services at the barangay hall",
-    "others": "Other barangays",
     "captain": "Punong Barangay",
     "hall": "Barangay hall",
-    "hotline": "Hotline",
-    "psgc": "PSGC code"
+    "hotline": "Hotline"
   },
   "transparency": {
     "lead": "Public documents on how the municipality plans and spends.",
@@ -344,16 +334,13 @@
   },
   "pages": {
     "services": "Services",
-    "serviceDetail": "Service",
     "hotlines": "Hotlines",
     "government": "Government",
     "barangays": "Barangays",
-    "barangayDetail": "Barangay",
     "transparency": "Transparency",
     "tourism": "Tourism",
     "chavacano": "Chavacano of Ternate",
     "news": "News",
-    "newsDetail": "News",
     "contact": "Contact",
     "about": "About",
     "comingSoon": "This page is being built."

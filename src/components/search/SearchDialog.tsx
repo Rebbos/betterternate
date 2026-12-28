@@ -51,9 +51,16 @@ export default function SearchDialog({
   const ordered = groups.flatMap((g) => g.items)
   const fil = i18n.language === 'fil'
 
+  // Tell the parent right away: the native `close` event comes a moment later, and reopening
+  // search in that gap would do nothing.
+  const close = () => {
+    dialog.current?.close()
+    onClose()
+  }
+
   const go = (entry: SearchEntry | undefined) => {
     if (!entry) return
-    dialog.current?.close()
+    close()
     navigate(entry.url)
   }
 
@@ -63,7 +70,7 @@ export default function SearchDialog({
     else if (e.key === 'ArrowUp') setActive((i) => (i <= 0 ? last : i - 1))
     else if (e.key === 'Enter') go(ordered[active])
     // type="search" eats the first Esc to clear the text; close in one press instead.
-    else if (e.key === 'Escape') dialog.current?.close()
+    else if (e.key === 'Escape') close()
     else return
     e.preventDefault()
   }
@@ -82,7 +89,7 @@ export default function SearchDialog({
       ref={dialog}
       aria-labelledby="search-title"
       onClose={onClose}
-      onClick={(e) => e.target === dialog.current && dialog.current.close()}
+      onClick={(e) => e.target === dialog.current && close()}
       className="m-0 h-dvh max-h-none w-full max-w-none bg-bg p-0 text-text shadow-md backdrop:bg-text/50 md:mx-auto md:mt-[10vh] md:h-auto md:max-h-[75vh] md:max-w-xl md:rounded-lg"
     >
       <div className="flex h-full max-h-[inherit] flex-col">
@@ -109,12 +116,7 @@ export default function SearchDialog({
             placeholder={t('home.searchPlaceholder')}
             className="min-h-tap w-full min-w-0 bg-transparent text-base outline-none placeholder:text-muted"
           />
-          <Button
-            variant="ghost"
-            size="sm"
-            aria-label={t('search.close')}
-            onClick={() => dialog.current?.close()}
-          >
+          <Button variant="ghost" size="sm" aria-label={t('search.close')} onClick={close}>
             <X aria-hidden className="size-5" />
           </Button>
         </div>

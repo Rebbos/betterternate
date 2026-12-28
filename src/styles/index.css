@@ -1,4 +1,6 @@
 @import 'tailwindcss';
+/* Agent skills contain sample class names that would otherwise end up in our CSS. */
+@source not '../../.claude';
 /* Self-hosted heading font (font-display: swap; the browser only downloads the subsets it needs). */
 @import '@fontsource-variable/bricolage-grotesque';
 @import './tokens.css';

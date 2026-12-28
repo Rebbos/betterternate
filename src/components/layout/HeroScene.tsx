@@ -2,12 +2,10 @@ import { useState, type CSSProperties } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Pause, Play } from 'lucide-react'
 
-/** Seagulls: resting place (x), height in the scene, size, and flight timing in seconds. */
+/** A pair of seagulls (more was distracting): resting place (x), height in the scene, size, and flight timing in seconds. */
 const GULLS = [
   { x: '18vw', top: '10%', width: '2.25rem', duration: 34, delay: -6 },
   { x: '24vw', top: '20%', width: '1.625rem', duration: 38, delay: -9 },
-  { x: '72vw', top: '6%', width: '2rem', duration: 44, delay: -33 },
-  { x: '80vw', top: '28%', width: '1.375rem', duration: 52, delay: -24 },
 ]
 
 /**

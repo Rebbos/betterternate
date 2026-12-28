@@ -3,6 +3,7 @@ import PageHeader from '@/components/layout/PageHeader'
 import { isActiveAdvisory } from '@/components/town/advisory'
 import { Band } from '@/components/town/Band'
 import { NewsCard } from '@/components/town/NewsCard'
+import { SampleScope } from '@/components/ui/SampleBadge'
 import { Container, Section } from '@/components/ui/Container'
 import { getNewsPosts } from '@/lib/content'
 
@@ -15,32 +16,34 @@ export default function News() {
   return (
     <>
       <PageHeader title={t('pages.news')} description={t('news.lead')} />
-      {active.length > 0 && (
-        <Band>
-          <Section title={t('news.active')}>
-            <ul className="space-y-4">
-              {active.map((n) => (
-                <li key={n.slug}>
-                  <NewsCard post={n} active />
-                </li>
-              ))}
-            </ul>
-          </Section>
-        </Band>
-      )}
-      {rest.length > 0 && (
-        <Container>
-          <Section title={t('news.latest')}>
-            <ul className="grid gap-4 md:grid-cols-2">
-              {rest.map((n) => (
-                <li key={n.slug}>
-                  <NewsCard post={n} />
-                </li>
-              ))}
-            </ul>
-          </Section>
-        </Container>
-      )}
+      <SampleScope items={posts}>
+        {active.length > 0 && (
+          <Band>
+            <Section title={t('news.active')}>
+              <ul className="space-y-4">
+                {active.map((n) => (
+                  <li key={n.slug}>
+                    <NewsCard post={n} active />
+                  </li>
+                ))}
+              </ul>
+            </Section>
+          </Band>
+        )}
+        {rest.length > 0 && (
+          <Container>
+            <Section title={t('news.latest')} hideTitle={active.length === 0}>
+              <ul className="grid gap-4 md:grid-cols-2">
+                {rest.map((n) => (
+                  <li key={n.slug}>
+                    <NewsCard post={n} />
+                  </li>
+                ))}
+              </ul>
+            </Section>
+          </Container>
+        )}
+      </SampleScope>
     </>
   )
 }

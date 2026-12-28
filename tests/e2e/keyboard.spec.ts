@@ -115,6 +115,24 @@ test('search: opened by keyboard, Escape closes it and returns focus', async ({ 
   await expect(page.getByRole('dialog')).toBeHidden()
 })
 
+test('search: reopening right after closing works', async ({ page }) => {
+  await gotoReady(page, '/hotlines')
+  await page
+    .getByRole('button', { name: ui('header.search') })
+    .first()
+    .click()
+  await expect(searchInput(page)).toBeFocused()
+  // Same task, so this lands before the dialog's own `close` event, as on a slow phone.
+  await page.evaluate(async () => {
+    document
+      .querySelector('dialog input')!
+      .dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))
+    await Promise.resolve()
+    ;(document.activeElement as HTMLElement).click()
+  })
+  await expect(searchInput(page)).toBeVisible()
+})
+
 test('search: the Ctrl+K shortcut returns focus to where it was', async ({ page }) => {
   await gotoReady(page, '/services')
   const link = page.getByRole('main').getByRole('link').first()

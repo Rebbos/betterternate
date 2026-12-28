@@ -2,8 +2,8 @@ import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 import { CATEGORY_ICONS, type ServiceCategory } from '@/lib/categoryIcons'
 
-/** Service category with icon, summary and guide count. The whole card is the link. */
-export function CategoryCard({ category, count }: { category: ServiceCategory; count: number }) {
+/** Service category with icon and summary. The whole card is the link. */
+export function CategoryCard({ category }: { category: ServiceCategory }) {
   const { t } = useTranslation()
   const Icon = CATEGORY_ICONS[category]
   return (
@@ -21,7 +21,6 @@ export function CategoryCard({ category, count }: { category: ServiceCategory; c
           </Link>
         </h3>
         <p className="mt-1 text-sm text-muted">{t(`categoryDescriptions.${category}`)}</p>
-        <p className="mt-2 text-sm font-medium text-primary">{t('services.count', { count })}</p>
       </div>
     </div>
   )

@@ -8,7 +8,8 @@
   "sample": {
     "badge": "Sample data",
     "hint": "Pansamantalang impormasyon, hindi pa beripikado",
-    "suffix": "(halimbawa)"
+    "suffix": "(halimbawa)",
+    "all": "Halimbawa lang ang lahat ng nakalista rito. Huwag muna itong asahan."
   },
   "disclaimer": {
     "label": "Paalala ng site",
@@ -61,11 +62,10 @@
     "searchPlaceholder": "hal. barangay clearance, cedula, hotline",
     "quickActions": "Mabilisang link",
     "actions": {
-      "services": "Permit, sertipiko, bayarin",
-      "hotlines": "Numero para sa emergency at tulong",
       "government": "Mga opisyal at tanggapan",
       "tourism": "Mga lugar na mapapasyalan",
-      "transparency": "Budget at pampublikong dokumento"
+      "transparency": "Budget at pampublikong dokumento",
+      "barangays": "Hanapin ang iyong barangay"
     },
     "latestNews": "Pinakabagong balita",
     "allNews": "Tingnan lahat ng balita",
@@ -73,16 +73,10 @@
     "lead": "Ano ang dadalhin, saan pupunta at sino ang tatawagan. Pinapatakbo ng mga boluntaryo, sa Ingles at Filipino.",
     "popular": "Mga madalas hanapin",
     "categoriesTitle": "Mga serbisyo ayon sa kategorya",
-    "categoriesLead": "Sunod-sunod na gabay sa mga karaniwang transaksyon.",
     "allServices": "Tingnan lahat ng serbisyo",
     "emergencyTitle": "Kailangan ng tulong ngayon?",
     "emergencyLead": "Pindutin ang numero para tumawag.",
     "allHotlines": "Lahat ng hotline",
-    "officialsTitle": "Mga lokal na opisyal",
-    "allOfficials": "Lahat ng opisyal at tanggapan",
-    "barangaysTitle": "Hanapin ang iyong barangay",
-    "reportTitle": "May nakita bang mali o luma?",
-    "reportText": "Sabihin sa amin ang dapat ayusin. Binabasa ng mga boluntaryo ang bawat mensahe.",
     "reportAction": "Magpadala ng pagtatama"
   },
   "breadcrumb": {
@@ -116,7 +110,6 @@
     "office": "Tanggapan",
     "keyFacts": "Mahahalagang detalye",
     "fee": "Bayad",
-    "where": "Saan",
     "feeCount_one": "{{count}} bayarin, tingnan ang listahan",
     "feeCount_other": "{{count}} bayarin, tingnan ang listahan",
     "noFee": "Walang nakalistang bayad",
@@ -168,15 +161,12 @@
     "unverified": "Hindi pa beripikado ang mga detalyeng ito.",
     "verified": "Nasuri na ng boluntaryo ang mga detalyeng ito batay sa opisyal na mapagkukunan.",
     "verifiedBadge": "Beripikado",
-    "unverifiedBadge": "Hindi pa beripikado",
     "directory": "Direktoryo ng mga barangay",
     "details": "Mga detalye ng barangay",
     "services": "Mga serbisyo sa barangay hall",
-    "others": "Iba pang barangay",
     "captain": "Punong Barangay",
     "hall": "Barangay hall",
-    "hotline": "Hotline",
-    "psgc": "PSGC code"
+    "hotline": "Hotline"
   },
   "transparency": {
     "lead": "Mga pampublikong dokumento tungkol sa plano at gastos ng munisipyo.",
@@ -344,16 +334,13 @@
   },
   "pages": {
     "services": "Mga Serbisyo",
-    "serviceDetail": "Serbisyo",
     "hotlines": "Mga Hotline",
     "government": "Pamahalaan",
     "barangays": "Mga Barangay",
-    "barangayDetail": "Barangay",
     "transparency": "Transparency",
     "tourism": "Turismo",
     "chavacano": "Chavacano ng Ternate",
     "news": "Balita",
-    "newsDetail": "Balita",
     "contact": "Makipag-ugnayan",
     "about": "Tungkol sa Amin",
     "comingSoon": "Ginagawa pa ang pahinang ito."

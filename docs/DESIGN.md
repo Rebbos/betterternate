@@ -86,3 +86,16 @@ covering content.
 
 Not compared: Calatagan (hosting paused); Cavite City, Tagaytay, Dasmariñas and Baler (they
 redirect to addresses the session couldn't reach).
+
+## Keep it simple
+
+The site should answer one question per page, so cut before adding.
+
+- **Say it once.** A home section must not repeat a page that is already one tap away. Home has
+  search, common tasks, four quick links, service categories, emergency numbers and news.
+- **One sample notice per list.** Wrap lists in `SampleScope`: while every record is a placeholder
+  it shows one notice; once a real record is added, the badges return on the samples. Never show
+  a fake number without one or the other.
+- **Two moving things at most:** the boat, and the pair of gulls.
+- **Unofficial notice:** the top banner covers every page, so don't repeat it in the footer.
+- **Corrections** go to the contact form from the footer; residents don't need a GitHub account.

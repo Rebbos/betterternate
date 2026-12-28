@@ -5,6 +5,7 @@ import { OfficeCard } from '@/components/town/OfficeCard'
 import { OfficialCard } from '@/components/town/OfficialCard'
 import { SectionLinks } from '@/components/town/SectionLinks'
 import { sectionTarget, TARGET_CLASS } from '@/components/town/sectionTarget'
+import { SampleScope } from '@/components/ui/SampleBadge'
 import { Container, Section } from '@/components/ui/Container'
 import { getOffices, getOfficials } from '@/lib/content'
 import { useStructuredData } from '@/hooks/useStructuredData'
@@ -47,57 +48,58 @@ export default function Government() {
           ]}
         />
       </PageHeader>
+      <SampleScope items={[...officials, ...getOffices()]}>
+        <Container>
+          <Section
+            {...sectionTarget('executive')}
+            className={TARGET_CLASS}
+            title={t('government.executive')}
+          >
+            <ul className="grid gap-4 md:grid-cols-2">
+              {executives.map((o) => (
+                <li key={o.position}>
+                  <OfficialCard official={o} lead />
+                </li>
+              ))}
+            </ul>
+          </Section>
+        </Container>
 
-      <Container>
-        <Section
-          {...sectionTarget('executive')}
-          className={TARGET_CLASS}
-          title={t('government.executive')}
-        >
-          <ul className="grid gap-4 md:grid-cols-2">
-            {executives.map((o) => (
-              <li key={o.position}>
-                <OfficialCard official={o} lead />
-              </li>
-            ))}
-          </ul>
-        </Section>
-      </Container>
+        <Band>
+          <Section
+            {...sectionTarget('council')}
+            className={TARGET_CLASS}
+            title={t('government.council')}
+          >
+            <p className="-mt-2 mb-6 max-w-prose text-muted">{t('government.councilLead')}</p>
+            <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {council.map((o) => (
+                <li key={`${o.name}-${o.position}`}>
+                  <OfficialCard official={o} />
+                </li>
+              ))}
+            </ul>
+          </Section>
+        </Band>
 
-      <Band>
-        <Section
-          {...sectionTarget('council')}
-          className={TARGET_CLASS}
-          title={t('government.council')}
-        >
-          <p className="-mt-2 mb-6 max-w-prose text-muted">{t('government.councilLead')}</p>
-          <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {council.map((o) => (
-              <li key={`${o.name}-${o.position}`}>
-                <OfficialCard official={o} />
-              </li>
-            ))}
-          </ul>
-        </Section>
-      </Band>
-
-      <Container>
-        <Section
-          {...sectionTarget('offices')}
-          className={TARGET_CLASS}
-          title={t('government.offices')}
-        >
-          <p className="-mt-2 mb-6 max-w-prose text-muted">{t('government.officesLead')}</p>
-          <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-            {getOffices().map((o) => (
-              // Search results link to /government#<slug>.
-              <li key={o.slug} {...sectionTarget(o.slug)} className={TARGET_CLASS}>
-                <OfficeCard office={o} />
-              </li>
-            ))}
-          </ul>
-        </Section>
-      </Container>
+        <Container>
+          <Section
+            {...sectionTarget('offices')}
+            className={TARGET_CLASS}
+            title={t('government.offices')}
+          >
+            <p className="-mt-2 mb-6 max-w-prose text-muted">{t('government.officesLead')}</p>
+            <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+              {getOffices().map((o) => (
+                // Search results link to /government#<slug>.
+                <li key={o.slug} {...sectionTarget(o.slug)} className={TARGET_CLASS}>
+                  <OfficeCard office={o} />
+                </li>
+              ))}
+            </ul>
+          </Section>
+        </Container>
+      </SampleScope>
     </>
   )
 }

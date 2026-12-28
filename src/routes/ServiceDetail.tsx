@@ -66,7 +66,7 @@ export default function ServiceDetail() {
       <Container className="py-6 md:py-10">
         <div className="grid gap-x-10 lg:grid-cols-[1fr_20rem] lg:grid-rows-[auto_1fr]">
           <div className="space-y-4">
-            <KeyFacts service={service} officeName={office?.name} />
+            <KeyFacts service={service} />
             <Alert tone="warning" title={t('services.confirmTitle')}>
               <p>{t('services.confirmText')}</p>
               <p className="mt-1">

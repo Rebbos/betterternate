@@ -13,7 +13,7 @@ import {
 import PageHeader from '@/components/layout/PageHeader'
 import { Group } from '@/components/town/Group'
 import { Container } from '@/components/ui/Container'
-import { SampleBadge } from '@/components/ui/SampleBadge'
+import { SampleBadge, SampleScope } from '@/components/ui/SampleBadge'
 import { Skeleton } from '@/components/ui/Skeleton'
 import { getTourismSpots } from '@/lib/content'
 import { pick } from '@/lib/format'
@@ -62,56 +62,58 @@ export default function Tourism() {
   return (
     <>
       <PageHeader title={t('pages.tourism')} description={t('tourism.lead')} />
-      <Container className="grid gap-x-8 gap-y-10 py-8 md:py-12 lg:grid-cols-[3fr_2fr]">
-        <div className="grid content-start gap-x-4 gap-y-8 sm:grid-cols-2">
-          {groups.map(({ category, Icon, items }) => (
-            <Group key={category} Icon={Icon} title={t(`tourism.categories.${category}`)}>
-              <ul className="space-y-4">
-                {items.map((s) => (
-                  <li
-                    key={s.slug}
-                    className="flex flex-col items-start rounded-lg border border-border bg-bg p-5 shadow-sm"
-                  >
-                    <h3 className="text-lg font-bold">{s.name}</h3>
-                    <p className="mt-1 mb-3 text-sm text-muted">
-                      {pick(i18n.language, s.description_en, s.description_fil)}
-                    </p>
-                    <SampleBadge sample={s.sample} />
-                    <a
-                      href={osmLink(s.lat, s.lng)}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`${t('tourism.openMap')}: ${s.name}`}
-                      className="mt-1 inline-flex min-h-tap items-center gap-2 text-sm font-medium text-primary underline"
+      <SampleScope items={spots}>
+        <Container className="grid gap-x-8 gap-y-10 py-8 md:py-12 lg:grid-cols-[3fr_2fr]">
+          <div className="grid content-start gap-x-4 gap-y-8 sm:grid-cols-2">
+            {groups.map(({ category, Icon, items }) => (
+              <Group key={category} Icon={Icon} title={t(`tourism.categories.${category}`)}>
+                <ul className="space-y-4">
+                  {items.map((s) => (
+                    <li
+                      key={s.slug}
+                      className="flex flex-col items-start rounded-lg border border-border bg-bg p-5 shadow-sm"
                     >
-                      <ExternalLink aria-hidden className="size-4 shrink-0" />
-                      {t('tourism.openMap')}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </Group>
-          ))}
-        </div>
+                      <h3 className="text-lg font-bold">{s.name}</h3>
+                      <p className="mt-1 mb-3 text-sm text-muted">
+                        {pick(i18n.language, s.description_en, s.description_fil)}
+                      </p>
+                      <SampleBadge sample={s.sample} />
+                      <a
+                        href={osmLink(s.lat, s.lng)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`${t('tourism.openMap')}: ${s.name}`}
+                        className="mt-1 inline-flex min-h-tap items-center gap-2 text-sm font-medium text-primary underline"
+                      >
+                        <ExternalLink aria-hidden className="size-4 shrink-0" />
+                        {t('tourism.openMap')}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </Group>
+            ))}
+          </div>
 
-        <div className="lg:sticky lg:top-24 lg:self-start">
-          <Group Icon={MapIcon} title={t('tourism.map')}>
-            <p className="mb-3 text-sm text-muted">{t('tourism.mapLead')}</p>
-            {/* Fixed height reserves space so the lazy map doesn't shift the layout;
+          <div className="lg:sticky lg:top-24 lg:self-start">
+            <Group Icon={MapIcon} title={t('tourism.map')}>
+              <p className="mb-3 text-sm text-muted">{t('tourism.mapLead')}</p>
+              {/* Fixed height reserves space so the lazy map doesn't shift the layout;
                 `isolate` keeps Leaflet's z-indexes below the sticky header. */}
-            <div
-              ref={mapRef}
-              className="isolate h-80 overflow-hidden rounded-lg border border-border bg-surface md:h-[28rem]"
-            >
-              {showMap && (
-                <Suspense fallback={<Skeleton className="size-full" />}>
-                  <TourismMap spots={spots} />
-                </Suspense>
-              )}
-            </div>
-          </Group>
-        </div>
-      </Container>
+              <div
+                ref={mapRef}
+                className="isolate h-80 overflow-hidden rounded-lg border border-border bg-surface md:h-[28rem]"
+              >
+                {showMap && (
+                  <Suspense fallback={<Skeleton className="size-full" />}>
+                    <TourismMap spots={spots} />
+                  </Suspense>
+                )}
+              </div>
+            </Group>
+          </div>
+        </Container>
+      </SampleScope>
     </>
   )
 }

@@ -1,16 +1,15 @@
 import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useParams } from 'react-router'
-import { ArrowRight, Hash, MapPin, Phone, UserRound, type LucideIcon } from 'lucide-react'
+import { ArrowRight, MapPin, Phone, UserRound, type LucideIcon } from 'lucide-react'
 import PageHeader from '@/components/layout/PageHeader'
-import { Band } from '@/components/town/Band'
 import { BannerBadge, BannerMeta } from '@/components/town/BannerMeta'
 import { ContactLinks } from '@/components/town/ContactLinks'
 import { Alert } from '@/components/ui/Alert'
 import { Badge } from '@/components/ui/Badge'
 import { Container, Section } from '@/components/ui/Container'
 import { SampleBadge } from '@/components/ui/SampleBadge'
-import { getBarangay, getBarangays, getServices } from '@/lib/content'
+import { getBarangay, getServices } from '@/lib/content'
 import { pick } from '@/lib/format'
 import { REPORT_URL } from '@/lib/site'
 import NotFound from '@/components/layout/LazyNotFound'
@@ -40,17 +39,17 @@ export default function BarangayDetail() {
 
   const title = t('barangays.title', { name: b.name })
   const services = getServices().filter((s) => s.office === BARANGAY_HALL)
-  const others = getBarangays().filter((o) => o.slug !== b.slug)
 
   return (
     <>
       <PageHeader title={title} crumbs={[{ to: '/barangays', label: t('pages.barangays') }]}>
         <BannerMeta>
-          <BannerBadge>
-            <Badge tone={b.verified ? 'success' : 'warning'}>
-              {t(b.verified ? 'barangays.verifiedBadge' : 'barangays.unverifiedBadge')}
-            </Badge>
-          </BannerBadge>
+          {/* The notice below already covers barangays that aren't verified. */}
+          {b.verified && (
+            <BannerBadge>
+              <Badge tone="success">{t('barangays.verifiedBadge')}</Badge>
+            </BannerBadge>
+          )}
           <BannerBadge>
             <SampleBadge sample={b.sample} />
           </BannerBadge>
@@ -94,9 +93,6 @@ export default function BarangayDetail() {
                 </div>
               </Fact>
             )}
-            <Fact Icon={Hash} label={t('barangays.psgc')}>
-              {b.psgc_code}
-            </Fact>
           </dl>
         </Section>
 
@@ -121,23 +117,6 @@ export default function BarangayDetail() {
           </Section>
         )}
       </Container>
-
-      <Band>
-        <Section title={t('barangays.others')}>
-          <ul className="flex flex-wrap gap-2">
-            {others.map((o) => (
-              <li key={o.slug}>
-                <Link
-                  to={`/barangays/${o.slug}`}
-                  className="inline-flex min-h-tap items-center rounded-full border border-border bg-bg px-4 text-sm hover:border-primary hover:text-primary"
-                >
-                  {o.name}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </Section>
-      </Band>
     </>
   )
 }

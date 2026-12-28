@@ -1,12 +1,12 @@
 import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
-import { Hourglass, MapPin, Wallet, type LucideIcon } from 'lucide-react'
+import { Hourglass, Wallet, type LucideIcon } from 'lucide-react'
 import type { Service } from '@/lib/schemas'
 import { formatPeso } from '@/lib/format'
 
-/** Fee, time and place: the three things people check first. */
-export function KeyFacts({ service, officeName }: { service: Service; officeName?: string }) {
+/** Fee and time, the first things people check. The place has its own card on the page. */
+export function KeyFacts({ service }: { service: Service }) {
   const { t } = useTranslation()
   const { fees } = service
   const amount = fees.length === 1 ? formatPeso(fees[0].amount_php) : null
@@ -33,14 +33,11 @@ export function KeyFacts({ service, officeName }: { service: Service; officeName
       Icon: Hourglass,
       value: service.processing_time,
     },
-    ...(officeName
-      ? [{ key: 'where', label: t('services.where'), Icon: MapPin, value: officeName }]
-      : []),
   ]
 
   return (
     <section aria-label={t('services.keyFacts')}>
-      <dl className="grid gap-px overflow-hidden rounded-lg border border-border bg-border shadow-sm sm:grid-cols-3">
+      <dl className="grid gap-px overflow-hidden rounded-lg border border-border bg-border shadow-sm sm:grid-cols-2">
         {facts.map(({ key, label, Icon, value }) => (
           <div key={key} className="relative bg-bg py-4 pr-4 pl-13">
             <dt className="text-sm text-muted">
